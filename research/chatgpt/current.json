@@ -1160,18 +1160,20 @@
       "note": "Nathan 12-16: ship with the soft door gap (decisions.md)"
     },
     "R386": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "approved",
-      "action": "Keep tree in three stages (lane r386-keep-tree): stage A on main (no UI change); stage B (guard) next, then C (card); switch off until result review",
-      "verified": "2026-12-16T17:26:22Z",
+      "next": "nathan",
+      "state": "nathan-decision",
+      "stage": "verifying",
+      "action": "Stages A to C4 merged and live (build 6237), behind ?keeptree only. Waits on Nathan: do-ticket R386-C4 (try it, accept or say what to put back). Not browser-verified: piece-editor hint, locked-row padlock, This-or-that refusal wording, bundle-blocked message, phone width. Default-on for ?keeptree is a later decision, asked only after C4 is accepted. Worker handed off; no authorized work remains.",
+      "verified": "2026-12-17T17:00:00Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
         "research/design/R386-plan-1-review-2026-12-15.md",
         "research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"
       ],
-      "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)"
+      "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)",
+      "blocker": "Nathan accepting R386-C4",
+      "decision": "optional"
     },
     "R268": {
       "next": "none",
@@ -1493,12 +1495,12 @@
     },
     "R215": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "implementing",
-      "action": "Room realism continues as R387 (ER1 room form study); RR4 to RR6 are folded into it",
+      "action": "Room realism continues as R387 (ER1 room form study) and the ER2 environment-realism program; next unit E2 instrumentation (Opus steps need Nathan guard-override file). No lane running; started when capacity allows.",
       "objective": "OBJ-visual-realism",
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-17T17:00:00Z",
+      "blocker": "capacity; weekly allowance 80% used",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ]
@@ -1881,23 +1883,23 @@
     },
     "R406": {
       "next": "claude",
-      "state": "executing",
+      "state": "background",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 investigating DF01/DF02 freezes and startup against the held trace; extends R300 and campaign P6",
+      "blocker": "one-button trace command not prepared yet; then Nathan runs it",
+      "verified": "2026-12-17T17:00:00Z",
+      "action": "C46 owner. Trace triage fixes a and b live (build 6224). Next: one fresh Chrome trace from Nathan laptop to see if hover long tasks and the 650 ms build task are gone (one-button do ticket, not yet prepared), then a matched heavy-scene-load test. Campaign window closed; P5/P6/P7 not started.",
       "note": "Dogfooding DF01, DF02 (12-16); trace held privately",
       "objective": "OBJ-performance"
     },
     "R407": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 investigating DF03/DF08 substrate cost, quality scaling and GPU-selection hint (P5/P7)",
+      "blocker": "quiet bench window; weekly allowance 80% used",
+      "verified": "2026-12-17T17:00:00Z",
+      "action": "C46 owner. Recon done (substrate/GPU-hint). S1/S2 substrate scaling and the powerPreference test wait for a quiet window with decision value; not started.",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance"
     },
@@ -1913,24 +1915,25 @@
       "objective": "OBJ-articulation"
     },
     "R409": {
-      "next": "claude",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 starting the marine behavior pilot and home-base design on existing affordances (DF05, DF12)",
+      "blocker": "Nathan look at the gramma",
+      "verified": "2026-12-17T17:00:00Z",
+      "action": "C46 owner. Royal gramma pilot live, flag off (?scene=rg1&bhsp=royalgramma vs ?scene=rg1). Waits on Nathan look: do-ticket R409-gramma. Watchman goby held until he has seen the gramma; no shrimp-dug mound.",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
-      "objective": "OBJ-behavior"
+      "objective": "OBJ-behavior",
+      "decision": "optional"
     },
     "R410": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 reproducing the 33% marine stocking reading and building a marine calibration set (DF06)",
+      "blocker": "mockup not made; capacity",
+      "verified": "2026-12-17T17:00:00Z",
+      "action": "C46 owner. Stocking doc done (30% vs his 33% at 40 gal breeder: bounded, not closed). Recommendation: no marine score change; make a named-limit headline mockup behind a flag, then ask him with the picture. Mockup not made yet; no question until it exists.",
       "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed"
     },
     "R411": {
@@ -1950,9 +1953,9 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-17T18:00:00Z",
+      "verified": "2026-12-17T17:00:00Z",
       "decision": "optional",
-      "action": "Dimorphism research done (research/programs/R413-dimorphism-research.md: 37 unsexed-sold species, 11 significant, 17 modest, 6 none-known, 3 unclear; 9 gaps led by pearl gourami, cherry shrimp, CPD, golden mbuna). Nathan decides, table in front of him, whether the Male/Female rows, Sex buttons and 2M/4F start go for unsexed-sold species without significant dimorphism (ticket R413-Q2); no implementation authorized",
+      "action": "Research table done (R413-dimorphism-research.md). Nathan rule decided 12-17; implementation lane finished and queued ready/worktree-agent-a68442647c410f1f5-1cc3aecc8 (not live at 12-17 17:00Z; full suite first run by the queue). After it is live: verify, then acceptance ticket with the 5 pictures (animals panel, CPD female with Sex buttons, convict stored female, angel, guppy) and these asks: sold-by-sex calls for neonrainbow, clownkilli, chacogoldenknee and 9 herps; greenanolebrown female gap (R397); saved-female look shift for peacockgudgeon, yellowlab, convict, peapuffer (convict female 3.9 to 5.9 in). Ticket R413 (accept table as basis) stays open.",
       "evidence": [
         "research/decisions.md 12-17",
         "research/programs/sex-differentiation-audit-2026-12-17.md",
