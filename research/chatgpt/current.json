@@ -835,15 +835,15 @@
     "R300": {
       "stage": "implementing",
       "next": "claude",
-      "action": "gov20 code queued ready/po1-gov20-f828fe9b0; on live, Nathan dogfoods via R296",
+      "action": "gov20 code landed (ready/po1-gov20-f828fe9b0, ancestor of origin/main; opt-in ?po1=gov20, defaults unchanged). Request not finished: P2-P4 landed as docs; P5, P6, P7 and the remaining P3 retests continue; Nathan dogfoods gov20 via R296 once he runs it",
       "state": "background",
       "blocker": null,
-      "verified": "2026-12-06T03:01:48Z",
+      "verified": "2026-12-17T16:00:00Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
-      "note": "Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local.",
+      "note": "Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local. 12-17 reconcile: gov20 code landed; the rest of the PO1 plan is open. Next check owner: Coordinator 45; no registered mechanism resumes P5-P7 automatically ('No confirmed way to continue' is the honest status)",
       "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
       "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
       "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
@@ -1006,16 +1006,16 @@
     },
     "R318": {
       "next": "claude",
-      "action": "Queued as ready/r318-correct-706dc05bf in the train (temperature wording; nitrogen keeps its old growth classes; tests re-pinned); live picture from lane r387-r318-ship after it lands",
-      "state": "executing",
-      "stage": "queued",
-      "verified": "2026-12-16T17:26:22Z",
+      "action": "Landed on main (ready/r318-correct-05f4da240 merge abb70f18f, 706dc05bf ancestor of origin/main) and live by deploy (build 6207 live). Remaining: confirm the temperature wording in the plant ratings on tanklook.com (not yet checked live); nitrogen keeps its old classes. Acceptance by Nathan not recorded",
+      "state": "unverified",
+      "stage": "merged",
+      "verified": "2026-12-17T16:00:00Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "branch r318-correct a17faa6ad"
       ],
-      "note": "Nathan 12-16: temperature may be mentioned, nitrogen unchanged; keep the old nitrogen classes unless stronger evidence (12-16)"
+      "note": "Nathan 12-16: temperature may be mentioned, nitrogen unchanged. Landed, live-by-deploy and verified-on-live are separate facts; the last is unverified. Would verify: open a plant rating that mentions temperature on tanklook.com and capture a screenshot"
     },
     "R319": {
       "next": "claude",
@@ -1198,15 +1198,20 @@
       "note": "Stalks taper into the leaf; leaves keep their places"
     },
     "R267": {
-      "next": "claude",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "approved",
-      "action": "Stage 0 (saved-tank corpus test) re-queued as ready/r267-stage0-67948bb1d; Stage B built and held until Stage 0 lands; order 0,B,D,E1,E2,C1,C2 one stage at a time on the coordinator go",
+      "action": "Stages 0, B, D, E1, E2, C1, C2 are landed on main and live (build 6207 live; C2 merge 71edab992). Stage E3 (colour and fin forms of 12 fish species; removes a whole picker group) is HELD until Nathan says yes; not finished. Whether the E3 question is on his board is unverified (check the question board / ticket list)",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "67948bb1d (stage 0), fe3fedc57 (C2) on origin/main; live 6207 (node scripts/live-status.mjs 12-17)"
       ],
-      "verified": "2026-12-16T17:26:22Z",
-      "note": "E3 not approved; asked on the sheet when Stage 0 lands"
+      "verified": "2026-12-17T16:00:00Z",
+      "note": "Landed is not finished: E3 plus the remaining C2 form-base work depend on Nathan's answer. Branch r267-stage0-67948bb1d (9 hex digits) is an ancestor of origin/main; the old 'queued' wording was a record gap, not a pending queue entry",
+      "decision": "optional",
+      "question": "Stage E3 of R267: delete the colour and fin forms (Forms menu) of 12 fish species, e.g. betta 14 colours + 8 fins? Pictures needed with the question (design doc section 9.4)",
+      "recommendation": "None recorded; the plan says it will not be planned further without a yes",
+      "reason": "research/design/R267-delete-old-models-plan.md 9.4 (E3 held); C2 cannot take the form bases while E3 is undecided"
     },
     "R210": {
       "next": "claude",
@@ -1364,16 +1369,18 @@
       "next": "nathan",
       "state": "nathan-decision",
       "stage": "approved",
-      "action": "Nathan runs the one-line belly-sheet command (see his question sheet steps); the pleco watcher then starts the rebuild",
+      "action": "Two things wait on Nathan. (1) Common pleco rebuild (commit 491eab3ad on claude/vibrant-mcnulty-abf8d1, NOT queued, pleco is live) waits for his verdict on one review picture. (2) The oto and Siamese algae eater belly sheets never landed (only the pleco ventral exists; the queue run stopped at 1 of 3 and the queue watcher timed out); he reruns the one-line command python -I \"C:\\Users\\nreed\\Glass Box\\.claude\\worktrees\\vibrant-mcnulty-abf8d1\\scripts\\sheet-queue.py\" --ventral (script is also on main; add oto,sae to skip the pleco). He is NOT being asked for three belly pictures",
       "tier": 1,
-      "verified": "2026-12-16T17:26:22Z",
+      "verified": "2026-12-17T16:00:00Z",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "commit 491eab3ad (not on origin/main)",
+        "scripts/sheet-queue.py --ventral on main"
       ],
-      "decision": "optional",
-      "question": "Run the belly-view sheets for the oto, Siamese algae eater and common pleco (one command)?",
-      "recommendation": "Yes, when convenient; nothing can be rebuilt without them.",
-      "reason": "Nathan 12-16: yes, give me the script; script and skill are on main"
+      "decision": "blocking",
+      "question": "Approve or reject the pleco rebuild review picture, and rerun the belly-sheet command for the oto and Siamese algae eater?",
+      "recommendation": "Review the one picture first; rerun the command when convenient (oto and sae only need it).",
+      "reason": "Nathan 12-16: yes, give me the script; 12-17 reconcile: C:/Users/nreed/fish-sheets/ventral-queue-status.json says running, done 1 of 3, last updated 12-16 14:03 (stale); pleco-b8-gen/ventral.webp exists, oto and sae folders have none"
     },
     "R239": {
       "next": "claude",
@@ -1500,26 +1507,30 @@
     },
     "R373": {
       "next": "claude",
-      "state": "executing",
-      "stage": "queued",
-      "action": "Water build, System Evaluation fix buttons and stand-warning fix in ready/youthful-mclaren-b5d5bd-4d9d2a7ac (QA40); result review before any default change",
-      "verified": "2026-12-16T17:26:22Z",
+      "state": "unverified",
+      "stage": "merged",
+      "action": "Landed and live (build 6207): water build, fix buttons, stand-warning fix, ten Cover tips (4559a51a9 merged 289bd4303; live pictures 196eb0305). NOT finished: the snowflake eel Cover line is held until its source page is readable (Nathan option A). Remaining: the held eel line, and live acceptance by Nathan of the System Evaluation changes",
+      "verified": "2026-12-17T16:00:00Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/chatgpt/QA40-care-needs-water-table-2026-12-15.md"
       ],
-      "note": "Nathan 12-16 answers recorded in decisions.md"
+      "note": "Nathan 12-16 answers recorded in decisions.md. Next check owner: Coordinator 45 / lane QA40 when the eel source page can be read; nothing resumes this automatically"
     },
     "R379": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "merged",
-      "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
-      "blocker": "one scripted browser check, batched with the next live checks",
-      "verified": "2026-12-15T21:03:51Z",
+      "action": "RV3 calm tuning landed flag-off (?bhsp=pandacory; no default changed). Headless measurement 12-17: rest 56.4% vs 68.6% old, still busier than hoped. Remaining acceptance: Nathan looks at https://tanklook.com/?scene=bh1&bhsp=pandacory against ?bhsp=none (ticket R379-LOOK on his board). Afterwards the calm tuning must be folded into species data with a parity test",
+      "verified": "2026-12-17T16:00:00Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "decision": "optional",
+      "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
+      "recommendation": "Look at both links; the headless numbers are not approval",
+      "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption)."
     },
     "R380": {
       "next": "claude",
@@ -1772,18 +1783,22 @@
     },
     "R398": {
       "next": "claude",
-      "action": "ready/gifted-bose-e38dd8-159b4d264 waits in the train; live check after it lands (lane r398-generic-names)",
-      "state": "executing",
-      "stage": "queued",
-      "verified": "2026-12-16T17:26:22Z"
+      "action": "Landed and live (build 6207): generic equipment named with size and type (ae09fde35 ... 159b4d264 ancestor of origin/main; later queue merge 1a9ef8c76 ready/gifted-bose-e38dd8-491c7dfcb; light follow-up row c7b447fb5). Earlier entries failed/gifted-bose-e38dd8-159b4d264 and -6169c2bc4 are leftover failed branches; the code is on main. Remaining: Nathan's acceptance and a live look at summary box, shopping list, print and saved-tank labels",
+      "state": "unverified",
+      "stage": "merged",
+      "verified": "2026-12-17T16:00:00Z",
+      "note": "Verified by git ancestry; live check of every place a generic item is named is unverified"
     },
     "R396": {
       "next": "claude",
-      "state": "executing",
-      "stage": "queued",
-      "action": "Retry ready/priceless-swanson-f3ca13-3aa6dbf50 waits in the train; live check and per-card source table after it lands (lane r396-card-crops)",
-      "note": "Earlier failures were a requests.md row conflict, not code",
-      "verified": "2026-12-16T17:26:22Z"
+      "state": "unverified",
+      "stage": "merged",
+      "action": "Landed and live (retry ready/priceless-swanson-f3ca13-3aa6dbf50 and later fixes 013678c8a, dc36b417b on main; 84 px frame fix; live contact sheets at build 6102+ in b72126bff). Remaining: Nathan's acceptance of the tighter crops, care-level colour tags and build-B-only thumbnails (per-card source table is in the lane report)",
+      "note": "Earlier failures were a requests.md row conflict, not code. Verified by git ancestry only; acceptance by Nathan unverified",
+      "verified": "2026-12-17T16:00:00Z",
+      "evidence": [
+        "3aa6dbf50, e0f3f5e6b, dbf160fc3 on origin/main; b72126bff live contact sheets"
+      ]
     },
     "R400": {
       "next": "none",
@@ -2009,16 +2024,10 @@
     },
     {
       "id": "OBJ-env-realism-2",
-      "title": "Environmental visual realism, second attempt (toward the five accepted reference images; investigation, bounded experiments, consolidated recommendation)",
+      "title": "Environmental visual realism, second attempt (toward the five accepted reference images; investigation, bounded experiments, consolidated recommendation to Nathan first; C44 12-16, continued by Coordinator 45)",
       "state": "active",
-      "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10",
+      "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10; research/decisions.md 12-16 rows",
       "accountable": "local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802"
-    },
-    {
-      "id": "OBJ-env-realism-2",
-      "title": "Environmental visual realism, second attempt: investigation and bounded experiments, recommendation to Nathan first (C44, 12-16)",
-      "state": "active",
-      "criteria": "research/programs/env-realism-2/strategy.md; research/decisions.md 12-16 rows"
     }
   ]
 }
