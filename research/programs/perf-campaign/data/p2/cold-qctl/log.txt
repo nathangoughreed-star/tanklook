@@ -1,0 +1,34 @@
+[  10 s] r0 research/visual/er1/scenes/fig1.json A probe false: first frame 4223 ms, settled 4223 ms, GL 105 ms, 23 programs; slow 
+[  21 s] r0 research/visual/er1/scenes/fig1.json Q probe false: first frame 4408 ms, settled 4408 ms, GL 107 ms, 23 programs; slow 
+[  31 s] r0 research/visual/er1/scenes/fig1.json B probe true: first frame 4081 ms, settled 4081 ms, GL 105 ms, 23 programs; slow 
+[  65 s] r0 research/visual/vf0/scenes/photo-60t.json A probe false: first frame 8061 ms, settled 27995 ms, GL 20068 ms, 74 programs; slow 1957L 1953L 1947GL 1169L 1165L 1140L
+[  97 s] r0 research/visual/vf0/scenes/photo-60t.json Q probe false: first frame 7550 ms, settled 26691 ms, GL 19454 ms, 74 programs; slow 1957GL 1914L 1743L 1548L 1158L 1137L
+[ 126 s] r0 research/visual/vf0/scenes/photo-60t.json B probe true: first frame 4308 ms, settled 22939 ms, GL 17288 ms, 74 programs; slow 2456L 1844GL 1809L 1481L 1382L 1032L
+[ 135 s] r1 research/visual/er1/scenes/fig1.json B probe true: first frame 3243 ms, settled 3243 ms, GL 76 ms, 23 programs; slow 
+[ 145 s] r1 research/visual/er1/scenes/fig1.json Q probe false: first frame 3875 ms, settled 3875 ms, GL 117 ms, 23 programs; slow 
+[ 155 s] r1 research/visual/er1/scenes/fig1.json A probe false: first frame 3808 ms, settled 3808 ms, GL 98 ms, 23 programs; slow 
+[ 184 s] r1 research/visual/vf0/scenes/photo-60t.json B probe true: first frame 5164 ms, settled 22999 ms, GL 17680 ms, 74 programs; slow 2222L 1989GL 1893L 1225L 1138L 1096L
+[ 215 s] r1 research/visual/vf0/scenes/photo-60t.json Q probe false: first frame 7297 ms, settled 25936 ms, GL 18705 ms, 74 programs; slow 1884L 1877GL 1814L 1188L 1124L 1121L
+[ 248 s] r1 research/visual/vf0/scenes/photo-60t.json A probe false: first frame 7100 ms, settled 26751 ms, GL 19773 ms, 74 programs; slow 2000L 1873GL 1817L 1646L 1188L 1183L
+[ 257 s] r2 research/visual/er1/scenes/fig1.json A probe false: first frame 3450 ms, settled 3450 ms, GL 85 ms, 23 programs; slow 
+[ 267 s] r2 research/visual/er1/scenes/fig1.json Q probe false: first frame 3897 ms, settled 3897 ms, GL 92 ms, 23 programs; slow 
+[ 277 s] r2 research/visual/er1/scenes/fig1.json B probe true: first frame 3795 ms, settled 3795 ms, GL 103 ms, 23 programs; slow 
+[ 309 s] r2 research/visual/vf0/scenes/photo-60t.json A probe false: first frame 7966 ms, settled 26608 ms, GL 19693 ms, 74 programs; slow 1924GL 1897L 1593L 1206L 1169L 1074L
+[ 342 s] r2 research/visual/vf0/scenes/photo-60t.json Q probe false: first frame 7136 ms, settled 27676 ms, GL 21227 ms, 74 programs; slow 2688L 1987GL 1866L 1171L 1168L 1056L
+[ 377 s] r2 research/visual/vf0/scenes/photo-60t.json B probe true: first frame 6114 ms, settled 28613 ms, GL 20420 ms, 74 programs; slow 2886GL 2274L 2039L 1766L 1359L 1321L
+[ 387 s] r3 research/visual/er1/scenes/fig1.json B probe true: first frame 3966 ms, settled 3966 ms, GL 115 ms, 23 programs; slow 
+[ 398 s] r3 research/visual/er1/scenes/fig1.json Q probe false: first frame 4343 ms, settled 4343 ms, GL 108 ms, 23 programs; slow 
+[ 408 s] r3 research/visual/er1/scenes/fig1.json A probe false: first frame 4324 ms, settled 4324 ms, GL 110 ms, 23 programs; slow 
+[ 441 s] r3 research/visual/vf0/scenes/photo-60t.json B probe true: first frame 6495 ms, settled 26498 ms, GL 18649 ms, 74 programs; slow 2609L 2135GL 2114L 1650L 1184L 1147L
+[ 472 s] r3 research/visual/vf0/scenes/photo-60t.json Q probe false: first frame 7314 ms, settled 25495 ms, GL 18285 ms, 74 programs; slow 1937L 1849GL 1745L 1262L 1061L 1051L
+[ 504 s] r3 research/visual/vf0/scenes/photo-60t.json A probe false: first frame 7802 ms, settled 26548 ms, GL 19056 ms, 74 programs; slow 2001GL 1867L 1648L 1258L 1076L 1067L
+[ 514 s] r4 research/visual/er1/scenes/fig1.json A probe false: first frame 3389 ms, settled 3389 ms, GL 94 ms, 23 programs; slow 
+[ 523 s] r4 research/visual/er1/scenes/fig1.json Q probe false: first frame 3579 ms, settled 3579 ms, GL 93 ms, 23 programs; slow 
+[ 533 s] r4 research/visual/er1/scenes/fig1.json B probe true: first frame 3635 ms, settled 3635 ms, GL 93 ms, 23 programs; slow 
+[ 565 s] r4 research/visual/vf0/scenes/photo-60t.json A probe false: first frame 7923 ms, settled 26299 ms, GL 18515 ms, 74 programs; slow 1911GL 1783L 1773L 1150L 1055L 1020L
+[ 597 s] r4 research/visual/vf0/scenes/photo-60t.json Q probe false: first frame 7647 ms, settled 26819 ms, GL 19798 ms, 74 programs; slow 2118L 2039L 1835GL 1625L 1072L 1006L
+[ 626 s] r4 research/visual/vf0/scenes/photo-60t.json B probe true: first frame 5789 ms, settled 22770 ms, GL 16973 ms, 74 programs; slow 1948GL 1819L 1751L 1199L 1101L 1052L
+
+cold first frame, median of 5 (ms):
+  research/visual/er1/scenes/fig1.json A 3808 / 3808 [4223/4223, 3808/3808, 3450/3450, 4324/4324, 3389/3389]  |  Q 3897 / 3897 [4408/4408, 3875/3875, 3897/3897, 4343/4343, 3579/3579]  |  B 3795 / 3795 [4081/4081, 3243/3243, 3795/3795, 3966/3966, 3635/3635]
+  research/visual/vf0/scenes/photo-60t.json A 7923 / 26608 [8061/27995, 7100/26751, 7966/26608, 7802/26548, 7923/26299]  |  Q 7314 / 26691 [7550/26691, 7297/25936, 7136/27676, 7314/25495, 7647/26819]  |  B 5789 / 22999 [4308/22939, 5164/22999, 6114/28613, 6495/26498, 5789/22770]

@@ -1,0 +1,12 @@
+[   0 s] vf-shots at cee37b163 (build 6000); fx sets: default | default | +roomshader | +roomstd | +roombevel | +roomshader,roombevel | +roomstd,roombevel
+[   1 s] photo-60t
+[  33 s]   photo-60t: ready in 23120 ms (321 draw calls, 9047469 triangles)
+[ 101 s]   AA -> AA: GPU 42.63 -> 44.69 ms (paired delta 0.43, p95 4.91); CPU p95 4.5 -> 4.6; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 153 s]   AA -> B: GPU 29.35 -> 26.84 ms (paired delta -1.42, p95 5.73); CPU p95 4.1 -> 3.6; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 205 s]   AA -> C: GPU 19.62 -> 20.65 ms (paired delta 0.32, p95 9.78); CPU p95 3.5 -> 3.8; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 259 s]   AA -> Abev: GPU 22.91 -> 21.58 ms (paired delta 1.11, p95 7.94); CPU p95 3.6 -> 3.7; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 310 s]   AA -> Bbev: GPU 23.99 -> 21.2 ms (paired delta -0.09, p95 4.97); CPU p95 3.6 -> 3.3; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 362 s]   AA -> Cbev: GPU 24.86 -> 24.55 ms (paired delta -0.2, p95 5.45); CPU p95 4 -> 3.5; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 363 s] wrote research\programs\perf-campaign\data\p2\warm\photo-60t-r3\vf-shots.json
+
+--stderr--
