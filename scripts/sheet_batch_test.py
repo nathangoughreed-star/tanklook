@@ -76,7 +76,7 @@ class T(unittest.TestCase):
         self.assertEqual(self.b.state.items[x['key']]['status'], 'issued'); self.assertEqual(self.b.state.open_keys(), [x['key']])
         y = self.b.issue_next(); self.assertNotEqual(x['key'], y['key']); self.assertEqual(self.b.state.open_keys(), [x['key'], y['key']])
         self.assertEqual(self.b.recopy()['key'], y['key'])
-        self.assertEqual(sb.State(self.b.state.path).items[x['key']]['status'], 'issued')   # persisted
+        v = sb.State(self.b.state.path).items[x['key']]; self.assertEqual((v['status'], v['code']), ('new', x['code']))   # persisted; a restart puts a prompt with no sheet back in the queue
     # ---- filing, out of order, de-dup, inbox
     def test_filing_out_of_order_dedup_inbox(self):
         k = ['cpd_female', 'auratus_male', 'gourami_female']; cod = self.b.codes
