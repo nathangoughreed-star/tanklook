@@ -10,14 +10,16 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue } from './current-sync-lib.mjs';
+import { STAGE, REVIEW_PR_COMMENTS, reviewVerdict, lifecycle, freshnessFlag, usableBranches, isDuplicateRequeue, suffixSha, fetchStatus } from './current-sync-lib.mjs';
 import { commentFromGithub, readPackets, classifyLegacy, buildExchanges, scopeRounds } from './lib/exchange.mjs';
 
 const WRITE = process.argv.includes('--write') && !process.argv.includes('--json');
 const JSON_OUT = process.argv.includes('--json');
 const git = a => { try { return execSync('git ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).trim(); } catch { return null; } };
-const sources = { git: git('fetch -q origin main') === null && git('rev-parse origin/main') === null ? 'failed' : 'ok', live: 'failed', github: 'failed' };
-git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"');
+// F3 (SWP audit 2026-12-17): `ok` means the fetch SUCCEEDED; an old origin/main that merely exists is `cached` (shown, never trusted as current). Same for the queue refs.
+const sources = { git: fetchStatus({ fetched: git('fetch -q origin main') !== null, haveRef: git('rev-parse origin/main') !== null }), queue: 'failed', live: 'failed', github: 'failed' };
+sources.queue = fetchStatus({ fetched: git('fetch -q --prune origin "+refs/heads/ready/*:refs/remotes/origin/ready/*" "+refs/heads/failed/*:refs/remotes/origin/failed/*"') !== null, haveRef: sources.git !== 'failed' });
+const fresh = sources.git === 'ok' && sources.queue === 'ok'; // only a fresh read may advance a stage or call a queue entry absent
 const REPO = 'nathangoughreed-star/tanklook';
 const exists = sha => git(`cat-file -t ${sha}`) === 'commit';
 const isAnc = (a, b) => git(`merge-base --is-ancestor ${a} ${b} && echo y`) === 'y';
@@ -47,7 +49,7 @@ const now = Date.now();
 const lines = c => (git(c) || '').replace(/"/g, '').split('\n').filter(Boolean);
 const readyNames = lines('for-each-ref --format="%(refname:short)" refs/remotes/origin/ready/').map(r => r.replace('origin/ready/', ''));
 const failedNames = lines('for-each-ref --format="%(refname:short)" refs/remotes/origin/failed/').map(r => r.replace('origin/failed/', ''));
-const sfx = n => (n.match(/-([0-9a-f]{8})$/) || [])[1];
+const sfx = suffixSha; // 7-40 hex digits; every use is proved by exists() (cat-file) before it counts
 const readyTips = readyNames.map(n => git(`rev-parse origin/ready/${n}`)).filter(Boolean);
 // a failed/ entry is historical when the commit its name carries is on main or inside a ready/ entry (the queue's own failed tip is a marker commit)
 const supersededFailed = n => { const s = sfx(n); const c = s && exists(s) ? s : git(`rev-parse origin/failed/${n}`); return !c || onMain(c) || readyTips.some(t => isAnc(c, t)); };
@@ -63,7 +65,8 @@ for (const [id, e] of Object.entries(cur.entries)) {
   const branches = usableBranches(allBranches, { failedNames, supersededFailed, readyContainedInOther: readyContained });
   let shas = [...new Set(branches.map(sfx).filter(x => x && exists(x)))];
   if (!shas.length && e.stage === 'merged') shas = [...new Set([...text.matchAll(/\b[0-9a-f]{8,40}\b/g)].map(m => m[0]).filter(exists))];
-  if (['queued', 'merged'].includes(e.stage) && shas.length) {
+  if (['queued', 'merged'].includes(e.stage) && shas.length && !fresh) flag('unknown', `${id}: stage ${e.stage} not re-derived: git source ${sources.git}, queue refs ${sources.queue} (cached data is shown, never trusted as current)`);
+  if (['queued', 'merged'].includes(e.stage) && shas.length && fresh) {
     if (sources.live !== 'ok' && shas.every(onMain)) { /* merged is provable from git; live is UNKNOWN without the deploy */ }
     const target = sources.live === 'ok' && shas.every(onLive) ? 'live' : shas.every(onMain) ? 'merged' : null;
     if (target && STAGE.indexOf(target) > STAGE.indexOf(e.stage)) {
@@ -128,7 +131,7 @@ if (sources.github === 'ok' && unansweredLegacy.length) flag('info', `${unanswer
 const seen = new Set(), uniq = flags.filter(f => !seen.has(f.text) && seen.add(f.text));
 if (WRITE) { cur.synced = new Date().toISOString(); writeFileSync(CP, JSON.stringify(cur, null, 2) + '\n'); }
 if (JSON_OUT) {
-  console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
+  console.log(JSON.stringify({ generated: new Date().toISOString(), sources, main: git('rev-parse origin/main'), mainDate: git('log -1 --format=%cI origin/main'), live: live ? { sha: live.sha, n: live.n } : null,
     observed, queue: { ready: readyNames, failed: failedNames.map(n => ({ name: n, superseded: supersededFailed(n) })) },
     reviews: legacyReviews, exchanges, blockedLegacyPackets: sources.github === 'ok' ? unansweredLegacy.map(p => ({ packet: p.file, report: p.report, submitted: p.at })) : null, advanced, flags: uniq }, null, 2));
 } else {

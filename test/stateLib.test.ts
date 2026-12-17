@@ -139,3 +139,21 @@ describe('answeredButWaiting (OR-55)', () => {
     expect(answeredButWaiting(cur('2026-12-15T00:00:00Z'), '| 12-16 | "R1 is fine" | none | C43 | confirmed |')).toEqual([]);
   });
 });
+
+// ---- SWP audit 2026-12-17 F2: objective identity ----
+// @ts-expect-error plain .mjs module
+import { validateObjectives as vObj, validateCurrent as vCur } from '../scripts/state-lib.mjs';
+describe('objective identity', () => {
+  const o = (id: any, extra = {}) => ({ id, title: 't', state: 'active', ...extra });
+  it('a repeated id fails clearly and names both positions', () => {
+    const e = vObj([o('OBJ-a'), o('OBJ-b'), o('OBJ-a')]); expect(e).toHaveLength(1); expect(e[0]).toMatch(/OBJ-a.*objectives\[0\]/);
+  });
+  it('one canonical record per id passes; absent or empty lists pass', () => {
+    expect(vObj([o('OBJ-a'), o('OBJ-b')])).toEqual([]); expect(vObj(undefined)).toEqual([]); expect(vObj([])).toEqual([]);
+  });
+  it('a missing id and a non-array are reported', () => { expect(vObj([o(''), o(undefined)])).toHaveLength(2); expect(vObj({} as any)).toHaveLength(1); });
+  it('validateCurrent includes it and does not edit the data', () => {
+    const cur = { entries: {}, objectives: [o('OBJ-x'), o('OBJ-x')] }, before = JSON.stringify(cur);
+    expect(vCur(cur).some((m: string) => /OBJ-x/.test(m))).toBe(true); expect(JSON.stringify(cur)).toBe(before);
+  });
+});

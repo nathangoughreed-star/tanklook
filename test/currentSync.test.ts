@@ -113,3 +113,27 @@ describe('R299 regression: failed entry then successful retry', () => {
     expect(used).toEqual(['app-acd16573']);
   });
 });
+
+// ---- SWP audit 2026-12-17: F1 queue suffix, F3 honest fetch status ----
+// @ts-expect-error plain .mjs module
+import { suffixSha, fetchStatus } from '../scripts/current-sync-lib.mjs';
+describe('queue entry suffix (F1)', () => {
+  it('reads the real queue names that carry nine digits', () => {
+    for (const [name, sha] of [['r267-stage0-67948bb1d', '67948bb1d'], ['r318-correct-706dc05bf', '706dc05bf'], ['youthful-mclaren-b5d5bd-4d9d2a7ac', '4d9d2a7ac'], ['priceless-swanson-f3ca13-3aa6dbf50', '3aa6dbf50'], ['gifted-bose-e38dd8-159b4d264', '159b4d264'], ['po1-gov20-f828fe9b0', 'f828fe9b0']]) expect(suffixSha(name)).toBe(sha);
+  });
+  it('reads 7, 8, 9 and 40 digit abbreviations', () => {
+    expect(suffixSha('a-1234567')).toBe('1234567'); expect(suffixSha('a-12345678')).toBe('12345678'); expect(suffixSha('a-123456789')).toBe('123456789');
+    expect(suffixSha('a-' + 'f'.repeat(40))).toBe('f'.repeat(40));
+  });
+  it('refuses a tail that is not a hash: too short, too long, not hex, no dash', () => {
+    for (const n of ['a-123456', 'a-' + 'f'.repeat(41), 'a-12345g78', 'plain', 'a-', '', null, undefined]) expect(suffixSha(n as any)).toBeNull();
+  });
+});
+describe('source freshness (F3)', () => {
+  it('a failed fetch with an old ref is cached, never ok', () => {
+    expect(fetchStatus({ fetched: false, haveRef: true })).toBe('cached');
+    expect(fetchStatus({ fetched: true, haveRef: true })).toBe('ok');
+    expect(fetchStatus({ fetched: false, haveRef: false })).toBe('failed');
+    expect(fetchStatus({ fetched: true, haveRef: false })).toBe('failed');
+  });
+});
