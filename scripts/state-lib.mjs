@@ -55,6 +55,7 @@ export function validateCurrent(cur) {
   const errs = [];
   if (!cur || typeof cur !== 'object' || typeof cur.entries !== 'object' || cur.entries === null) return ['current.json: entries object missing'];
   for (const [id, e] of Object.entries(cur.entries)) errs.push(...validateEntry(id, e));
+  errs.push(...validateObjectives(cur.objectives));
   return errs;
 }
 
@@ -136,5 +137,18 @@ export function answeredButWaiting(cur, decisionsMd, year = 2026) {
       errs.push(`${id}: still waiting on Nathan (state ${e.state}, next ${e.next}, verified ${e.verified || 'never'}) but decisions.md row "${cells[0]}" (written ${at.toISOString()}) names it: "${(cells[1] || '').slice(0, 70)}". Move its state on, or restate the open question and re-verify (node scripts/state-set.mjs ${id} ...)`);
     }
   }
+  return errs;
+}
+
+/** Objective identity (SWP audit 2026-12-17, F2): an id names ONE objective. An `objectives` array with a repeated or missing id is reported, never repaired by deleting one. */
+export function validateObjectives(list) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) return ['objectives: must be an array'];
+  const errs = [], seen = new Map();
+  list.forEach((o, i) => {
+    const id = o && typeof o.id === 'string' ? o.id.trim() : '';
+    if (!id) { errs.push(`objectives[${i}]: id missing`); return; }
+    if (seen.has(id)) errs.push(`objectives[${i}]: id ${id} is already used by objectives[${seen.get(id)}] (one id names one objective; merge the records, do not delete the objective)`); else seen.set(id, i);
+  });
   return errs;
 }

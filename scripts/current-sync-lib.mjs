@@ -74,3 +74,11 @@ export function exactReviewMatch(comments, { report, revision, implementation },
 export function isDuplicateRequeue(sha, { onMain, containedInOtherReady }) {
   return !!sha && !onMain && containedInOtherReady;
 }
+
+/** The commit a queue entry name carries (SWP audit 2026-12-17, F1). scripts/queue.sh names an entry <branch>-$(git rev-parse --short HEAD); the abbreviation is
+ *  7 or more hex digits and GROWS with the repository, so no fixed length may be assumed. Returns the trailing 7-40 hex digits, or null. The caller must still prove
+ *  the candidate with `git cat-file -t` (an ambiguous or non-commit prefix is an error there, so it is rejected, never guessed). */
+export function suffixSha(name) { return (String(name || '').match(/-([0-9a-f]{7,40})$/) || [])[1] || null; }
+
+/** Honest source status for a fetch (F3): `ok` only when the fetch itself succeeded; an old remote-tracking ref that merely EXISTS is `cached`, never fresh. */
+export function fetchStatus({ fetched, haveRef }) { return fetched ? (haveRef ? 'ok' : 'failed') : haveRef ? 'cached' : 'failed'; }
