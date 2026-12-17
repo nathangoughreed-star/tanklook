@@ -8,7 +8,7 @@ import { addItem } from '../src/scene/itemEdit';
 import { lockObject } from '../src/scene/locks';
 import { setKeepTreeOn } from '../src/scene/keepFlag';
 import { PIECE_PINNED } from '../src/scene/keepTree';
-import { applyFixes, judgePlan } from '../src/shell/logic/keepFix';
+import { applyFixes, judgePlan, applyRefusal } from '../src/shell/logic/keepFix';
 import { bundleBlockers, bundleClears, applyPlan } from '../src/shell/logic/deals';
 import { SCENES } from '../src/examples/scenes';
 import { parseScene } from '../src/scene/validate';
@@ -88,5 +88,20 @@ describe('Equipment row labels (C3 polish)', () => {
     const { keepTreeOf } = await import('../src/scene/keepTree'), { shellNames } = await import('../src/shell/logic/keepFix');
     const rows = keepTreeOf(base(), shellNames).groups.find(g => g.id === 'equipment')!.rows;
     expect(rows.map(r => r.label)).toEqual(expect.arrayContaining(['Light', 'Filter', 'Heater']));
+  });
+});
+
+describe('C4: an Apply a kept item refused names that item', () => {
+  const refused = (reason: 'locks' | 'scope', violations: Parameters<typeof applyRefusal>[1] extends infer R ? (R extends { violations: infer V } ? V : never) : never) => ({ ok: false as const, reason, outside: [], violations });
+  it('flag on: a locks refusal names the kept piece; a stale or scope refusal keeps the old words; flag off keeps the old words', () => {
+    const t = base(); lockObject(t, stone(t).uid!, [...PIECE_PINNED]);
+    setKeepTreeOn(true);
+    const s = storeOf(t), v = s.guardCheck(s.scene.active, x => moveStone(x));
+    expect(v.length).toBeGreaterThan(0);
+    setKeepTreeOn(false); expect(applyRefusal(s, refused('locks', v), 'OLD')).toBe('OLD');   // flag off
+    setKeepTreeOn(true);
+    expect(applyRefusal(s, refused('locks', v), 'OLD')).toBe('Not applied: Hardscape > River stone 1 is kept.');
+    expect(applyRefusal(s, refused('scope', []), 'OLD')).toBe('OLD');
+    expect(applyRefusal(s, refused('locks', []), 'OLD')).toBe('OLD');
   });
 });
