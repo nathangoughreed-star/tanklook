@@ -1,0 +1,157 @@
+{
+ "item": "t6",
+ "sha": "5ca08e7654910e58c96af12f610178ede684eaba",
+ "fails": [],
+ "scenes": {
+  "bench-stress": {
+   "act": {
+    "ctrl": "{\"fishTris\":40960,\"draws\":8320904}",
+    "var": "{\"fishTris\":40960,\"draws\":8320760}",
+    "aa": "{\"fishTris\":40960,\"draws\":8320832}"
+   },
+   "reps": 5,
+   "stats": {
+    "cpuP50": {
+     "level": 31,
+     "varMean": 32.58,
+     "delta": {
+      "n": 5,
+      "mean": 1.58,
+      "half": 3.325,
+      "lo": -1.745,
+      "hi": 4.905
+     },
+     "pct": 5.097,
+     "aa": {
+      "n": 5,
+      "mean": -2.84,
+      "half": 6.681,
+      "lo": -9.521,
+      "hi": 3.841
+     },
+     "resolution": 6.681,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 40.926,
+     "varMean": 41.379,
+     "delta": {
+      "n": 5,
+      "mean": 0.453,
+      "half": 1.181,
+      "lo": -0.728,
+      "hi": 1.634
+     },
+     "pct": 1.107,
+     "aa": {
+      "n": 5,
+      "mean": -1.608,
+      "half": 4.176,
+      "lo": -5.784,
+      "hi": 2.568
+     },
+     "resolution": 4.176,
+     "verdict": "unresolved"
+    },
+    "gpuP95": {
+     "level": 53.804,
+     "varMean": 52.854,
+     "delta": {
+      "n": 5,
+      "mean": -0.95,
+      "half": 6.382,
+      "lo": -7.333,
+      "hi": 5.432
+     },
+     "pct": -1.766,
+     "aa": {
+      "n": 5,
+      "mean": -5.545,
+      "half": 11.878,
+      "lo": -17.422,
+      "hi": 6.333
+     },
+     "resolution": 11.878,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 45
+  },
+  "photo-60t": {
+   "act": {
+    "ctrl": "{\"fishTris\":1280,\"draws\":4618941}",
+    "var": "{\"fishTris\":1280,\"draws\":4618941}",
+    "aa": "{\"fishTris\":1280,\"draws\":4618941}"
+   },
+   "reps": 5,
+   "stats": {
+    "cpuP50": {
+     "level": 3.1,
+     "varMean": 3.38,
+     "delta": {
+      "n": 5,
+      "mean": 0.28,
+      "half": 1.603,
+      "lo": -1.323,
+      "hi": 1.883
+     },
+     "pct": 9.032,
+     "aa": {
+      "n": 5,
+      "mean": 0.02,
+      "half": 1.752,
+      "lo": -1.732,
+      "hi": 1.772
+     },
+     "resolution": 1.752,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 24.279,
+     "varMean": 24.209,
+     "delta": {
+      "n": 5,
+      "mean": -0.07,
+      "half": 0.33,
+      "lo": -0.4,
+      "hi": 0.26
+     },
+     "pct": -0.288,
+     "aa": {
+      "n": 5,
+      "mean": -0.163,
+      "half": 0.393,
+      "lo": -0.556,
+      "hi": 0.23
+     },
+     "resolution": 0.393,
+     "verdict": "unresolved"
+    },
+    "gpuP95": {
+     "level": 26.274,
+     "varMean": 25.27,
+     "delta": {
+      "n": 5,
+      "mean": -1.004,
+      "half": 1.992,
+      "lo": -2.997,
+      "hi": 0.988
+     },
+     "pct": -3.821,
+     "aa": {
+      "n": 5,
+      "mean": -0.459,
+      "half": 2.643,
+      "lo": -3.102,
+      "hi": 2.184
+     },
+     "resolution": 2.643,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 35
+  }
+ }
+}

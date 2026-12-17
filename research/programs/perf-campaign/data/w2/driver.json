@@ -1,0 +1,47 @@
+{
+ "steps": [
+  {
+   "name": "quiet-watch",
+   "exit": 0,
+   "sec": 2875,
+   "tail": ""
+  },
+  {
+   "name": "junction",
+   "exit": 0,
+   "sec": 0,
+   "tail": ""
+  },
+  {
+   "name": "build",
+   "exit": 0,
+   "sec": 8,
+   "tail": " time it awaits is included):\n  - plugin vite:prepare-out-dir renderStart (26%, 1.6s, 1 call)\nAdditional callback time came from the callbacks below and from callbacks under 1s.\n3 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:\n  - plugin vite:asset load (26 calls)\n  - plugin vite:build-html transform (2 calls)\n  - plugin vite:worker-import-meta-url transform (2 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.\n\u001b[39m\n"
+  },
+  {
+   "name": "run-t5",
+   "exit": 0,
+   "sec": 3650,
+   "tail": "2026-12-17T22:09:08.364Z start t5 5ca08e765 reps 5\n2026-12-17T23:09:24.903Z t5 done exit 0\n"
+  },
+  {
+   "name": "analyze-t5",
+   "exit": 0,
+   "sec": 1,
+   "tail": "5984}\",\"var\":\"{\\\"plantMeshes\\\":14,\\\"plantTris\\\":155984}\",\"aa\":\"{\\\"plantMeshes\\\":14,\\\"plantTris\\\":155984}\"}; n=5 reps; calls equal ctrl vs A/A: true; max CPU-busy reading 38 %)\n\n| stat | control level | variant level | delta (95 % interval) | % | A/A delta (95 % interval) | verdict |\n|---|---|---|---|---|---|---|\n| cpuP50 | 3.16 | 3.4 | 0.24 [-0.786, 1.266] | 7.595 | 0 [-1.287, 1.287] | unresolved |\n| gpuP50 | 24.257 | 24.27 | 0.013 [-0.122, 0.148] | 0.054 | -0.075 [-0.232, 0.082] | unresolved |\n| gpuP95 | 25.626 | 26.273 | 0.647 [-1.917, 3.211] | 2.525 | -0.711 [-1.704, 0.281] | unresolved |\n\n"
+  },
+  {
+   "name": "run-t6",
+   "exit": 0,
+   "sec": 1528,
+   "tail": "2026-12-17T23:09:58.945Z start t6 5ca08e765 reps 5\n2026-12-17T23:34:53.833Z t6 done exit 0\n"
+  },
+  {
+   "name": "analyze-t6",
+   "exit": 0,
+   "sec": 0,
+   "tail": "\\\":4618941}\",\"var\":\"{\\\"fishTris\\\":1280,\\\"draws\\\":4618941}\",\"aa\":\"{\\\"fishTris\\\":1280,\\\"draws\\\":4618941}\"}; n=5 reps; calls equal ctrl vs A/A: true; max CPU-busy reading 35 %)\n\n| stat | control level | variant level | delta (95 % interval) | % | A/A delta (95 % interval) | verdict |\n|---|---|---|---|---|---|---|\n| cpuP50 | 3.1 | 3.38 | 0.28 [-1.323, 1.883] | 9.032 | 0.02 [-1.732, 1.772] | unresolved |\n| gpuP50 | 24.279 | 24.209 | -0.07 [-0.4, 0.26] | -0.288 | -0.163 [-0.556, 0.23] | unresolved |\n| gpuP95 | 26.274 | 25.27 | -1.004 [-2.997, 0.988] | -3.821 | -0.459 [-3.102, 2.184] | unresolved |\n\n"
+  }
+ ],
+ "result": "DONE"
+}
