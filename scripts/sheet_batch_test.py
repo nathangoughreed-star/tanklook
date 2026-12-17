@@ -17,7 +17,7 @@ class T(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix='sbt'); self.sheets = os.path.join(self.tmp, 'sheets'); self.dl = os.path.join(self.tmp, 'dl'); os.makedirs(self.dl)
         if os.path.exists(SPECIES_TXT):
-            for base in ('cpd', 'auratus', 'gourami'):
+            for base in ('cpd', 'auratus', 'gourami', 'agassizii', 'clownknife', 'copperband'):
                 src = sb.base_species_txt(sb.DEFAULT_SHEETS, base)
                 if src: os.makedirs(os.path.join(self.sheets, f'{base}-b1-gen')); shutil.copy(src, os.path.join(self.sheets, f'{base}-b1-gen', 'species.txt'))
         os.makedirs(os.path.join(self.sheets, 'batch', 'looks'))
