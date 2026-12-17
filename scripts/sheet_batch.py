@@ -172,6 +172,36 @@ ROW 5: an exact recolouring of the full side view in row 1, in flat colours with
 CONSISTENCY: rows 1, 2 and 5 share the same body silhouette; rows 1 and 5 share the same full silhouette including fins; rows 2 and 3 have the same length and aligned ends; the front-view width matches the top-view width; every fin attaches at the same place in the picture and its colour map.'''
 
 
+# Round 2 (Nathan 2026-12-17, from ChatGPT's review of round 1): type D = format + photos + instructions limited to geometry and segmentation consistency; no proportions, colours or fin shapes dictated. Three generations per type per species (the round-1 sheet counts as the first for A, B, C).
+AB_GEOM = '''Create a reference sheet of a single adult {name} ({sci}) for 3D model reconstruction.
+
+Reference photos of this species are attached to this message. Decide how the fish looks (body shape, proportions, colours, markings, fin shapes) from the photos and what you know of the real animal. Do not copy the photo background, lighting, pose or any lettering. The instructions below are only about geometry and consistency between views.
+
+PRIMARY OBJECTIVE
+This is a technical reconstruction reference, not a set of separate illustrations. Every view must show the exact same rigid three-dimensional specimen with identical body proportions, fin attachment positions and landmarks. If requirements conflict, geometry takes priority over visual appearance.
+
+CANVAS AND LAYOUT
+* Portrait canvas, 2:3 width-to-height ratio, pure black (#000000) background.
+* Five horizontal rows (six views) separated by at least 3% of the canvas height of empty black space. Row 4 holds two views side by side.
+* All views use exactly the same physical scale. True orthographic projections, no perspective. No labels, rulers, borders, shadows or extra objects.
+* Side and top views share the same horizontal snout and caudal-peduncle coordinates.
+
+MASTER BODY
+First establish one finless three-dimensional body. All rows derive from this same body; the fins are attached to it without changing its shape, and each fin's attachment boundary stays the same in every view.
+ROW 1: side view with all fins. Left flank, head pointing right, body axis perfectly horizontal, every fin in a neutral resting position. Do not spread, enlarge, rotate or move any fin to make it easier to see; where a fin naturally overlaps the body, keep that overlap.
+ROW 2: the identical side view directly below at the same scale and position, with every fin removed precisely along its attachment boundary. This is a subtraction, not a new drawing: do not alter the head, snout, back, belly or caudal peduncle, and do not fill in or reshape the body where fins were. End the peduncle at the original caudal-fin attachment with a short vertical edge.
+ROW 3: true orthographic top view of the same finless body, head pointing right, snout and peduncle aligned with row 2. Maximum width matches the front view.
+ROW 4 left: true orthographic front view of the same finless body, looking at the mouth, same scale, upright and bilaterally symmetrical.
+ROW 4 right: the same front silhouette as flat colours, with the pectoral and pelvic fins added at their attachment points and resting angles: body solid mid-grey (#808080), pectoral fins solid yellow (#FFFF00), pelvic fins solid cyan (#00FFFF). No other fins, no texture, gradients or outlines.
+ROW 5: an exact geometric recolouring of row 1 (same outline, fin shapes and attachment positions, including overlaps), in flat colours with no texture, shading or outlines: body mid-grey (#808080), dorsal fin red (#FF0000), anal fin green (#00FF00), caudal fin blue (#0000FF), pectoral fin yellow (#FFFF00), pelvic fin cyan (#00FFFF), eye white (#FFFFFF), background black. Every colour boundary must coincide exactly with the fin's attachment boundary. Mark the pectoral fin's attachment point with a small solid black dot. Leave out the colour of any fin the species does not have.
+
+FINAL CONSISTENCY CHECK
+1. Rows 1, 2 and 5 have identical body silhouettes, and rows 1 and 5 identical full silhouettes including fins.
+2. Rows 2 and 3 have identical snout-to-peduncle length and aligned endpoints.
+3. Front-view width equals top-view maximum width.
+4. Every fin attaches at the same place in the picture and in its colour map.
+5. All views are at the same scale.
+Do not sacrifice cross-view geometric consistency to improve the look of any single view.'''
 AB_C_LINE = '\n\nREFERENCE PHOTOS of this species are attached to this message. Use them to decide how the fish looks. Do not copy the photo background, lighting, pose or any lettering; draw one clean specimen in the format above.'
 
 
@@ -225,6 +255,13 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=Fals
         for arm, (pr, why) in arms.items():
             items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B/C {r["name"]}: ' + {'A': 'A format only', 'B': 'B described (today)', 'C': 'C format + photos'}[arm], 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
                           'buildId': '', 'look': {'A': 'none (ChatGPT decides)', 'B': 'species.txt', 'C': 'photos only'}[arm], 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': True})
+    for i in AB_SPECIES:   # round 2: replicates 2 and 3 of A, B, C and three of D
+        if i not in fish: continue
+        r = fish[i]; fmt = AB_FORMAT.format(name=r['name'], sci=r['sci']); b0, bwhy = item_prompt(sheets, i, None)
+        txt = {'A': fmt, 'B': b0, 'C': fmt + AB_C_LINE, 'D': AB_GEOM.format(name=r['name'], sci=r['sci'])}
+        for arm, n in [(a, n) for a in 'ABC' for n in (2, 3)] + [('D', n) for n in (1, 2, 3)]:
+            items.append({'key': f'ab_{i}_{arm}_r{n}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'{r["name"]}: ' + {'A': 'type 1', 'B': 'type 2', 'C': 'type 3', 'D': 'type 4'}[arm] + f' #{n}', 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
+                          'buildId': '', 'look': 'round 2', 'prompt': txt[arm] if txt[arm] else None, 'blocked': bwhy if arm == 'B' else None, 'enabled': with_ab, 'nophotos': True})
     codes = make_codes([x['key'] for x in items], jload(os.path.join(sheets, 'batch', 'codes.json'), {}))
     jsave(os.path.join(sheets, 'batch', 'codes.json'), codes)
     for x in items: x['code'] = codes[x['key']]
