@@ -1,0 +1,610 @@
+{
+ "scenes": {
+  "betta-bowl": {
+   "n": 4,
+   "level": {
+    "n": 4,
+    "mean": 6.26,
+    "half": 0.73,
+    "lo": 5.53,
+    "hi": 6.99
+   },
+   "cpuLevel": {
+    "n": 4,
+    "mean": 1.65,
+    "half": 0.09,
+    "lo": 1.56,
+    "hi": 1.74
+   },
+   "rebuildDefaultMs": {
+    "n": 4,
+    "mean": 38.67,
+    "half": 3.22,
+    "lo": 35.45,
+    "hi": 41.9
+   },
+   "aaGpu": {
+    "n": 4,
+    "mean": 0.01,
+    "half": 0.02,
+    "lo": -0.01,
+    "hi": 0.03
+   },
+   "aaCpu": {
+    "n": 4,
+    "mean": -0.01,
+    "half": 0.2,
+    "lo": -0.21,
+    "hi": 0.19
+   },
+   "arms": {
+    "contact": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0,
+      "half": 0.07,
+      "lo": -0.06,
+      "hi": 0.07
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.04,
+      "half": 0.33,
+      "lo": -0.36,
+      "hi": 0.29
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 34.83,
+      "half": 3.12,
+      "lo": 31.71,
+      "hi": 37.94
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "219 -> 218",
+     "tris": "323059 -> 319059"
+    },
+    "ground": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0.02,
+      "half": 0.03,
+      "lo": -0.02,
+      "hi": 0.05
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.1,
+      "half": 0.19,
+      "lo": -0.09,
+      "hi": 0.29
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 36.25,
+      "half": 3.55,
+      "lo": 32.7,
+      "hi": 39.8
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "219 -> 219",
+     "tris": "323059 -> 323059"
+    },
+    "embed": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0.26,
+      "half": 0.2,
+      "lo": 0.06,
+      "hi": 0.46
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.1,
+      "half": 0.23,
+      "lo": -0.33,
+      "hi": 0.13
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 34.8,
+      "half": 4.55,
+      "lo": 30.25,
+      "hi": 39.35
+     },
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved",
+     "calls": "219 -> 217",
+     "tris": "323059 -> 320919"
+    },
+    "variety": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.07,
+      "half": 0.06,
+      "lo": -0.13,
+      "hi": -0.01
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.01,
+      "half": 0.26,
+      "lo": -0.28,
+      "hi": 0.25
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 35,
+      "half": 0.99,
+      "lo": 34.01,
+      "hi": 35.99
+     },
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved",
+     "calls": "219 -> 219",
+     "tris": "323059 -> 323059"
+    },
+    "roomlook": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.05,
+      "half": 0.03,
+      "lo": -0.08,
+      "hi": -0.02
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.26,
+      "half": 0.14,
+      "lo": 0.13,
+      "hi": 0.4
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 34.27,
+      "half": 2.57,
+      "lo": 31.71,
+      "hi": 36.84
+     },
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "resolved",
+     "calls": "219 -> 277",
+     "tris": "323059 -> 320475"
+    },
+    "fxnone": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -2.36,
+      "half": 0.22,
+      "lo": -2.58,
+      "hi": -2.14
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.24,
+      "half": 0.41,
+      "lo": -0.17,
+      "hi": 0.65
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 32.95,
+      "half": 4.02,
+      "lo": 28.93,
+      "hi": 36.97
+     },
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "unresolved",
+     "calls": "219 -> 274",
+     "tris": "323059 -> 314335"
+    }
+   }
+  },
+  "fig1": {
+   "n": 4,
+   "level": {
+    "n": 4,
+    "mean": 6.08,
+    "half": 0.24,
+    "lo": 5.84,
+    "hi": 6.32
+   },
+   "cpuLevel": {
+    "n": 4,
+    "mean": 1.13,
+    "half": 0.24,
+    "lo": 0.89,
+    "hi": 1.36
+   },
+   "rebuildDefaultMs": {
+    "n": 4,
+    "mean": 37.5,
+    "half": 0.79,
+    "lo": 36.71,
+    "hi": 38.29
+   },
+   "aaGpu": {
+    "n": 4,
+    "mean": 0.09,
+    "half": 0.4,
+    "lo": -0.31,
+    "hi": 0.5
+   },
+   "aaCpu": {
+    "n": 4,
+    "mean": -0.06,
+    "half": 0.14,
+    "lo": -0.2,
+    "hi": 0.07
+   },
+   "arms": {
+    "contact": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0.09,
+      "half": 0.23,
+      "lo": -0.14,
+      "hi": 0.31
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.07,
+      "half": 0.27,
+      "lo": -0.2,
+      "hi": 0.35
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 36.98,
+      "half": 2.45,
+      "lo": 34.53,
+      "hi": 39.42
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "93 -> 93",
+     "tris": "1180664 -> 1180664"
+    },
+    "ground": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.17,
+      "half": 0.18,
+      "lo": -0.35,
+      "hi": 0.01
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.04,
+      "half": 0.08,
+      "lo": -0.04,
+      "hi": 0.11
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 35.3,
+      "half": 3.14,
+      "lo": 32.16,
+      "hi": 38.44
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "93 -> 93",
+     "tris": "1180664 -> 1104304"
+    },
+    "embed": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.03,
+      "half": 0.23,
+      "lo": -0.26,
+      "hi": 0.2
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0,
+      "half": 0.19,
+      "lo": -0.19,
+      "hi": 0.19
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 37.52,
+      "half": 6.54,
+      "lo": 30.99,
+      "hi": 44.06
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "93 -> 93",
+     "tris": "1180664 -> 1180664"
+    },
+    "variety": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0,
+      "half": 0.14,
+      "lo": -0.14,
+      "hi": 0.15
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.04,
+      "half": 0.12,
+      "lo": -0.08,
+      "hi": 0.16
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 35.1,
+      "half": 1.61,
+      "lo": 33.49,
+      "hi": 36.71
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "93 -> 93",
+     "tris": "1180664 -> 1180664"
+    },
+    "roomlook": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.28,
+      "half": 0.11,
+      "lo": -0.39,
+      "hi": -0.17
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.28,
+      "half": 0.2,
+      "lo": 0.07,
+      "hi": 0.48
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 34.47,
+      "half": 0.64,
+      "lo": 33.83,
+      "hi": 35.12
+     },
+     "gpuVerdict": "resolved sign, below A/A resolution",
+     "cpuVerdict": "resolved",
+     "calls": "93 -> 152",
+     "tris": "1180664 -> 1177528"
+    },
+    "fxnone": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.59,
+      "half": 0.29,
+      "lo": -0.88,
+      "hi": -0.3
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.35,
+      "half": 0.15,
+      "lo": 0.2,
+      "hi": 0.5
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 34.13,
+      "half": 3.2,
+      "lo": 30.92,
+      "hi": 37.33
+     },
+     "gpuVerdict": "resolved",
+     "cpuVerdict": "resolved",
+     "calls": "93 -> 152",
+     "tris": "1180664 -> 1101168"
+    }
+   }
+  },
+  "photo-60t": {
+   "n": 4,
+   "level": {
+    "n": 4,
+    "mean": 26.48,
+    "half": 16.43,
+    "lo": 10.05,
+    "hi": 42.91
+   },
+   "cpuLevel": {
+    "n": 4,
+    "mean": 2.65,
+    "half": 0.69,
+    "lo": 1.96,
+    "hi": 3.34
+   },
+   "rebuildDefaultMs": {
+    "n": 4,
+    "mean": 206.65,
+    "half": 31.22,
+    "lo": 175.43,
+    "hi": 237.87
+   },
+   "aaGpu": {
+    "n": 4,
+    "mean": -2.91,
+    "half": 8.07,
+    "lo": -10.97,
+    "hi": 5.16
+   },
+   "aaCpu": {
+    "n": 4,
+    "mean": -0.06,
+    "half": 0.18,
+    "lo": -0.24,
+    "hi": 0.11
+   },
+   "arms": {
+    "contact": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 0.26,
+      "half": 2.52,
+      "lo": -2.26,
+      "hi": 2.78
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.16,
+      "half": 0.36,
+      "lo": -0.52,
+      "hi": 0.2
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 188.25,
+      "half": 46.99,
+      "lo": 141.26,
+      "hi": 235.24
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "194 -> 193",
+     "tris": "4618101 -> 4603701"
+    },
+    "ground": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -2.11,
+      "half": 1.14,
+      "lo": -3.25,
+      "hi": -0.97
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.13,
+      "half": 0.08,
+      "lo": -0.2,
+      "hi": -0.05
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 190.3,
+      "half": 28.36,
+      "lo": 161.94,
+      "hi": 218.66
+     },
+     "gpuVerdict": "resolved sign, below A/A resolution",
+     "cpuVerdict": "resolved sign, below A/A resolution",
+     "calls": "194 -> 194",
+     "tris": "4618101 -> 4432261"
+    },
+    "embed": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.45,
+      "half": 3.98,
+      "lo": -4.44,
+      "hi": 3.53
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": -0.06,
+      "half": 0.21,
+      "lo": -0.27,
+      "hi": 0.15
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 156.5,
+      "half": 20.4,
+      "lo": 136.1,
+      "hi": 176.9
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "194 -> 191",
+     "tris": "4618101 -> 4576629"
+    },
+    "variety": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": 1.32,
+      "half": 3.12,
+      "lo": -1.8,
+      "hi": 4.44
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.13,
+      "half": 0.42,
+      "lo": -0.3,
+      "hi": 0.55
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 192.27,
+      "half": 20.67,
+      "lo": 171.61,
+      "hi": 212.94
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "unresolved",
+     "calls": "194 -> 194",
+     "tris": "4618101 -> 4618101"
+    },
+    "roomlook": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -0.01,
+      "half": 2.11,
+      "lo": -2.12,
+      "hi": 2.1
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 1.05,
+      "half": 0.45,
+      "lo": 0.6,
+      "hi": 1.5
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 210.4,
+      "half": 49.34,
+      "lo": 161.06,
+      "hi": 259.74
+     },
+     "gpuVerdict": "unresolved",
+     "cpuVerdict": "resolved",
+     "calls": "194 -> 283",
+     "tris": "4618101 -> 4614917"
+    },
+    "fxnone": {
+     "gpuDelta": {
+      "n": 4,
+      "mean": -2.98,
+      "half": 1.34,
+      "lo": -4.32,
+      "hi": -1.64
+     },
+     "cpuDelta": {
+      "n": 4,
+      "mean": 0.43,
+      "half": 0.38,
+      "lo": 0.04,
+      "hi": 0.81
+     },
+     "rebuildMs": {
+      "n": 4,
+      "mean": 138.6,
+      "half": 14.34,
+      "lo": 124.26,
+      "hi": 152.94
+     },
+     "gpuVerdict": "resolved sign, below A/A resolution",
+     "cpuVerdict": "resolved",
+     "calls": "194 -> 279",
+     "tris": "4618101 -> 4373205"
+    }
+   }
+  }
+ }
+}
