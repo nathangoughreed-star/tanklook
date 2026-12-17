@@ -1,0 +1,17 @@
+# R267 E3: the question for Nathan (prepared 2026-12-17)
+
+**E3 = the colour and fin forms of 12 fish species** (threespot, betta, guppy, platy, molly, swordtail, angel, discus, zebra danio, tiger barb, fancy goldfish, black skirt tetra). They are the last place a legacy (pre-build-B) fish model is still drawn: each form repaints the species' old procedural plan. Everything else (female and albino looks) is already gone (E1, E2) and the other old plans are gone (C1, C2, queued).
+
+Pictures (one per species; green = the build-B look the species has now, grey = legacy form looks; a form marked est is listed by sellers but not pinned to one source):
+`e3-threespot.png e3-betta.png e3-guppy.png e3-platy.png e3-molly.png e3-swordtail.png e3-angel.png e3-discus.png e3-danio.png e3-tigerbarb.png e3-goldfish.png e3-blackskirt.png` (not committed, 4.5 MB: kept in the shared notes folder side-session-notes/local_dbfb7faa-.../r267-e3/).
+
+**Sold or not.** Every form in `src/data/forms.json` is, by that file's own rule (CM3), a form "sold within one species", so the 12 species are all sold in the forms shown; none of the 12 is a sex or albino look, so the 12-17 sex and albino rules do not apply to E3 directly. Per-species count of forms (colour + fin) and how many are `est` (not pinned to one source): threespot 3 (0 est), betta 22 (14), guppy 21 (12), platy 9 (4), molly 7 (5), swordtail 8 (7), angel 9 (2), discus 9 (4), danio 8 (1), tigerbarb 5 (0), goldfish 6 (6), blackskirt 9 (9). GloFish (a trademarked product line) is the forms of danio, tiger barb and black skirt that start `glo-`.
+
+**What E3 would remove, exactly:** the Forms menu in the Selection drawer for those 12 species, the whole GloFish group in the animals picker (and the "Lab" origin entry), and form names in stocking/summary text. A saved tank or share link that chose a form still loads (flag kept, drawn as the species' build-B look, one warning) so no tank breaks.
+
+**The question (one sentence):** The colour and fin forms of 12 fish species (betta koi, guppy strains, GloFish, goldfish varieties and so on) are still drawn on the old pre-build-B models: do you want them (A) kept as they are for now and rebuilt on build-B later, or (B) deleted now so each of those species shows only its build-B look, with the Forms menu and the GloFish group gone until replacements exist?
+
+- **A (keep, rebuild later):** nothing visible changes. About 12 old plans (plus the derived form plans) stay in the code, documented as the only legacy models left; the guard test keeps allowing exactly those. The rebuild (new build-B form looks, or a recolour of the build-B model) is a separate objective with its own cost.
+- **B (delete now):** every old fish model is gone and agents cannot confuse the two any more; the first-tank download shrinks a little more. Visible cost: users lose the whole Forms feature for 12 of the most popular species and the GloFish group, until replacements are built.
+
+**Recommendation: A.** The forms are all sold products (the dogfood audience buys these exact fish), the replacement does not exist yet, and B removes a whole picker group for nothing but tidiness. The old plans that remain are few (about 12) and the guard test already stops any new one. Queue "rebuild the 12 species' forms on build-B" as owed work (like R397), and delete the last plans when it lands. Nathan decides: this is a recommendation, not authorization.
