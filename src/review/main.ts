@@ -331,7 +331,7 @@ function step() {
 // always: REVIEW_LOOKS rows (the *b looks) are in LOOKS on every page load since 5f6b35d8, and without the loaders they have no plan (record run: 'cannot render angelb')
 {
   $('status').textContent = 'Loading the build-B fish…';
-  await import('../art/photoart').catch(e => console.warn(e)); await import('../art/photofish').then(m => m.loadPhotoFish()).catch(e => console.warn(e));
+  await import('../art/photofish').then(m => m.loadPhotoFish()).catch(e => console.warn(e));
 }
 if (gl) setTimeout(step, 0);
 else {
