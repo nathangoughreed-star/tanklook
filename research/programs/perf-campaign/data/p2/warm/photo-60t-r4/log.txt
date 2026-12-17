@@ -1,0 +1,20 @@
+[   0 s] vf-shots at cee37b163 (build 6000); fx sets: default | default | +roomshader | +roomstd | +roombevel | +roomshader,roombevel | +roomstd,roombevel
+[   1 s] photo-60t
+[  29 s]   photo-60t: ready in 19333 ms (188 draw calls, 4618101 triangles)
+[  81 s]   AA -> AA: GPU 20.6 -> 24.09 ms (paired delta 2.49, p95 9.3); CPU p95 4 -> 3.9; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 134 s]   AA -> B: GPU 26.66 -> 27.07 ms (paired delta 0.23, p95 5.75); CPU p95 3.6 -> 3.7; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 187 s]   AA -> C: GPU 22.68 -> 24.89 ms (paired delta -0.63, p95 12.21); CPU p95 3.9 -> 4; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 240 s]   AA -> Abev: GPU 22.49 -> 20.93 ms (paired delta -1.7, p95 3.75); CPU p95 3.6 -> 3.7; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 305 s]   AA -> Bbev: GPU 38.75 -> 39.78 ms (paired delta 1.79, p95 18.35); CPU p95 4.1 -> 4.1; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 357 s]   AA -> Cbev: GPU 26.51 -> 25.39 ms (paired delta 0.17, p95 8.31); CPU p95 3.6 -> 3.8; calls 188 -> 188; GPU queries valid/lost/timeout 240/0/0 -> 240/0/0
+[ 358 s] wrote research\programs\perf-campaign\data\p2\warm\photo-60t-r4\vf-shots.json
+
+--stderr--
+[2m10:04:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+
