@@ -7,6 +7,7 @@ import { youngLengths } from '../data/growth';
 import { volume } from './physics';
 import { countsAgainstWater, plural } from './stocking';
 import { soldBySex } from '../data/soldSex';
+import { showsSex } from '../data/dimorphism';
 import { pairingIn } from './pairs';
 import { whysAnimal } from './animalfit';
 import { floorOf } from './tankMin';
@@ -15,7 +16,7 @@ import type { TankSetup } from './types';
 
 export function crowdWarnings(S: TankSetup): string[] {
   const n = new Map<string, number>(), males = new Map<string, number>();
-  for (const f of S.fish) { const sp = getSpecies(f.species); if (sp && countsAgainstWater(sp)) { n.set(sp.id, (n.get(sp.id) ?? 0) + 1); if (f.gender ? f.gender === 'm' : f.sex !== 'f' && soldBySex(sp.id)) males.set(sp.id, (males.get(sp.id) ?? 0) + 1); } }
+  for (const f of S.fish) { const sp = getSpecies(f.species); if (sp && countsAgainstWater(sp)) { n.set(sp.id, (n.get(sp.id) ?? 0) + 1); if (soldBySex(sp.id) && (f.gender ? f.gender === 'm' : f.sex !== 'f')) males.set(sp.id, (males.get(sp.id) ?? 0) + 1); } }
   const litres = volume(S.tank).litres, out: string[] = [];
   for (const [id, k] of n) {
     const c = CARE[id], mx = mostFor(c, litres, S.tank.L) ?? (c?.solo ? 1 : undefined), name = getSpecies(id)!.name;
@@ -60,7 +61,7 @@ export function compatRisks(S: TankSetup): { level: 'high' | 'concern'; items: s
   const paired = sp.filter(s => {
     if (!CARE[s.id]?.guard) return false;
     const mine = S.fish.filter(f => f.species === s.id);
-    return pairingIn(S, s.id) === 'established' || (mine.some(f => f.sex === 'f') && mine.some(f => f.sex !== 'f'));
+    return pairingIn(S, s.id) === 'established' || (showsSex(s.id) && mine.some(f => f.sex === 'f') && mine.some(f => f.sex !== 'f'));   // R413: a stored random sex is no pair
   });
   const claimed = paired.reduce((n, s) => n + CARE[s.id].guard!, 0);
   if (paired.length && area < 2 * claimed && sp.filter(o => o.cat.endsWith('-fish')).length > 1)

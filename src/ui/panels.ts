@@ -46,6 +46,7 @@ import { GRAIN_LOOK, SUBSTRATES, drawFishCard } from '../art/placeholder';
 import { drawSnailCard } from '../art/snails';
 import { drawSessileCard } from '../art/sessile';
 import { SPECIES, fishTL, getSpecies, searchSpecies, speciesOf, speciesTag, type Sex, type Species } from '../data/species';
+import { showsSex } from '../data/dimorphism';
 import { BACKGROUNDS, STAND_FINISHES } from '../render/build';
 import { BACKDROPS } from '../render/backdrop';
 import { gearShown, setGearShown } from '../render/gear3d';
@@ -2089,7 +2090,7 @@ export function attachPanels(store: Store, viewer: Viewer) {
     const two = !!f && pairRule(f.species) && s.fish.filter(x => x.species === f.species).length === 2, pr = two ? pairingIn(s, f!.species) : undefined;
     $('pairRow').hidden = !two;
     $('pairE').classList.toggle('on', two && pr === 'established'); $('pairC').classList.toggle('on', two && pr === 'unconfirmed'); $('pairU').classList.toggle('on', two && pr === 'unknown');
-    const hr = fsp && HERP[fsp.sci];
+    const hr = fsp && showsSex(fsp.id) && HERP[fsp.sci];
     $('genRow').hidden = !hr; $('genHint').hidden = !hr; $('genHint').textContent = hr ? hr.sexing.how : '';
     $('genU').classList.toggle('on', !!hr && !f!.gender); $('genM').classList.toggle('on', !!hr && f!.gender === 'm'); $('genF').classList.toggle('on', !!hr && f!.gender === 'f');
 

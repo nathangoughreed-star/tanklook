@@ -7,6 +7,7 @@ import { placeNew, randomPose, randomSize } from './scatter';
 import { groundHeight, nearestLand } from './terrain';
 import type { Fish, TankSetup } from './types';
 import { LIMITS } from './validate';
+import { giveRandomSex } from './randomSex';
 import type { PlaceAt } from '../interact/pointer';
 
 /** A saltwater tank: salt set and water on (a dry tank lists the freshwater and land animals). */
@@ -55,7 +56,7 @@ export function applyCount(s: TankSetup, sp: Species, to: (n: number) => number,
   if (n < mine.length) { const drop = new Set(mine.slice(n).map(f => f.id)); s.fish = s.fish.filter(f => !drop.has(f.id)); return; }
   for (let id = o.first; mine.length < n; id++) {
     const f: Fish = { id, species: sp.id, x: s.tank.L / 2, y: 0, depth: s.tank.D / 2, ...randomPose(sp, r, 0), ...(sex && sp.female ? { sex } : {}) };
-    randomSize(f, sp, o.pct, r);
+    randomSize(f, sp, o.pct, r); giveRandomSex(f, sp);   // R413
     mine.push(f); s.fish.push(f); added.add(id);
   }
   placeNew(s, r, added);

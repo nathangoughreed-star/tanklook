@@ -7,6 +7,7 @@ import { drawSessileCard } from '../art/sessile';
 import { scopeSpecies, speciesInScope } from '../scope';
 import { CARE } from '../data/care';
 import { HERP, herpGroup } from '../data/herpstock';
+import { soldBySex } from '../data/soldSex';
 import { TANK_MODELS } from '../data/tanks';
 import type { Units } from '../scene/types';
 import { categoriesInScope, SPECIES, searchSpecies, speciesTag, type Category, type Species } from '../data/species';
@@ -127,7 +128,7 @@ export function attachStockGallery(view: HTMLElement, pick: (id: string) => void
   };
 
   const tile = (sp: Species, mate?: Mate) => {
-    const c = CARE[sp.id], min = c?.bands?.ok ?? c?.group, tag = speciesTag(sp), rule = HERP[sp.sci], hg = rule && herpGroup(rule);
+    const c = CARE[sp.id], min = c?.bands?.ok ?? c?.group, tag = speciesTag(sp), rule = HERP[sp.sci], hg = rule && herpGroup(rule, soldBySex(sp.id));
     // a reptile or amphibian says how it takes company (a badge in place of "kept alone"), and the floor a group needs
     const grp = hg ? `<span class="sgGrp ${hg.kind}">${esc(hg.label)}${hg.kind === 'alone' ? '' : `<em>${hg.n} need ${floorText(hg.floor, rule.hMin, sp.habitat !== 'water')}</em>`}</span>` : '';
     const bits = [sp.tl ? `adult ${inchText(sp.tl)}` : '', hg ? '' : min && min > 1 ? `group of ${min}+` : c?.solo ? 'kept alone' : '', tag].filter(Boolean).join(' · ');

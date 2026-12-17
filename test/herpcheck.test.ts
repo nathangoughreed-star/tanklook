@@ -72,7 +72,7 @@ describe('herp stocking check', () => {
     expect(lv(two('f', 'f'), 'Crested gecko', 'warn')).toEqual([]);
     expect(lv(two(undefined, 'f'), 'Crested gecko', 'note').join()).toMatch(/not sexed yet/);
     const darts = (a: 'm' | 'f', b: 'm' | 'f') => setup(24, 18, 18, ['dartfrog', 'dartfrog'], false, [{ gender: a }, { gender: b }]);
-    expect(lv(darts('f', 'f'), 'Dyeing dart frog', 'warn').join()).toMatch(/females/);
+    expect(lv(darts('f', 'f'), 'Dyeing dart frog', 'warn').join()).not.toMatch(/females/);   // R413: dart frogs are sold unsexed: no sex lines
     expect(lv(darts('m', 'f'), 'Dyeing dart frog', 'warn').join()).not.toMatch(/females/);
   });
   it('every rule has a sexing note, a growth curve and a final adult stage', () => {

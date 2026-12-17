@@ -3,6 +3,9 @@
 // Before this the mandarin's live-pod line sat in groups.ts as its "avoid" band message, which a count of 1 never reaches, so it never showed.
 // Wording only, no numbers: the lines that were band messages in groups.ts (P1 data, research/groups-sources.md) moved here.
 
+import { soldBySex } from './soldSex';
+import { SEX_FREE_NEEDS } from './sexFree';
+
 /** feeding = what it eats and whether the tank supplies it; maturity = how established the tank must be; environment = a fixture or condition */
 export type NeedKind = 'feeding' | 'maturity' | 'environment';
 /** rules-spec section 3: S3 death or injury, S2 chronic harm, S1 reduced success */
@@ -92,6 +95,8 @@ const KIND_NAME: Record<NeedKind, string> = { feeding: 'food supply', maturity: 
 
 /** The species' essential conditions for a plan, independent of how many are kept. The engine models none of them yet, so each is
  *  'unchecked' (rules-spec section 3: report the limitation; never imply another answer would fix it). */
+// R413: no sex or ratio wording for a species not sold by sex (data/sexFree.ts)
+for (const [id, fixes] of Object.entries(SEX_FREE_NEEDS)) if (NEEDS[id] && !soldBySex(id)) NEEDS[id] = NEEDS[id].flatMap(n => { const f = fixes.find(([from]) => n.text.startsWith(from)); return !f ? [n] : f[1] === null ? [] : [{ ...n, text: f[1] }]; });
 export function needsOf(id: string): NeedResult[] {
   return (NEEDS[id] ?? []).map(n => ({ ...n, status: 'unchecked' as const }));
 }

@@ -19,6 +19,7 @@ import { footprint } from './shape';
 import { isGardenPiece } from './openTop';
 import { carryUids, drawnUids } from './uid';
 import type { Fish, Item, LayoutId, Tank, TankSetup } from './types';
+import { giveRandomSex } from './randomSex';
 
 /** Share of the tank's bioload cap each animal stop fills (None .. Full). Full stays under the cap. Since lane SR (2026-10-26) this is the
  *  stops' SHARES of the Full target: a stop reads its share of FULL_READING in the stocking engine (what the tile shows), not of the
@@ -174,7 +175,7 @@ export function starterAnimals(s: TankSetup, firstId: number): Fish[] {
   for (const [sp, n] of count) for (let i = 0, males = 0; i < n; i++) {
     const female = !!sp.female && (i % 2 === 1 || males >= maleCap(sp)); if (!female) males++;
     const f: Fish = { id: next++, species: sp.id, x: T.L / 2, y: 0, depth: T.D / 2, ...randomPose(sp, r, 0), ...(female ? { sex: 'f' as const } : {}) };
-    randomSize(f, sp, 100, r); fish.push(f); ids.add(f.id);
+    randomSize(f, sp, 100, r); giveRandomSex(f, sp); fish.push(f); ids.add(f.id);
   }
   const t = { ...s, fish };
   placeNew(t, r, ids);

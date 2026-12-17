@@ -6,15 +6,19 @@ import { bodyPlan, artMeta } from '../src/art/fishgen';
 import { formArt, FORMS } from '../src/art/forms';
 import fishLive from '../src/data/fishLive.json';
 import speciesJson from '../src/data/species.json';
+import { showsSex } from '../src/data/dimorphism';
 
 const live = (fishLive as any).live as Record<string, { look: string }>;
 const rows = (speciesJson.species as any[]).filter(r => r.female);
-const fishRows = rows.filter(r => live[r.id]);
+const allFishRows = rows.filter(r => live[r.id]);
+// R413 (2026-12-17): a species whose sex the app does not show (not sold by sex, not significantly dimorphic) has no separate female look or size
+const fishRows = allFishRows.filter(r => showsSex(r.id));
 
 describe('R267 E1: female pictures', () => {
   it('25 fish have a female, none with its own art; the 4 non-fish keep theirs', () => {
-    expect(fishRows.length).toBe(25);
-    for (const r of fishRows) expect(r.female.art, r.id).toBeUndefined();
+    expect(allFishRows.length).toBe(25);
+    for (const r of allFishRows) expect(r.female.art, r.id).toBeUndefined();
+    for (const r of allFishRows.filter(r => !showsSex(r.id))) { expect(getSpecies(r.id)!.female, r.id).toBeUndefined(); expect(getSpecies(r.id)!.sexHidden, r.id).toBe(true); }
     for (const r of rows.filter(r => !live[r.id])) expect(r.female.art, r.id).toBeTruthy();
   });
   it('she is the species look at the female size, with her sex mechanics intact', () => {

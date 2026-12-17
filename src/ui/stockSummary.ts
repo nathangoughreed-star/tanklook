@@ -10,6 +10,8 @@ import { needsOf } from '../data/careNeeds';
 import { openTopProblem } from '../data/lidNeed';
 import { grazerLevel, grazerShort } from '../data/grazers';
 import { getSpecies, type Species } from '../data/species';
+import { soldBySex } from '../data/soldSex';
+import { showsSex } from '../data/dimorphism';
 import { predationUnresearched, whysAnimal } from '../scene/animalfit';
 import { volume } from '../scene/physics';
 import { nitrogenV2, nitrateFailureText } from '../scene/nitrogen';
@@ -139,7 +141,7 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
     by[c].push({ level: lv, text, ...(also ? { also } : {}), ...(pct !== undefined ? { pct } : {}), ...(go ? { go } : {}), ...(support ? { support } : {}), ...(basis ? { basis } : {}), ...(judg ? { judgment: true as const } : {}), ...(keep ? { keptRed: true as const } : {}), ...(lv !== level ? { capped: true as const } : {}) });
   };
   const count = new Map<string, number>(), fem = new Map<string, number>();
-  for (const f of S.fish) { const sp = getSpecies(f.species); if (!sp || !countsAgainstWater(sp)) continue; count.set(sp.id, (count.get(sp.id) ?? 0) + 1); if (f.sex === 'f' || f.gender === 'f') fem.set(sp.id, (fem.get(sp.id) ?? 0) + 1); }
+  for (const f of S.fish) { const sp = getSpecies(f.species); if (!sp || !countsAgainstWater(sp)) continue; count.set(sp.id, (count.get(sp.id) ?? 0) + 1); if ((f.sex === 'f' || f.gender === 'f') && showsSex(sp.id)) fem.set(sp.id, (fem.get(sp.id) ?? 0) + 1); }
   const sp = [...count.keys()].map(id => getSpecies(id)!) as Species[];
   const noData = new Map<string, Set<string>>(); // species name -> checks that did not fire
   const none = (s: Species, check: string) => { if (!noData.has(s.name)) noData.set(s.name, new Set()); noData.get(s.name)!.add(check); };
@@ -182,8 +184,8 @@ export function stockSummary(S: TankSetup, r: Stocking, mins: MinWarn[], units: 
     for (const s of sp) for (const o of sp) if (predationUnresearched(s, o).includes(s)) against.set(s.id, [...(against.get(s.id) ?? []), o]);
     for (const [id, os] of against) by.behaviour.push({ level: 'unknown', notResearched: true, text: `Predation not researched for ${getSpecies(id)!.name} (against ${os.map(o => o.name).join(', ')}): no data on whether it eats them, so no warning is not a pass` }); }
   // EV4 (R225): a one-per-tank species (betta: CARE solo, cited) counted with itself. The pair loop above skips a species against itself, so three bettas were only "expect fighting".
-  for (const s of sp) { const males = count.get(s.id)! - (fem.get(s.id) ?? 0);
-    if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)${bettaEvidence(s.id) ? ` (${bettaEvidence(s.id)})` : ''}`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
+  for (const s of sp) { const sexAware = soldBySex(s.id), males = count.get(s.id)! - (sexAware ? fem.get(s.id) ?? 0 : 0);   // R413: a species not sold by sex has no male count to name
+    if (CARE[s.id]?.solo && males > 1) add('behaviour', 'problem', sexAware ? `${males} male ${s.name} together: they fight, often to injury; keep one male per tank (set the sex of the ones that are female)${bettaEvidence(s.id) ? ` (${bettaEvidence(s.id)})` : ''}` : `${males} ${s.name} together: they fight, often to injury; keep one per tank${bettaEvidence(s.id) ? ` (${bettaEvidence(s.id)})` : ''}`, undefined, undefined, undefined, undefined, { ids: [s.id], fields: ['solo', 'temper'] }); }
   // Goldfish beside a betta: the engine named only the shared 75 F. The waste load and the harassment are judgment (no source on file), so Caution.
   if (count.has('goldfish') && count.has('betta')) add('behaviour', 'caution', `Fancy goldfish with Betta: goldfish make several times the waste of a betta-sized fish and eat fast enough to starve it at feeding, and the betta's long fins draw nipping: expect harassment (our judgment: no source on file)`);
   for (const s of sp) { const c = CARE[s.id]; if (c && !c.gh) none(s, 'hardness range'); }

@@ -5,6 +5,9 @@ import { SPECIES, type Category } from './species';
 import { WATER } from './climatedata';
 import { CHEM, GROUP, MARINE_PH } from './waterchem';
 import { GROUPS, type GroupCare } from './groups';
+import { soldBySex } from './soldSex';
+import { showsSex } from './dimorphism';
+import { SEX_FREE_MSG } from './sexFree';
 
 /** 1 beginner, 2 intermediate, 3 expert. */
 export type Expertise = 1 | 2 | 3;
@@ -159,3 +162,11 @@ for (const [id, n] of Object.entries(GROUP)) { const c = CARE[id]; if (c) c.grou
 for (const sp of SPECIES) if (sp.salt && CARE[sp.id]) CARE[sp.id].ph = MARINE_PH;
 // Group bands, caps, sex ratios and habitat limits (lane P1, 2026-10-20; data/groups.ts, sources in research/groups-sources.md).
 for (const [id, g] of Object.entries(GROUPS)) { const c = CARE[id]; if (c) Object.assign(c, g); }
+// R413 (Nathan 2026-12-17): a species not sold by sex gets no line that names a sex or a ratio (data/sexFree.ts); one the app shows no sex for
+// (not sold by sex, not significantly dimorphic) also loses its sex ratio, so it has one count: SEX_HIDDEN lists them (animals added to
+// them still get a random stored sex, scene/randomSex.ts).
+export const SEX_HIDDEN = new Set<string>();
+for (const [id, c] of Object.entries(CARE)) {
+  if (!soldBySex(id)) { for (const [k, v] of Object.entries(SEX_FREE_MSG[id] ?? {})) { c.msg = { ...c.msg }; if (v === null) delete (c.msg as Record<string, string>)[k]; else (c.msg as Record<string, string>)[k] = v; } }
+  if (!showsSex(id)) { if (c.sexed || c.males) SEX_HIDDEN.add(id); delete c.sexed; delete c.males; }
+}

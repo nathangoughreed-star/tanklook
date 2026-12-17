@@ -5,6 +5,7 @@
 import { HERP, floorFor, SQFT_MM2, type HerpRule } from '../data/herpstock';
 import { firstFail, lengthIn, span } from './outgrows';
 import { fishTL, getSpecies } from '../data/species';
+import { soldBySex } from '../data/soldSex';
 import { footprint } from './shape';
 import { minDataOf } from './tankMin';
 import { countsAgainstWater } from './stocking';
@@ -55,11 +56,11 @@ export function herpCheck(S: TankSetup): StockIssue[] {
     const { sci, rule: r, who, n, grown, need, want, hNeed, area, raw, height, tiered } = x;
     const kid = grown ? '' : ' at this size';
     const group = S.fish.filter(f => getSpecies(f.species)?.sci === sci);
-    if (r.max !== undefined && n > r.max) out.push({ level: 'warn', who, text: `${plural(n, 'animal')}: sources support at most ${r.max} together. ${r.group}` });
-    else if (n >= 2 && (r.max ?? 2) > 1 && !(r.social && n >= r.social)) out.push({ level: 'note', who, text: `${plural(n, 'animal')} together. ${r.group}` });
+    if (r.max !== undefined && n > r.max) out.push({ level: 'warn', who, text: `${plural(n, 'animal')}: sources support at most ${r.max} together. ${soldBySex(x.id) ? r.group : r.groupNeutral ?? r.group}` });
+    else if (n >= 2 && (r.max ?? 2) > 1 && !(r.social && n >= r.social)) out.push({ level: 'note', who, text: `${plural(n, 'animal')} together. ${soldBySex(x.id) ? r.group : r.groupNeutral ?? r.group}` });
     if (r.social && n < r.social) out.push({ level: 'note', who, text: `${n === 1 ? 'A single frog' : 'A pair'} is lonely: keep ${r.social} or more.` });
     const m = group.filter(a => a.gender === 'm').length, fe = group.filter(a => a.gender === 'f').length, u = n - m - fe;
-    if (n >= 2) {
+    if (n >= 2 && soldBySex(x.id)) {   // R413: no sex lines for a species not sold by sex
       if (r.males2 && m >= 2) out.push({ level: 'warn', who, text: `${m} males: males fight, even in a big enclosure. Keep one male.` });
       if (r.females2 && fe >= 2) out.push({ level: 'warn', who, text: `${fe} females: females turn on each other as they mature. Keep one, or be ready to separate them.` });
       if (r.mixed && m && fe) out.push({ level: 'note', who, text: 'A male and a female together will breed, again and again, which wears the female out.' });

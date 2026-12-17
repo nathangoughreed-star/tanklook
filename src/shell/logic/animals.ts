@@ -4,6 +4,7 @@
 import { checkMgrOn } from '../../scene/issues/checkmgr';
 import { missingNeedsOf, needWarnOn } from '../../scene/needwarn';
 import { SPECIES, fishTL, getSpecies, searchSpecies, gloForm, speciesOf, speciesTag, type Sex, type Species } from '../../data/species';
+import { showsSex } from '../../data/dimorphism';
 import { HERP } from '../../data/herpstock';
 import { pairRule } from '../../data/groups';
 import { pairingIn, setPairing } from '../../scene/pairs';
@@ -147,7 +148,7 @@ export interface StockView { rows: StockRow[]; total: number; misfits: number; m
 
 /** R156: adult length, and where the animals are now. A fish with no recorded length is an adult for the engine, so only an entered young size shows a growing line. */
 export function sizeLine(S: TankSetup, sp: Species, sex: Sex | undefined, units: Units): string {
-  const adult = sex === 'f' && sp.female ? sp.female.tl : sp.tl, mine = S.fish.filter(f => f.species === sp.id && (sex === 'f') === (f.sex === 'f') && f.tl !== undefined).map(f => f.tl!);
+  const adult = sex === 'f' && sp.female ? sp.female.tl : sp.tl, mine = S.fish.filter(f => f.species === sp.id && (!sp.female || (sex === 'f') === (f.sex === 'f')) && f.tl !== undefined).map(f => f.tl!);
   const jv = lifeStages(sp)?.[1], base = `${jv && jv[1] < adult * 0.9 ? `Juvenile about ${fmtLenShort(jv[1], units)} (estimate), a` : 'A'}dult about ${fmtLenShort(adult, units)}`; // juvenile = the life-stage share (data/lifestages.ts), tagged estimate
   if (!mine.length) return base;
   const now = Math.min(...mine);
@@ -305,7 +306,7 @@ const PAIR_CHOICES: [Pairing, string][] = [['established', 'Established'], ['unc
 export function selectionView(S: TankSetup, id: number | null | undefined, units: Units, measure?: (f: Fish) => { len: number; ref: number } | null, extra = 0): SelectionView | null {
   const f = id == null ? undefined : S.fish.find(x => x.id === id), sp = f && getSpecies(f.species); if (!f || !sp) return null;
   const fmt = (mm: number) => fmtLen(mm, units), m = measure?.(f) ?? null;
-  const two = pairRule(f.species) && S.fish.filter(x => x.species === f.species).length === 2, hr = HERP[sp.sci];
+  const two = pairRule(f.species) && S.fish.filter(x => x.species === f.species).length === 2, hr = showsSex(sp.id) ? HERP[sp.sci] : undefined;   // R413: no Sex (tracked) row where the app shows no sex
   const lines: [string, string][] = [
     ['Length', f.tl ? `${fmt(f.tl)} (adult ${fmt(sp.tl)})` : `adult ${fmt(sp.tl)}`],
     ['Depth behind glass', fmt(f.depth)],

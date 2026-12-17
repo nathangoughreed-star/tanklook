@@ -18,6 +18,8 @@ export interface HerpRule {
   max?: number;
   /** from this many animals on, the sex and size-match advice applies */
   group: string;
+  /** R413: the same advice without a sex, for a species not sold by sex (data/soldSex.ts); absent = `group` has none to remove */
+  groupNeutral?: string;
   /** other categories it can share with (its own species always can) */
   mates: string[];
   /** why it keeps no other company, or what it can have */
@@ -58,6 +60,7 @@ export const HERP: Record<string, HerpRule> = {
   'Anolis carolinensis': {
     name: 'Green anole', min: 1.5, rec: 2.25, each: 0.75, hMin: 24, max: 4,
     group: 'One male only (males fight and display at each other); a male with up to three females works. Keep them similar in size.',
+    groupNeutral: 'A small group needs a big enclosure with plenty of cover; keep them similar in size.',
     mates: [], mateNote: 'It is a small climber that wants humid air and a warm basking spot; a bigger lizard or a frog is the wrong company.',
     // growth and sexing from general keeper knowledge, not searched (research gap): hatchlings are about 50 mm, adult at 8 to 12 months
     grow: [[0, 50], [3, 100], [8, 160], [12, 180]], stages: [{ to: 100, k: 0.5, h: 12 }, { to: 1e9, k: 1 }],
@@ -68,6 +71,7 @@ export const HERP: Record<string, HerpRule> = {
   'Anolis sagrei': {
     name: 'Brown anole', min: 1.5, rec: 2.25, each: 0.75, hMin: 18, max: 4,
     group: 'One male only; a male with up to three females is the usual group. No brown-anole-specific figure was found, so this follows the green anole.',
+    groupNeutral: 'A small group needs a big enclosure with plenty of cover; keep them similar in size. No brown-anole-specific figure was found, so this follows the green anole.',
     mates: [], mateNote: 'It is a small, fast lizard that wants a basking spot and moderate humidity; it outcompetes and eats smaller lizards.',
     grow: [[0, 45], [3, 90], [8, 150], [12, 180]], stages: [{ to: 90, k: 0.5, h: 12 }, { to: 1e9, k: 1 }],
     sexing: { from: 3, how: 'Males have a red-orange dewlap, a bigger head and body and a pair of bulges behind the vent; females have a small dewlap or none and often a pale back stripe.' },
@@ -83,6 +87,7 @@ export const HERP: Record<string, HerpRule> = {
   'Dendrobates tinctorius': {
     name: 'Dyeing dart frog', min: 1.5, rec: 2.25, each: 1, hMin: 12, max: 3,
     group: 'A male and a female is the standard pair. Females turn on each other from about 10 to 16 months; two or three males with one female is reported to work. Be ready to separate them.',
+    groupNeutral: 'A pair or a small group; keep them similar in size and be ready to separate them if one is bullied.',
     mates: [], mateNote: 'It is toxic to tankmates and shy; other species compete for food and carry different diseases.',
     grow: [[0, 12], [3, 16], [8, 30], [15, 45]], stages: [{ to: 25, k: 0.6 }, { to: 1e9, k: 1 }],
     sexing: { from: 9, how: 'Hard before 8 to 10 months. Males have wider toe discs; females are larger, rounder and carry eggs. A DNA test settles it.' },
@@ -134,13 +139,13 @@ export const floorFor = (r: HerpRule, n: number): [number, number] => [r.min + r
  *  'group' = no most-together and no sex that fights; 'care' = a few together under conditions (a most-together or a sex rule);
  *  'alone' = one to an enclosure. `floor` = recommended sq ft for `n` animals (the smallest group worth showing). */
 export interface HerpGroup { kind: 'group' | 'care' | 'alone'; label: string; n: number; floor: number }
-export function herpGroup(r: HerpRule): HerpGroup {
+export function herpGroup(r: HerpRule, sexAdvice = true): HerpGroup {
   if (r.max === 1) return { kind: 'alone', label: 'Kept alone', n: 1, floor: r.rec };
   if (!r.max && !r.males2 && !r.females2) {
     const n = Math.max(3, r.social ?? 0);
     return { kind: 'group', label: 'Does well in a group', n, floor: floorFor(r, n)[1] };
   }
-  const how = r.males2 && r.mixed ? 'females only' : r.males2 ? 'one male' : r.females2 ? 'one female' : 'size-matched';
+  const how = !sexAdvice ? 'size-matched' : r.males2 && r.mixed ? 'females only' : r.males2 ? 'one male' : r.females2 ? 'one female' : 'size-matched';
   return { kind: 'care', label: `Small group with care (${how}${r.max ? `, at most ${r.max}` : ''})`, n: 2, floor: floorFor(r, 2)[1] };
 }
 

@@ -7,6 +7,7 @@ import { CARE, EXPERTISE_NAME } from '../data/care';
 import { rosterTiers, type CostTiers } from '../demand/tiers';
 import { bandMessage, bandOf, groupTone, fightsOverCount, malesWarning, mostFor, mostMalesFor, PAIR_FORMERS, pairRule, type GroupBand, type GroupTone } from '../data/groups';
 import { soldBySex } from '../data/soldSex';
+import { giveRandomSex } from '../scene/randomSex';
 import { needLine, needsOf, type NeedSeverity } from '../data/careNeeds';
 import { getSpecies, SPECIES, type Species } from '../data/species';
 import { TANK_MODELS, tankFromModel, type TankModel } from '../data/tanks';
@@ -48,6 +49,7 @@ export function sexFish(have: Fish[], p: Pk): void {
     const female = sexed && i >= p.n && i < p.n + (p.f ?? 0), unsexed = sexed && i >= p.n + (p.f ?? 0);
     if (sp?.female) { if (female) f.sex = 'f'; else delete f.sex; }
     if (sexed) { if (unsexed) delete f.gender; else f.gender = female ? 'f' : 'm'; }
+    if (!sexed) giveRandomSex(f, sp);   // R413: a species whose sex the app does not show: a random sex is stored, nothing reads it
     if (p.albino && (sp?.albino || sp?.albinoHeld)) f.albino = true;   // never removed here: an Albino switched off in the editor stays off
   });
 }

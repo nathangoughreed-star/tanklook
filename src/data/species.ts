@@ -5,6 +5,7 @@ import { herpMeta } from '../art/herps';
 import { snailAspect, snailRest } from '../art/snails';
 import { sessileMeta } from '../art/sessile';
 import type { Surface } from '../scene/types';
+import { showsSex } from './dimorphism';
 import data from './species.json';
 
 export type Habitat = 'water' | 'land' | 'both';
@@ -59,6 +60,8 @@ export interface Species {
   sharedArt?: boolean;
   /** Sexually dimorphic species: the female look (own drawing, adult length, card aspect). The species itself is the male. */
   female?: Species;
+  /** R413: the species has a female record but the app does not show its sex (not sold by sex, not significantly dimorphic): one look, one size; a stored sex is kept untouched */
+  sexHidden?: true;
   sex?: Sex;
   /** AL1: sold in an albino (amelanistic) form; the value is the source for that. Absent = no albino form. Nothing sets it since R267 E2 (the
    *  albino look repainted a deleted plan); R397 draws the new one and moves `albinoHeld` back to `albino`. */
@@ -87,7 +90,8 @@ function resolve(r: RawSpecies): Species {
     : r.cling === 'top' ? ['floor', 'top', 'hardscape'] : undefined; // 'top': perches on the bottom, on hardscape or leaves, or floats at the water surface, never on glass (dwarf frog)
   const sp: Species = { id: r.id, name: r.name, sci: r.sci, tl: r.tl, art: r.art, aspect, rest, zone, kind, surfaces, habitat, cat: CATEGORIES.some(c => c[0] === r.cat) ? r.cat as Category : 'fw-fish', group, level, note: r.note, look: r.id, ...(r.pair ? { pair: true } : {}), ...(r.hosts ? { hosts: r.hosts } : {}), ...(r.creep !== undefined ? { creep: r.creep } : {}), ...(r.body === 'snake' ? { body: 'snake' as const } : {}) };
   if ((r as { salt?: unknown }).salt === true) sp.salt = true; // marine (lane B hook 2026-10-13; absent = freshwater)
-  if (r.female) {
+  if (r.female && !showsSex(r.id)) sp.sexHidden = true;   // R413: no separate female look or size for a species whose sex the app does not show
+  else if (r.female) {
     // R267 E1: a fish's female has no picture of her own (her old plan is deleted): she is the species' look at the female's size, until R397
     // draws her. A non-fish with a `female.art` (anoles, jumping spider...) keeps its own drawing.
     const m = r.female.art ? (artMeta(r.female.art) ?? herpMeta(r.female.art))! : undefined;
