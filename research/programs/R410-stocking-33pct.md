@@ -12,8 +12,10 @@ sources or of the code; **hypothesis** = needs an input we do not have.
   binding term is the **water-column limit**, not floor, filtration or nitrogen. (measured)
 - The cardinalfish are **Banggai** (`banggai`, art `banggaib`): the fins and spotting in the private screenshot match, and the
   catalog has only two cardinalfish, `banggai` (pair species) and `pajamacardinal`. (measured; id identified from the picture)
-- Tank size is not recoverable from the repo. At assumed sizes the same six fish read 33% somewhere around 36-40 gal of
-  bioload water (40 gal breeder: 30%; 55 gal: 28%; 29 gal: 51%). (measured at assumed inputs; the real tank is a hypothesis)
+- Update 2026-12-17 (Nathan: 40 gal breeder, full water, "the stocking percent was the only bar"): the app's own 40 gal breeder
+  (catalog `g40b`, interior 902 x 445 x 400 mm = 42.5 gal, 161 L) at full water reads **30.0%, printed "Stocking 30%"** for the six fish
+  with 2 Banggai. The 3-point gap to 33% is **not fully explained**; see section 1b. (measured)
+- Before that update, at assumed sizes: 40 gal breeder 30%; 55 gal 28%; 29 gal 51%. (measured at assumed inputs)
 - 33% is **not evidence of a marine under-count**: published beginner lists read 60-90% at their stated sizes (section 3), and
   a source that calls 9-15 fish normal at 40 gal makes six fish about half full. "A complete beginner stocking" is not "full".
 - The real defects are elsewhere: marine numbers are **uncalibrated** (no marine AqAdvisor rows; section 2), and a room-only
@@ -41,7 +43,30 @@ banggai x2 6.96 (38%), watchman 4.15, royal gramma 2.97, firefish 2.50, tailspot
 at 29 gal; the same 18.2 over a larger tank's effective litres gives ~30% at 40 gal breeder. Floor 13-23%, filtration
 17-37%, none close. (measured)
 
-Where the 33% was displayed is not confirmed: the code has no literal "% stocked" string; the room bar and `stockingLine` ("Stocking N%") both read `percent`.
+Where the number is shown: the code has no literal "% stocked" string. The line Nathan saw is the viewport chip `aqChip` (src/ui/panels.ts:2316-2325), which prints
+`stockingLine(r)` = `Stocking ${Math.round(r.percent)}%` (src/scene/stocking.ts:395), with ", overstocked" or ", filter over" appended only when `percent` or
+`filtrationPercent` exceeds 100. Its tooltip lists `reasons` and `stockingDetail`. So the chip is the room-only number, nothing else
+(the red `over` class uses `loadPercent`, so a filter-driven overload would colour it, but the text still shows room). The newer shell's Habitat view
+(src/shell/logic/checks.ts:88) has a separate "Room used" bar and, when a filter is chosen, a filtration bar; not what he saw.
+
+### 1b. Reconciling 30% with 33% (measured; app 40 gal breeder, full water = `water.level` 1, the default; interior from `tankFromModel`, 6 mm glass)
+
+| change from base (6 fish, 2 Banggai, full) | Stocking line |
+|---|---|
+| base | 30% (30.0) |
+| water level 0.95 / 0.90 / 0.85 | 31 / 31 / 32 |
+| outer dimensions used as interior (36 x 18 x 16 in, no glass) | 29 |
+| every fish 5% / 10% longer than catalog adult length | 32 / 34 |
+| fish at 80% of adult length (juveniles) | 22 |
+| a 7th fish (one more tailspot blenny / one more Banggai) | 33 / 36 |
+| 2 Pajama cardinalfish instead of Banggai, level 0.90 / 1.00 | 33 / 32 |
+| 3 Pajama cardinalfish, full | 39 |
+
+- Ruled out: filtration/equipment (the room number ignores them; freshwater flag gives the same 30%), rock/plant displacement (not in the number: `bioloadLitres` = volume x water level only),
+  and the cardinalfish identity (the picture shows Banggai; Pajama at 0.90 would give 33 but the screenshot contradicts it).
+- Candidates that can add 3 points and need the saved design to settle: fish lengths set a few percent above catalog adult (`Fish.tl`, read at stocking.ts:313-317), a water level near 0.8-0.85
+  despite "full", or a 7th animal. None is established. **Remaining gap: about 3 points (30 vs 33), unexplained**; it is inside the engine's stated +-40% scatter, and it does not change any conclusion below.
+- To close it: the saved design file (fish list with lengths, `water.level`, tank id) or a screenshot of the chip's tooltip, which prints the per-species breakdown.
 
 ## 2. What the model does and does not represent
 
@@ -111,7 +136,7 @@ so un-shelving it as a text row (not a colour driver) would be the smallest chan
 
 ## 6. Open questions (not invented)
 
-- For Nathan: the tank size (gal and L x W x H), water level, filter/skimmer/sump, and whether the "33%" was the room bar, the "Stocking N%" line, or something else. A screenshot of the tile with the three bars would settle it.
+- For Nathan: answered 2026-12-17 (40 gal breeder, full water, the "Stocking N%" chip). Still open: the saved design (per-fish lengths, water level) or the chip's tooltip, to explain the last 3 points (section 1b).
 - For ChatGPT-sourced input: the exact "Beginner Saltwater Stocking" (Dec 16) answer and its cited links; I did not have it and did not reconstruct it. Whether it named the cardinalfish species or tank size.
 - For Nathan: is a named-limit presentation (section 4) wanted, and may the filtration figure return as text beside room?
 - Repro: engine only, `stockingOf` + `tankMinimum` + `stockSummary`; inputs in section 3.
