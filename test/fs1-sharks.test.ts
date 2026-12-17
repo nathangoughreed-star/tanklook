@@ -40,13 +40,10 @@ describe('bala shark and red-tail shark', () => {
     expect(crowdWarnings(comboTank({ name: '', tank: [96, 24, 24], stock: [['rainbowshark', 2]] })).length).toBeGreaterThan(0);
     expect(CARE.rainbowshark.fam).toBe(CARE.redtailshark.fam);
   });
-  it('the rainbow shark has an albino form with a source and a recolour', () => {
-    const sp = getSpecies('rainbowshark')!;
-    expect(sp.albino).toMatch(/^https:\/\//);
-    expect(PLANS['rainbowshark~albino']).toBeTruthy();
-    expect(PLANS['rainbowshark~albino'].shade[0]).not.toBe(PLANS.rainbowshark.shade[0]);
-    expect(PLANS['rainbowshark~albino'].tail.tint).toMatch(/^#e/); // red-orange fins stay
-    expect(getSpecies('redtailshark')!.albino).toBeUndefined();
+  it('the rainbow shark keeps its albino source, held until R397 (R267 E2)', () => {
+    expect(getSpecies('rainbowshark')!.albinoHeld).toMatch(/^https:\/\//);
+    expect(PLANS['rainbowshark~albino']).toBeUndefined();
+    expect(getSpecies('redtailshark')!.albinoHeld).toBeUndefined();
   });
   it('the models exist with the fin ranges the brief asks for', () => {
     expect(bodyPlan('balashark')).toBeTruthy(); expect(bodyPlan('redtailshark')).toBeTruthy();

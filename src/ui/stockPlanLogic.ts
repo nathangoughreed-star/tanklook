@@ -48,7 +48,7 @@ export function sexFish(have: Fish[], p: Pk): void {
     const female = sexed && i >= p.n && i < p.n + (p.f ?? 0), unsexed = sexed && i >= p.n + (p.f ?? 0);
     if (sp?.female) { if (female) f.sex = 'f'; else delete f.sex; }
     if (sexed) { if (unsexed) delete f.gender; else f.gender = female ? 'f' : 'm'; }
-    if (p.albino && sp?.albino) f.albino = true;   // never removed here: an Albino switched off in the editor stays off
+    if (p.albino && (sp?.albino || sp?.albinoHeld)) f.albino = true;   // never removed here: an Albino switched off in the editor stays off
   });
 }
 /** A pick as the brief keeps it (lane GS7): the total, and the split a revisit needs (females, unsexed, the pairing of exactly two, the stage picked). */

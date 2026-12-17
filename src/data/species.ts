@@ -60,9 +60,13 @@ export interface Species {
   /** Sexually dimorphic species: the female look (own drawing, adult length, card aspect). The species itself is the male. */
   female?: Species;
   sex?: Sex;
-  /** AL1: sold in an albino (amelanistic) form; the value is the source for that. Absent = no albino form. */
+  /** AL1: sold in an albino (amelanistic) form; the value is the source for that. Absent = no albino form. Nothing sets it since R267 E2 (the
+   *  albino look repainted a deleted plan); R397 draws the new one and moves `albinoHeld` back to `albino`. */
   albino?: string;
-  /** AL1: the albino look of this same model (art `<art>~albino`, look `<look>~a`). Set only where `albino` is. */
+  /** R267 E2: sold in an albino form, whose look is held until R397 (the value is the source). A saved `albino: true` of these keeps its flag and
+   *  is drawn in normal colour (parseScene warns once); no switch, tag or info row is offered. */
+  albinoHeld?: string;
+  /** AL1: the albino look of this same model (art `<art>~albino`, look `<look>~a`). Set only where `albino` is (none today, R267 E2). */
   albinoForm?: Species;
   /** CM3: colour / pattern and fin forms sold within this species (src/data/forms.json). Care stays the species'. */
   forms?: SpeciesForms;
@@ -70,7 +74,7 @@ export interface Species {
 /** 'f' = female; absent = male (or a species drawn the same either way). */
 export type Sex = 'f';
 
-interface RawSpecies { albino?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art?: string; tl: number } }
+interface RawSpecies { albino?: string; albinoHeld?: string; id: string; cat?: string; name: string; sci: string; tl: number; art: string; aspect?: number; zone?: string; kind?: string; hosts?: string[]; creep?: number; group?: string; pair?: boolean; level?: string; habitat?: string; cling?: string; note?: string; body?: string; female?: { art?: string; tl: number } }
 
 function resolve(r: RawSpecies): Species {
   const kind = r.kind === 'snail' ? 'snail' as const : r.kind === 'sessile' ? 'sessile' as const : undefined, zone = r.zone === 'bottom' ? 'bottom' as const : undefined;
@@ -90,12 +94,7 @@ function resolve(r: RawSpecies): Species {
     sp.female = { ...sp, art: r.female.art ?? sp.art, tl: r.female.tl, aspect: m?.aspect ?? sp.aspect, rest: m?.rest ?? sp.rest, look: r.id + '~f', sex: 'f', female: undefined, ...(r.female.art ? {} : { sharedArt: true }) };
   }
   if (FORMS[r.id]) { sp.forms = FORMS[r.id]; if (sp.female) sp.female.forms = FORMS[r.id]; }
-  if (typeof r.albino === 'string' && !kind) {
-    const al = (s: Species): Species => ({ ...s, art: s.art + '~albino', look: s.look + '~a', albinoForm: undefined, female: undefined });
-    sp.albino = r.albino;
-    sp.albinoForm = al(sp);
-    if (sp.female) { sp.female.albino = r.albino; sp.female.albinoForm = al(sp.female); }
-  }
+  if (typeof r.albinoHeld === 'string' && !kind) { sp.albinoHeld = r.albinoHeld; if (sp.female) sp.female.albinoHeld = r.albinoHeld; }   // R267 E2: the albino look is held (no plan, no switch)
   return sp;
 }
 
@@ -126,7 +125,7 @@ export const getSpecies = (id: string) => byId.get(id) ?? byId.get(ALIASES[id]);
 export const hasSpecies = (id: string) => byId.has(id) || byId.has(ALIASES[id]);
 /**
  * An approved build-B fish goes live (src/data/fishLive.json, applied by main.ts once its images loaded): the species is drawn
- * and sized with the build-B row's art and look from then on (a fish's female with it, R267 E1). Its albino form keeps its own art.
+ * and sized with the build-B row's art and look from then on (a fish's female with it, R267 E1). 
  */
 export function goLive(id: string, look: string): boolean {
   const s = byId.get(id), l = byId.get(look);
@@ -182,11 +181,12 @@ export const categoriesInScope = () => CATEGORIES.filter(([k]) => speciesInScope
 /** AL1 part 3: does the search ask for the albino form ("albino cory", "albino pleco", just "albino")? Such a search lists the species sold in that form. */
 export const wantsAlbino = (q: string) => /\balbinos?\b/i.test(q);
 export function searchSpecies(q0: string, cat?: Category): Species[] {
-  const albino = wantsAlbino(q0), q = albino ? q0.replace(/\balbinos?\b/gi, ' ') : q0;
-  const pool = scopeSpecies((cat ? SPECIES.filter(s => s.cat === cat) : SPECIES).filter(s => !albino || s.albino));   // AQ1: aquarium scope hides herps (src/scope.ts)
+  // R267 E2: no species is offered in the albino form for now, so the word is ignored ("albino cory" finds the cory) and "albino" alone finds nothing
+  const albino = wantsAlbino(q0), q = albino ? q0.replace(/\balbinos?\b/gi, ' ') : q0, onlyAlbino = albino && SPECIES.some(s => s.albino);
+  const pool = scopeSpecies((cat ? SPECIES.filter(s => s.cat === cat) : SPECIES).filter(s => !onlyAlbino || s.albino));   // AQ1: aquarium scope hides herps (src/scope.ts)
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const terms = norm(q).split(/\s+/).filter(Boolean);
-  if (!terms.length) return [...pool].sort((a, b) => a.name.localeCompare(b.name));
+  if (!terms.length) return albino && !onlyAlbino ? [] : [...pool].sort((a, b) => a.name.localeCompare(b.name));
   const scored: [number, Species][] = [];
   for (const s of pool) {
     const tags = ' ' + speciesTag(s);

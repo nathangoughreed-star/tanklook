@@ -258,12 +258,14 @@ function parseSetup(raw: Obj, warn0: (m: string) => void, pre: string): TankSetu
       ...(tl !== adult ? { tl } : {}),
       ...(sex ? { sex } : {}),
       ...(f.gender === 'm' || f.gender === 'f' ? { gender: f.gender } : {}),
-      ...(f.albino === true && base.albino ? { albino: true as const } : {}),
+      ...(f.albino === true && (base.albino || base.albinoHeld) ? { albino: true as const } : {}),   // R267 E2: kept for the held species too (drawn normal, warned below)
       ...(typeof f.form === 'string' && hasForm(base.id, 'colour', f.form) ? { form: f.form } : {}),
       ...(typeof f.finForm === 'string' && hasForm(base.id, 'fin', f.finForm) ? { finForm: f.finForm } : {}),
     });
   }
   if (unknown) warn(`${unknown} fish of unknown species were skipped.`);
+  const heldAlbino = fish.filter(f => f.albino && !getSpecies(f.species)?.albino).length;
+  if (heldAlbino) warn(`${heldAlbino} albino animal${heldAlbino === 1 ? ' is' : 's are'} shown in normal colour until their new models are ready.`);
   if (rawFish.length > LIMITS.maxFish) warn(`Only the first ${LIMITS.maxFish} fish were loaded.`);
 
   const setup: TankSetup = {
