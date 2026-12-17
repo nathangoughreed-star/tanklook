@@ -26,7 +26,7 @@ export function drawFishCard(art: string, aspect: number, W = 1024, finA = FIN_A
   const c = document.createElement('canvas'), H = Math.round(W * aspect);
   c.width = W; c.height = H;
   const ctx = c.getContext('2d')!; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.save(); (FISH_ART[art] ?? FISH_ART.tetra)(ctx, (u, v) => [u * W, H / 2 + v * W], W); ctx.restore(); // art may leave a clip set
+  ctx.save(); (FISH_ART[art] ?? FISH_ART.oscar)(ctx, (u, v) => [u * W, H / 2 + v * W], W); ctx.restore(); // art may leave a clip set
   style.finA = FIN_A; style.features = true; style.paired = true;
   // a 3D fish's card keeps only the fins: cut the body out. Past the outline where no fin is rooted (the card's
   // painted rim and outline otherwise show as a dark hoop at the edge of the solid seen at an angle), a little inside
