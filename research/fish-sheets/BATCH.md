@@ -45,8 +45,15 @@ Result in `build.json` and `status.md`. Outputs (specs, art, anatomy) are writte
 **Never automatic:** going live (`fishLive.json` is never written; the builder checks it is unchanged), queueing to main (a chat does it with `scripts/queue.sh` only when Nathan asks), adding the new look to `species.json`, any paid or outside service.
 **Still human (fish-build / fish-review skills):** open every sheet and record `visual_check` in sheet.json, registration check (PIPELINE 7), fin class from photos (9), Nathan's approval, then PIPELINE 13-14.
 
+## Which sexes get a sheet (Nathan 2026-12-17)
+`sex-looks.json`, one row per species: class `look` (shape or colour differs: a sheet for the sex in `draw`, the one the current model does NOT show), `size` (only size differs: no sheet, the model is scaled by `female.tl`), `research` (held).
+A written look in `batch/looks/<key>.txt` is required; research-table rows are no longer pasted into prompts. Behavior differences are R415, not sheets.
+
 ## Other commands
+`scan` every filed sheet beside the current model's (pictures + `scan/scan.md`, flags look-alikes); `redo <key> ...` rejects sheets (kept in `rejected/`) and puts their prompts back.
+Restarting the tool also puts back every prompt that brought no sheet.
 `list [--forms]` counts + MISSING.md; `status`; `file <image> <key>` files an inbox image by hand; `ocr-check --n 30` stamps codes on real sheets and measures the reading; `dry-run` the whole flow on fake downloads.
 
-## Not verified
-Whether ChatGPT prints the code legibly, in the corner, without disturbing the sheet (tested only with codes stamped onto existing sheets). If it does not, every sheet goes to the picker. First real run: do 2-3 chats and look at `status.md`.
+## Verified on the first real run (2026-12-17, 12 sheets)
+ChatGPT printed every code legibly and all 12 were read correctly. The first code eraser trusted the OCR box and was wrong on 3 of 12 (cut the albino rainbow shark's tail tip, left two codes in); it now removes only colourless marks wholly inside the corner, checked on all 12.
+Not measured: whether the code line changes how ChatGPT draws the fish.
