@@ -1190,12 +1190,19 @@ export class Viewer {
     if (!this.roam.onStartle) this.roam.onStartle = (x, y, z, r) => { this.cling.startle(x, y, z, r); this.crawl.startle(x, y, z, r); };
     return this.roam.startleRay(h.ray);
   }
-  private hitTest0(clientX: number, clientY: number) {
+  /** The viewport under a client point, with the shared ray aimed through it (R406 fix b: `handleAt` / `standAt` need only this, not the pick). */
+  private aimRay(clientX: number, clientY: number) {
     const r = this.host.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
     const vp = this.active.find(v => x >= v.x && x <= v.x + v.w);
     if (!vp) return null;
     const ndc = new THREE.Vector2((x - vp.x) / vp.w * 2 - 1, -(y - vp.y) / vp.h * 2 + 1);
     this.ray.setFromCamera(ndc, vp.cam);
+    return { vp, ndc };
+  }
+  private hitTest0(clientX: number, clientY: number) {
+    const aim = this.aimRay(clientX, clientY);
+    if (!aim) return null;
+    const { vp, ndc } = aim;
     const dot = this.terrainEdit.on ? this.ray.intersectObjects(vp.dotMeshes ?? [], false).sort((a, b) => (b.object.userData.pool ? 1 : 0) - (a.object.userData.pool ? 1 : 0))[0] : undefined;
     const none = { fishId: null as number | null, itemId: null as number | null, dot: null as number | null, pool: null as PoolGrab | null };
     if (dot) return { vp, ray: this.ray.ray.clone(), ...none, mesh: dot.object as THREE.Mesh, dot: (dot.object.userData.dot ?? null) as number | null, pool: (dot.object.userData.pool ?? null) as PoolGrab | null };
@@ -1213,7 +1220,7 @@ export class Viewer {
 
   /** A cabinet stand under the client point (lane SF: a click on it opens or closes its doors). */
   standAt(clientX: number, clientY: number): boolean {
-    const hit = this.hitTest(clientX, clientY), S = hit?.vp.S, sc = hit?.vp.scene as THREE.Scene | undefined;
+    const hit = this.aimRay(clientX, clientY), S = hit?.vp.S, sc = hit?.vp.scene as THREE.Scene | undefined; // R406 fix b: the stand needs the ray only; the full pick (every fish and item mesh) was run and thrown away on each mouse move
     if (!hit || !S || !sc || !S.stand.show || (S.stand.style !== 'cabinet' && S.stand.style !== 'custom')) return false;
     // anywhere in its box: with the doors open the ray may pass between the panels to the sump inside
     const box = new THREE.Box3(); for (const o of sc.children) if (o.userData.stand) box.expandByObject(o);
@@ -1222,9 +1229,9 @@ export class Viewer {
 
   /** The pointer is inside a box around a cabinet door's handle (or on an open door): the only place a click works the doors. */
   handleAt(clientX: number, clientY: number): boolean {
-    const hit = this.hitTest(clientX, clientY), S = hit?.vp.S, sc = hit?.vp.scene as THREE.Scene | undefined;
+    const hit = this.aimRay(clientX, clientY), S = hit?.vp.S, sc = hit?.vp.scene as THREE.Scene | undefined; // R406 fix b: ray only (see standAt)
     if (!hit || !S || !sc || !S.stand.show) return false;
-    return rayHitsDoorBox(sc, hit.ray);
+    return rayHitsDoorBox(sc, this.ray.ray.clone());
   }
 
   private static CORE = 0.65; // share of the on-screen box (each way) that picks the piece

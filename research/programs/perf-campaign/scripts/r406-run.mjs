@@ -1,5 +1,5 @@
 // R406 harness (perf-campaign). Declared in PROTOCOL-R406.md. Harness-only: no app edit.
-//   node research/programs/perf-campaign/scripts/r406-run.mjs <job> --dist <dir> --scene <json> --out <dir> [--tag x] [--reps N] [--fish N] [--require-gpu Arc]
+//   node research/programs/perf-campaign/scripts/r406-run.mjs <job> --dist <dir> --scene <json> --outdir <dir> [--tag x] [--reps N] [--fish N] [--require-gpu Arc]
 // jobs: cold (load to usable + 5 s), hover (cold + settle + direct and CDP-driven hover), edit (cold + settle + edit sequence), pix (pixel/hit-test identity capture)
 // Run through scripts/lowprio.ps1. One browser at a time.
 import { tempProfile } from '../../../../scripts/lib/temp-profile.mjs';
@@ -12,7 +12,7 @@ import { reapOnExit } from '../../../../scripts/edge-reap.mjs';
 import { startAmbient, summarize } from './ambient.mjs';
 
 const argv = process.argv.slice(2), JOB = argv[0], opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
-const DIST = opt('dist'), SCENE = opt('scene'), OUT = opt('out', 'research/programs/perf-campaign/data/r406'), TAG = opt('tag', 'x'), REQ = new RegExp(opt('require-gpu', 'Arc'));
+const DIST = opt('dist'), SCENE = opt('scene'), OUT = opt('outdir', 'research/programs/perf-campaign/data/r406'), TAG = opt('tag', 'x'), REQ = new RegExp(opt('require-gpu', 'Arc'));
 const FISH = opt('fish') == null ? null : +opt('fish'), W = 1050, H = 850;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ps = script => { try { return execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
