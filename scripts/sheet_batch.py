@@ -154,17 +154,20 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
     for i in gaps: wanted.append((i, 'R413 gap'))
     for i, by in sold.items():
         if by == 'sexed' and i in fish and 'female' in fish[i] and i not in [w[0] for w in wanted]: wanted.append((i, 'sold sexed'))
+    looks_of = jload(os.path.join(root, 'research', 'fish-sheets', 'sex-looks.json'), {}) or {}
     for i, why in wanted:
         r = fish.get(i)
         if not r: continue   # invertebrates and herps have no build-B pipeline
         if 'art' in (r.get('female') or {}): continue
-        key = f'{i}_female'; txt = lookfile(key); src = f'looks/{key}.txt' if txt else None
-        if not txt and table.get(i): txt = table[i]; src = f'R413 table ({why})'
-        tl = (r.get('female') or {}).get('tl', r['tl'])
-        if not txt: add('B', key, i, 'female', f'{r["name"]} FEMALE', None, tl, why_blocked=f'needs a written female look (photos): write {looks}/{key}.txt ({why})')
-        else: add('B', key, i, 'female', f'{r["name"]} FEMALE', f'SEX: draw the adult FEMALE, not the male. Where the colouring above describes the male, follow this description of the sexes ({src}) for the female: {txt}', tl, look=src)
+        c = looks_of.get(i) or {'class': 'research', 'draw': 'female', 'why': 'no row in research/fish-sheets/sex-looks.json'}
+        if c['class'] == 'size': continue   # size only: the existing model is scaled (species.json female.tl), no new sheet (Nathan 2026-12-17)
+        sex = c['draw']; key = f'{i}_{sex}'; txt = lookfile(key); src = f'looks/{key}.txt' if txt else None
+        tl = (r.get('female') or {}).get('tl', r['tl']) if sex == 'female' else r['tl']; other = {'female': 'male', 'male': 'female'}[sex]; title = f'{r["name"]} {sex.upper()}'
+        # a pasted research row ("males more colourful", "BORDERLINE") let ChatGPT draw nearly the same fish twice (clown killifish, 2026-12-17): a written look is required
+        if not txt: add('B', key, i, sex, title, None, tl, why_blocked=f'needs a written {sex} look: {looks}/{key}.txt ({c["class"]}: {c["why"]})')
+        else: add('B', key, i, sex, title, f'SEX: draw the adult {sex.upper()}, not the {other}. Where anything above describes the {other} or disagrees with this, follow this: {txt}', tl, look=src)
     for i in albino_species(root):   # C
-        if i in fish: add('C', f'{i}_albino', i, 'albino', f'{fish[i]["name"]} ALBINO', ALBINO_CLAUSE, fish[i]['tl'], look='albino = no melanin (R397 sold-check)')
+        if i in fish: add('C', f'{i}_albino', i, 'albino', f'{fish[i]["name"]} ALBINO', ALBINO_CLAUSE + (' ' + lookfile(f'{i}_albino') if lookfile(f'{i}_albino') else ''), fish[i]['tl'], look='albino = no melanin (R397 sold-check)')
     forms = json.load(open(os.path.join(root, 'src', 'data', 'forms.json'), encoding='utf-8'))['species']
     for i, f in forms.items():   # D
         if i not in fish: continue
@@ -207,6 +210,7 @@ class State:
         self.items = d.get('items', {}); self.digests = d.get('digests', {}); self.log = d.get('log', []); self.seq = d.get('seq', 0)
         for v in self.items.values():
             if v.get('status') == 'building': v['status'] = 'filed'   # a crashed run: build again
+            if v.get('status') == 'issued': v['status'] = 'new'       # a restart puts prompts that brought no sheet back in the queue (a late sheet is still recognised by its code)
     def save(self):
         with self.lock: jsave(self.path, {'items': self.items, 'digests': self.digests, 'log': self.log[-2000:], 'seq': self.seq})
     def get(self, key): return self.items.setdefault(key, {'status': 'new'})
@@ -290,6 +294,23 @@ def ahash(path):
     a = list(Image.open(path).convert('L').resize((16, 16)).getdata()); m = sum(a) / len(a); return sum(1 << i for i, v in enumerate(a) if v > m)
 
 
+def erase_code(im):
+    """Black out the filing code and nothing else: only near-white, colourless marks that lie WHOLLY inside the top-left corner box, never an OCR rectangle.
+    (2026-12-17: the OCR box was wrong on 3 of 12 real sheets; one cut the tip off the albino rainbow shark's tail, two left the code in.)"""
+    import numpy as np
+    from scipy import ndimage as nd
+    a = np.array(im.convert('RGB')); H, W = a.shape[:2]; h, w = int(H * 0.06), int(W * 0.25); lit = a.max(2) > 24
+    lab, n = nd.label(lit, structure=np.ones((3, 3))); boxes = nd.find_objects(lab)
+    for i in set(np.unique(lab[:h, :w])) - {0}:
+        ys, xs = boxes[i - 1]
+        if ys.stop > h or xs.stop > w: continue   # reaches out of the corner: part of the fish
+        m = lab[ys, xs] == i; px = a[ys, xs][m].astype(int); core = px[px.max(1) > 120]
+        if len(core) and np.median(core.max(1) - core.min(1)) > 40: continue   # coloured: not the code
+        a[:h, :w][nd.binary_dilation(lab[:h, :w] == i, iterations=3) & (~lit[:h, :w] | (lab[:h, :w] == i))] = 0   # with its faint edge, never another lit part
+    from PIL import Image
+    return Image.fromarray(a)
+
+
 def sha(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -365,9 +386,7 @@ class Batch:
             return 'duplicate', key, f'a second, different sheet for an item already filed: kept as sheet-alt{n}-download (not used)'
         ext = os.path.splitext(path)[1].lower(); keep = os.path.join(d, 'sheet-download' + ext); name = os.path.basename(path)
         shutil.move(path, keep); im = Image.open(keep); im.load(); im = im.convert('RGB')
-        if word:   # paint the filing code out of the working copy (the download keeps it)
-            from PIL import ImageDraw
-            pad = 6; ImageDraw.Draw(im).rectangle([max(0, word['x'] - pad), max(0, word['y'] - pad), word['x'] + word['w'] + pad, word['y'] + word['h'] + pad], fill=(0, 0, 0))
+        im = erase_code(im)   # working copy only; the download keeps the code
         im.save(os.path.join(d, 'sheet.webp'), lossless=True)
         json.dump({'download': name, 'filed': time.strftime('%Y-%m-%d %H:%M'), 'size_px': list(im.size), 'generator': 'ChatGPT (Nathan, web)', 'batch_item': key, 'code': x['code'],
                    'identified_by': via, 'look_source': x['look'], 'title_match': None}, open(os.path.join(d, 'sheet.json'), 'w'), indent=1)
@@ -462,7 +481,10 @@ def build_item(b, key):
         if os.path.exists(spec) and not b.state.get(key).get('build_attempted'):
             res['note'] = f'spec {ID}.json already exists (not made by this tool); not overwritten'
         else:
-            b.state.set(key, build_attempted=True)
+            b.state.set(key, build_attempted=True); fj = os.path.join(d, 'fishshapes.json')
+            if not os.path.exists(fj):   # the species' own measured numbers (some were filled by hand: not in FishShapes v1) come with its base folder
+                bt = base_species_txt(b.sheets, x['base']); bf = bt and os.path.join(os.path.dirname(bt), 'fishshapes.json')
+                if bf and os.path.exists(bf): shutil.copy2(bf, fj)
             rc = _run([sys.executable, '-I', os.path.join(HERE, 'fish-new.py'), d, ID, x['name'], x['sci'], str(x['tl'])], log, b.root)
             res['ok'] = rc == 0
             if rc: res['note'] = 'fish-new failed: ' + ' '.join(open(os.path.join(d, 'build.log'), encoding='utf-8', errors='replace').read().strip().splitlines()[-1:])[:100]
@@ -640,8 +662,54 @@ def dry_run(keep=False):
     print('DRY RUN', 'OK' if ok else f'FAILED {sts}'); (None if keep else shutil.rmtree(tmp, ignore_errors=True)); return ok
 
 
+# ---------------------------------------------------------------- 6. accuracy scan: new sheet beside the current model's sheet
+def sheet_numbers(path):
+    """Shape from the coloured map (row 5), colour from the finished side view (row 1): each a share of the body, so sheets of different drawn size compare."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); a = np.array(im).astype(int); H = a.shape[0]; b = a[int(H * .74):]; r, g, u = b[..., 0], b[..., 1], b[..., 2]
+    body = (abs(r - g) < 14) & (abs(g - u) < 14) & (r > 80) & (r < 170); xs = np.where(body)[1]; x0, x1 = np.percentile(xs, [.1, 99.9]); L = x1 - x0; n = body.sum()
+    tail = (u > 180) & (r < 80) & (g < 80); tx = np.where(tail)[1]
+    out = {'depth': float(np.percentile(body.sum(0)[int(x0):int(x1)], 98) / L), 'dorsal': float(((r > 180) & (g < 80) & (u < 80)).sum() / n), 'anal': float(((g > 180) & (r < 80) & (u < 80)).sum() / n),
+           'tail': float(tail.sum() / n), 'tail_len': float((tx.max() - tx.min()) / L) if len(tx) else 0}
+    lab = np.array(Image.open(path).convert('RGB').crop((0, 0, im.width, int(H * .24))).convert('LAB')).reshape(-1, 3); lab = lab[lab[:, 0] > 25]
+    h, _ = np.histogramdd(lab.astype(float), bins=(6, 16, 16), range=((0, 256), (0, 256), (0, 256)))
+    from scipy.ndimage import gaussian_filter
+    h = gaussian_filter(h, (.7, 1, 1)); out['hist'] = h / h.sum(); return out
+
+
+SHAPE_DIFF, COLOUR_DIFF = 0.20, 0.35
+def scan(b):
+    """Every filed sheet beside the current model's sheet: <batch>/scan/<key>.png + scan.md. A sheet for the other sex that differs in neither shape nor colour is flagged TOO SIMILAR."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    out = os.path.join(b.base, 'scan'); os.makedirs(out, exist_ok=True); rows = []; font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 24) if os.name == 'nt' else None
+    for x in b.items:
+        new = os.path.join(b.folder(x['key']), 'sheet.webp'); st = base_species_txt(b.sheets, x['base']); cur = st and os.path.join(os.path.dirname(st), 'sheet.webp')
+        if not os.path.exists(new) or not cur or not os.path.exists(cur): continue
+        A, B = sheet_numbers(cur), sheet_numbers(new); ch = {k: B[k] / A[k] - 1 for k in ('depth', 'dorsal', 'anal', 'tail', 'tail_len') if A[k]}; col = 1 - float(np.minimum(A['hist'], B['hist']).sum())
+        flag = 'TOO SIMILAR' if x['kind'] in ('female', 'male') and max(map(abs, ch.values())) < SHAPE_DIFF and col < COLOUR_DIFF else ''
+        rows.append((x['key'], ch, col, flag)); c = Image.new('RGB', (1380, 1060), '#222'); d = ImageDraw.Draw(c)
+        for i, (p, t) in enumerate(((cur, 'CURRENT ' + x['base']), (new, 'NEW ' + x['key'] + '  ' + flag))):
+            im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (i * 700, 40)); d.text((i * 700 + 8, 6), t, font=font, fill='white')
+        c.save(os.path.join(out, x['key'] + '.png'))
+    L = ['# Accuracy scan: new sheet against the current model sheet', '', 'Change in share of body: depth, fin areas, tail length. Colour = 0 same .. 1 nothing in common. The numbers only find look-alikes; the written look is checked by eye.', '',
+         '| item | depth | dorsal | anal | tail | tail length | colour | flag |', '|---|---|---|---|---|---|---|---|']
+    for k, ch, col, f in rows: L.append(f'| {k} | ' + ' | '.join(f'{ch[n]:+.0%}' if n in ch else '-' for n in ('depth', 'dorsal', 'anal', 'tail', 'tail_len')) + f' | {col:.2f} | {f} |')
+    p = os.path.join(out, 'scan.md'); open(p, 'w', encoding='utf-8').write('\n'.join(L) + '\n'); return p
+
+
+def redo(b, key):
+    """Reject a sheet: its folder is kept as rejected/<key>-<n> (nothing deleted) and the prompt goes back in the queue."""
+    d = b.folder(key); n = 1; base = os.path.join(b.base, 'rejected'); os.makedirs(base, exist_ok=True)
+    while os.path.exists(os.path.join(base, f'{key}-{n}')): n += 1
+    if os.path.isdir(d): shutil.move(d, os.path.join(base, f'{key}-{n}'))
+    with b.state.lock: b.state.items[key] = {'status': 'new'}; b.state.save()
+    return f'{key}: kept as rejected/{key}-{n}, prompt is back in the queue'
+
+
 def main(argv):
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'list', 'status', 'file', 'ocr-check', 'dry-run'])
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'list', 'status', 'file', 'ocr-check', 'dry-run', 'scan', 'redo'])
     ap.add_argument('args', nargs='*'); ap.add_argument('--sheets', default=DEFAULT_SHEETS); ap.add_argument('--downloads', default=os.path.join(os.path.expanduser('~'), 'Downloads'))
     ap.add_argument('--forms', action='store_true', help='also serve tier D (colour / fin forms): only after every base model is approved'); ap.add_argument('--n', type=int, default=30)
     a = ap.parse_args(argv); sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -651,11 +719,15 @@ def main(argv):
         items = build_items(ROOT, a.sheets, a.forms); c = counts(items); p = write_missing_md(items, a.sheets)
         for t in 'ABCD': print(f'tier {t} {TIER_NAME[t]}: {c[t]["total"]} (ready {c[t]["ready"]}, held {c[t]["blocked"]})')
         print(f'{sum(1 for x in items if x["enabled"] and not x["blocked"])} prompts ready to serve now (forms {"on" if a.forms else "off"}). Written: {p}'); return
-    if a.cmd in ('status', 'file'):
+    if a.cmd in ('status', 'file', 'scan', 'redo'):
         b = Batch(a.sheets, ROOT, forms=a.forms)
         if a.cmd == 'file':
             if len(a.args) != 2: sys.exit('usage: sheet_batch.py file <image> <item key>')
             print(b.file_from_inbox(os.path.abspath(a.args[0]), a.args[1])); b.write_status(); return
+        if a.cmd == 'scan': p = scan(b); print(open(p, encoding='utf-8').read() + '\nPictures: ' + os.path.dirname(p)); return
+        if a.cmd == 'redo':
+            for k in a.args: print(redo(b, k))
+            b.write_status(); return
         print(open(b.write_status(), encoding='utf-8').read()); return
     require_worktree(); single_instance(a.sheets); b = Batch(a.sheets, ROOT, forms=a.forms); b.write_missing = write_missing_md(b.items, a.sheets)
     c = counts(b.items); say('missing models: ' + ', '.join(f'{t} {c[t]["ready"]} ready / {c[t]["blocked"]} held' for t in 'ABCD') + f'.  Window opens; Ctrl+Alt+N = next prompt. Watching {a.downloads}')
