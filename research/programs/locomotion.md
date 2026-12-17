@@ -60,9 +60,9 @@ Owns: `src/scene/swimSim.ts` (live school sim), `src/behavior/tailSim.ts` (pilot
 |---|---|---|
 | `requests/RR-LO-1.md` | tail-beat frequency/amplitude vs speed by body form | answered gh#8, integrated into `research/bio/tail-beat-speed.md` (LO2, 2026-12-07) |
 | `requests/RR-LO-2.md` | burst-and-coast and glide timing | open |
-| `requests/RR-LO-3.md` | turning radius, turn rates, body bend | open |
-| `requests/RR-LO-4.md` | hovering, station holding, labriform vs BCF | open |
-| `requests/RR-LO-5.md` | bottom dweller, shrimp and snail gaits | open |
+| `requests/RR-LO-3.md` | turning radius, turn rates, body bend | answered gh#13, READY FOR INTEGRATION (not yet integrated, 12-17) |
+| `requests/RR-LO-4.md` | hovering, station holding, labriform vs BCF | answered gh#14, READY FOR INTEGRATION (not yet integrated, 12-17) |
+| `requests/RR-LO-5.md` | bottom dweller, shrimp and snail gaits | answered gh#15, READY FOR INTEGRATION (not yet integrated, 12-17) |
 | `requests/RR-LO-6.md` | small-fish tail-beat numbers RR-LO-1 could not extract (zebra danio Fig 3, cruise kinematics, slow-gait threshold) | open |
 
 Unverified literature in the repo (seen only as excerpts, do not rely on it): Blake 1979, Gibb 1994, tuna turning radii, crucian carp C-start stages, Dabiri bending result, Bainbridge exact form (see `rotation.md`, `gait.md`).

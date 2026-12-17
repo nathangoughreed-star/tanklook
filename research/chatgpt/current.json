@@ -1137,12 +1137,12 @@
       ]
     },
     "R330": {
-      "next": "chatgpt",
-      "action": "Research request files research/programs/requests/RR-*.md; answers as GitHub issues (template Research answer, label research)",
+      "next": "claude",
+      "action": "Reconciled 12-17 against GitHub issues (read-only, scripts/inbox.mjs) and request blobs. ANSWERED AND INTEGRATED: RR-BV-1 gh#6, RR-AX-1 gh#7, RR-LO-1 gh#8 (each issue cites the original request blob; later edits only added the integration marker). ANSWERED, INTEGRATION UNCONFIRMED: RR-LO-2 gh#9 (cites current blob; backlog and 12-10 note say not integrated, inbox tag says integrated; no research/bio glide file exists; checkpoint comments Q4-Q6 were marked DRAFT). ANSWERED, NOT INTEGRATED: RR-LO-3 gh#13, RR-LO-4 gh#14, RR-LO-5 gh#15 (12-13, READY FOR INTEGRATION, cite current blobs; backlog wrongly said no answer yet, fixed). IN PROGRESS: RR-AX-2 gh#12 DRAFT (checkpoint Q2 only). PUSHED AS FILES, NO ISSUE YET (no resubmission, scope unchanged): RR-AX-3..7, RR-BV-2..6, RR-LO-6; RR-CN-1 goes through the SWP exchange. Next: integrate gh#9 and gh#13-15 into research/bio with the locomotion lane when capacity allows; the integration marks each request file.",
       "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:26:09Z",
+      "verified": "2026-12-17T19:45:00Z",
       "objective": "OBJ-research"
     },
     "R387": {
