@@ -6,6 +6,8 @@ import { keepTreeOf, setMemberKept, setAreaKept, releaseAll, type KeepRow, type 
 import { lockViolations, locksOf } from '../src/scene/locks';
 import { keepSummary, keepsOnPress, pressable, releaseOnly } from '../src/shell/keepTree';
 import { shellNames } from '../src/shell/logic/keepFix';
+import { allCategories, categoryView, pickLock } from '../src/shell/logic/equipment';
+import { gearOfTank, isLockedItem } from '../src/scene/gearOwn';
 import type { TankSetup } from '../src/scene/types';
 
 const base = (): TankSetup => { const t = structuredClone(defaultSetup()); t.items = []; return ensureUids(t); };
@@ -61,5 +63,39 @@ describe('the Keep card header', () => {
   });
   it('the Discover-only tank default counts as kept and says so', () => {
     expect(keepSummary(keepTreeOf(base(), shellNames).groups)).toMatchObject({ count: 1, text: 'Tank (Discover only)' });
+  });
+});
+
+describe('the Keep card, Equipment branch: requiring a product (C2)', () => {
+  // a stand-in for the store: edit runs the change on the tank, like Store.edit without history
+  const fake = (t: TankSetup) => ({ get tank() { return t; }, edit: (fn: (s: TankSetup) => void) => { fn(t); } }) as unknown as Pick<import('../src/scene/store').Store, 'tank' | 'edit'>;
+  it('"Require another product" lists every category except the three that have their own row, light, filter and heater included in the full list', () => {
+    const all = allCategories().map(c => c.id);
+    expect(all).toEqual(expect.arrayContaining(['light', 'filter', 'heater', 'co2', 'skimmer', 'flow', 'uv', 'chiller']));
+    expect(new Set(all).size).toBe(all.length); expect(all.length).toBeGreaterThan(20);
+  });
+  it('every category lists products to pick (or the generic row) in "Pick the product to require" mode', () => {
+    const t = base();
+    for (const c of allCategories()) { const v = categoryView(t, c.id, 'in', { showAll: true }), rows = [...v.owned, ...v.buy]; expect(rows.length, c.id).toBeGreaterThan(0); expect(rows.every(r => r.item && r.name), c.id).toBe(true); }
+  });
+  it('picking writes the same CatGear.locked the Equipment screen writes, for any category, and shows as a Required row that releases', () => {
+    const t = base(), s = fake(t);
+    for (const c of ['co2', 'skimmer', 'uv'] as const) {
+      const v = categoryView(t, c, 'in', { showAll: true }), item = v.buy[0].item;
+      expect(pickLock(s, c, item, true, () => true)).toBe(true);
+      expect(isLockedItem(gearOfTank(t), c, item)).toBe(true);
+      const r = rowOf(t, `req:${c}`); expect(r.mark).toBe('required'); expect(releaseOnly(r)).toBe(true); expect(keepsOnPress(r)).toBe(false);
+      press(t, `req:${c}`); expect(isLockedItem(gearOfTank(t), c, item)).toBe(false);
+    }
+  });
+  it('a required light that is not installed is a Required row, not a padlock; releasing it clears the requirement', () => {
+    const t = base(), s = fake(t), v = categoryView(t, 'light', 'in', { showAll: true }), pick = v.buy.find(r => !r.inUse)!;
+    pickLock(s, 'light', pick.item, true, () => true);
+    const r = rowOf(t, 'gear:light'); expect(r.mark).toBe('required'); expect(r.note).toContain('Discover and Suggest plan around it');
+    press(t, 'gear:light'); expect(rowOf(t, 'gear:light').mark).not.toBe('required'); expect(isLockedItem(gearOfTank(t), 'light', pick.item)).toBe(false);
+  });
+  it('requiring survives a save and reload', () => {
+    const t = base(), s = fake(t), item = categoryView(t, 'co2', 'in', { showAll: true }).buy[0].item; pickLock(s, 'co2', item, true, () => true);
+    const back = structuredClone(t); expect(rowOf(back, 'req:co2').mark).toBe('required');
   });
 });
