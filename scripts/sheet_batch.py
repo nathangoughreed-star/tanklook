@@ -135,13 +135,33 @@ def item_prompt(sheets, base, clause=None):
     except SystemExit as e: return None, f'prompt fill failed: {e}'
 
 
+# Nathan 2026-12-17: two or so real photos attached to the prompt beat blind generation by a wide margin (clown killifish female). So: no photos, no prompt.
+REF_CLAUSE = ('REFERENCE PHOTOS ARE ATTACHED (one picture, {n} photo{s} of the real animal side by side). They are the authority for this animal\'s markings (number, width and position of every band or stripe), colours, '
+              'fin shapes, fin colours and body depth. Where any text below, including the fin list, disagrees with the photos, follow the photos. Do not copy the photo background, lighting, pose or any lettering; draw one clean specimen in the layout below.')
+
+
+def ref_photos(sheets, key): return sorted(f for f in glob.glob(os.path.join(sheets, 'batch', 'refs', key, '*')) if f.lower().endswith(IMG_EXT))
+
+
+def ref_board(sheets, key):
+    """The item's photos side by side on one picture (one Ctrl+V), no lettering. -> path"""
+    from PIL import Image, ImageOps
+    ims = [ImageOps.exif_transpose(Image.open(f)).convert('RGB') for f in ref_photos(sheets, key)[:4]]; h = 800
+    ims = [i.resize((max(1, round(i.width * h / i.height)), h), Image.LANCZOS) for i in ims]; out = Image.new('RGB', (sum(i.width for i in ims) + 20 * (len(ims) - 1), h), (255, 255, 255)); x = 0
+    for i in ims: out.paste(i, (x, 0)); x += i.width + 20
+    if out.width > 3000: out = out.resize((3000, round(h * 3000 / out.width)), Image.LANCZOS)
+    p = os.path.join(sheets, 'batch', 'refs', key + '-board.png'); out.save(p); return p
+
+
 def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False):
     """The whole list (all tiers, forms included; `enabled` says whether the feeder serves it). Re-computable: same repo, same list."""
     S = read_species(root); live = json.load(open(os.path.join(root, 'src', 'data', 'fishLive.json'), encoding='utf-8'))['live']
     sold = sold_sexed(root); gaps, table = r413(root); looks = os.path.join(sheets, 'batch', 'looks'); items = []
     fish = {i: r for i, r in S.items() if is_fish(r)}
     def add(tier, key, base, kind, title, clause, tl, why_blocked=None, look='', **kw):
-        prompt, why = (None, why_blocked) if why_blocked else item_prompt(sheets, base, clause)
+        prompt, why = (None, why_blocked) if why_blocked else item_prompt(sheets, base, clause); n = len(ref_photos(sheets, key))
+        if prompt and not n: prompt, why = None, f'needs reference photos of the real animal in batch/refs/{key}/ (2 or more; research/species-art-method.md)'
+        elif prompt: prompt = REF_CLAUSE.format(n=n, s='' if n == 1 else 's') + '\n\n' + prompt
         r = S[base]
         items.append({'key': key, 'tier': tier, 'base': base, 'kind': kind, 'title': title, 'name': r['name'], 'sci': r['sci'], 'tl': tl,
                       'buildId': re.sub(r'[^a-z0-9]', '', key.lower()) + 'b', 'look': look, 'prompt': prompt, 'blocked': why,
@@ -323,7 +343,7 @@ class Batch:
     def __init__(self, sheets=DEFAULT_SHEETS, root=ROOT, tiers=DEFAULT_TIERS, forms=False, clipboard=None, dry=False):
         self.sheets = sheets; self.root = root; self.dry = dry; self.base = os.path.join(sheets, 'batch'); os.makedirs(self.base, exist_ok=True)
         self.tiers = tiers + ('D' if forms and 'D' not in tiers else ''); self.items = build_items(root, sheets, forms); self.by = {x['key']: x for x in self.items}
-        self.codes = {x['key']: x['code'] for x in self.items}; self.state = State(os.path.join(self.base, 'state.json')); self.clipboard = clipboard
+        self.codes = {x['key']: x['code'] for x in self.items}; self.state = State(os.path.join(self.base, 'state.json')); self.clipboard = clipboard; self.clipboard_image = None
         self.events = queue.Queue(); self.last = None; self.buildq = queue.Queue(); self.lock = threading.RLock(); self.inbox = os.path.join(self.base, 'inbox'); os.makedirs(self.inbox, exist_ok=True)
         os.makedirs(os.path.join(self.base, 'items'), exist_ok=True)
         for x in self.items:
@@ -345,7 +365,8 @@ class Batch:
         with self.lock:
             x = self.next_item()
             if not x: return None
-            self.clipboard(self.prompt_for(x)); self.state.issue(x['key'], x['code']); self.last = x['key']; return x
+            (self.clipboard_image or (lambda p: self.clipboard(self.prompt_for(x))))(ref_board(self.sheets, x['key']))   # photos first; the prompt follows after the paste (recopy)
+            self.state.issue(x['key'], x['code']); self.last = x['key']; return x
     def recopy(self):
         with self.lock:
             if not self.last: return None
@@ -534,23 +555,31 @@ def require_worktree():
 def run_gui(b, downloads):
     import tkinter as tk
     from tkinter import ttk
-    root = tk.Tk(); root.title('Sheet feeder'); root.attributes('-topmost', True); root.geometry('460x420+40+40'); b.clipboard = clipboard_tk(root)
+    root = tk.Tk(); root.title('Sheet feeder'); root.attributes('-topmost', True); root.geometry('460x420+40+40'); b.clipboard = clipboard_tk(root); sq = mod('sheet-queue'); b.clipboard_image = sq.clip_image; swap = {'at': None, 'wait': False}
     hot = threading.Event(); hot2 = threading.Event(); start_hotkeys(hot, hot2)
     big = tk.StringVar(); small = tk.StringVar(); stat = tk.StringVar()
     tk.Label(root, textvariable=big, font=('Segoe UI', 13, 'bold'), wraplength=440, justify='left').pack(anchor='w', padx=10, pady=(10, 0))
     tk.Label(root, textvariable=small, justify='left', wraplength=440).pack(anchor='w', padx=10)
     fr = tk.Frame(root); fr.pack(fill='x', padx=10, pady=6)
-    msg = tk.StringVar(value='Ctrl+Alt+N anywhere = next prompt on the clipboard')
+    msg = tk.StringVar(value='Ctrl+Alt+N anywhere = next fish')
     def nxt():
         try: x = b.issue_next()
         except Exception as e: msg.set(f'CLIPBOARD ERROR: {e}'); return
-        msg.set(f'COPIED {x["code"]}  {x["title"]}: paste it into a NEW chat, Enter' if x else 'Nothing left to issue.'); refresh()
+        
+        if x: sq.ctrl_v_pressed(); swap.update(wait=True, at=None)
+        msg.set(f'PHOTOS of {x["title"]} copied. NEW chat: Ctrl+V, wait for the beep, Ctrl+V again (prompt), Enter' if x else 'Nothing left to issue.'); refresh()
     def again():
-        x = b.recopy(); msg.set(f'copied again: {x["code"]} {x["title"]}' if x else 'nothing issued yet'); refresh()
+        swap.update(wait=False, at=None); x = b.recopy(); msg.set(f'PROMPT of {x["title"]} copied: Ctrl+V, Enter' if x else 'nothing issued yet'); refresh()
+    def photos():
+        if b.last: b.clipboard_image(ref_board(b.sheets, b.last)); sq.ctrl_v_pressed(); swap.update(wait=True, at=None); msg.set(f'PHOTOS of {b.by[b.last]["title"]} copied again')
+    def watch_paste():   # the photo paste is sensed (sheet-queue's key check, nothing recorded); 2 s later the prompt replaces the photos on the clipboard
+        if swap['wait'] and swap['at'] is None and sq.ctrl_v_pressed(): swap['at'] = time.time() + 2
+        if swap['wait'] and swap['at'] and time.time() >= swap['at']: again(); threading.Thread(target=sq.beep_swap, daemon=True).start()
+        root.after(20, watch_paste)
     def skip():
         x = b.skip(); msg.set(f'skipped {x["title"]}' if x else 'nothing to skip'); refresh()
-    ttk.Button(fr, text='Copy next prompt  (Ctrl+Alt+N)', command=nxt).pack(fill='x'); fr2 = tk.Frame(root); fr2.pack(fill='x', padx=10)
-    ttk.Button(fr2, text='Copy last again (Ctrl+Alt+M)', command=again).pack(side='left', expand=True, fill='x'); ttk.Button(fr2, text='Skip next', command=skip).pack(side='left', expand=True, fill='x')
+    ttk.Button(fr, text='Next fish: copy its photos  (Ctrl+Alt+N)', command=nxt).pack(fill='x'); fr2 = tk.Frame(root); fr2.pack(fill='x', padx=10)
+    ttk.Button(fr2, text='Prompt now (Ctrl+Alt+M)', command=again).pack(side='left', expand=True, fill='x'); ttk.Button(fr2, text='Photos again', command=photos).pack(side='left', expand=True, fill='x'); ttk.Button(fr2, text='Skip next', command=skip).pack(side='left', expand=True, fill='x')
     tk.Label(root, textvariable=msg, fg='#075', wraplength=440, justify='left').pack(anchor='w', padx=10, pady=4)
     tk.Label(root, text='Waiting for a sheet (code, item, minutes since issued):', anchor='w').pack(anchor='w', padx=10)
     lst = tk.Text(root, height=10, width=60, font=('Consolas', 9)); lst.pack(padx=10, fill='both', expand=True); tk.Label(root, textvariable=stat, anchor='w', justify='left').pack(anchor='w', padx=10, pady=4)
@@ -591,7 +620,7 @@ def run_gui(b, downloads):
         if int(time.time()) % 15 == 0: refresh()
         root.after(400, poll)
     for ev in [{'type': 'unidentified', 'path': p, 'orig': p, 'ocr': ''} for p in b.inbox_images()][:3]: picker(ev)   # leftovers from an earlier run
-    Watcher(b, downloads).start(); Builder(b).start(); refresh(); b.write_status(); root.after(400, poll); root.mainloop()
+    Watcher(b, downloads).start(); Builder(b).start(); refresh(); b.write_status(); root.after(400, poll); root.after(20, watch_paste); root.mainloop()
 
 
 def start_hotkeys(ev1, ev2):
@@ -647,6 +676,10 @@ def dry_run(keep=False):
     for _ in (0,):   # the dry run needs species.txt files: copy the real ones
         for sd in glob.glob(f'{DEFAULT_SHEETS}/*-b*-gen'):
             if os.path.exists(sd + '/species.txt'): os.makedirs(os.path.join(sheets, os.path.basename(sd)), exist_ok=True); shutil.copy(sd + '/species.txt', os.path.join(sheets, os.path.basename(sd), 'species.txt'))
+    keys = ['cherrybarb_female', 'guppy_female', 'endler_female']; os.makedirs(os.path.join(sheets, 'batch', 'looks'))
+    for k in keys:   # stand-in looks and photos
+        open(os.path.join(sheets, 'batch', 'looks', k + '.txt'), 'w', encoding='utf-8').write('Dry run look: a plain pale fish with clear fins, no bars and no stripes anywhere on the body.'); d = os.path.join(sheets, 'batch', 'refs', k); os.makedirs(d)
+        for i in range(2): Image.new('RGB', (300, 200), (90, 90 + i, 90)).save(os.path.join(d, f'{i}.jpg'))
     clip = {}; b = Batch(sheets, ROOT, clipboard=lambda t: clip.update(text=t), dry=True)
     w = Watcher(b, dl, poll=0.2); w.baseline = {}; issued = []
     for _ in range(3):

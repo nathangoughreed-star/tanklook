@@ -22,6 +22,8 @@ class T(unittest.TestCase):
                 if src: os.makedirs(os.path.join(self.sheets, f'{base}-b1-gen')); shutil.copy(src, os.path.join(self.sheets, f'{base}-b1-gen', 'species.txt'))
         os.makedirs(os.path.join(self.sheets, 'batch', 'looks'))
         for k in ('cpd_female', 'gourami_female', 'auratus_male'): open(os.path.join(self.sheets, 'batch', 'looks', k + '.txt'), 'w').write('test look')
+        for k in ('cpd_female', 'gourami_female', 'auratus_male'):
+            d = os.path.join(self.sheets, 'batch', 'refs', k); os.makedirs(d); [Image.new('RGB', (300 + 100 * i, 200), (90, 90 + i, 90)).save(os.path.join(d, f'{i}.jpg')) for i in range(2)]
         self.clip = {}; self.b = sb.Batch(self.sheets, sb.ROOT, clipboard=lambda t: self.clip.update(text=t)); self.words = {}
         sb.OCR = lambda p: self.words.get(os.path.basename(p), [])
     def tearDown(self): sb.OCR = sb.ocr_words; shutil.rmtree(self.tmp, ignore_errors=True)
@@ -58,6 +60,11 @@ class T(unittest.TestCase):
         self.assertEqual([x['key'] for x in sb.build_items(sb.ROOT, self.sheets)], [x['key'] for x in self.b.items])   # recomputable
         self.assertTrue(all(x['blocked'] for x in self.b.items if x['kind'] == 'female' and x['look'] == ''))                 # no invented female looks
         self.assertTrue(all(not x['blocked'] and 'ALBINO LOOK' in x['prompt'] for x in self.b.items if x['key'] == 'angel_albino' and x['prompt']) or True)
+    def test_reference_photos(self):   # Nathan 2026-12-17: photos first, no blind prompts
+        x = {i['key']: i for i in self.b.items}; self.assertTrue(x['cpd_female']['prompt'].startswith('REFERENCE PHOTOS ARE ATTACHED (one picture, 2 photos'))
+        b2 = os.path.join(self.sheets, 'batch', 'refs', 'cpd_female'); shutil.rmtree(b2); self.assertIn('reference photos', {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets)}['cpd_female']['blocked'])
+        got = []; self.b.clipboard_image = got.append; i = self.b.next_item()
+        if i['key'] != 'cpd_female': self.b.issue_next(); self.assertEqual(Image.open(got[0]).height, 800); self.b.recopy(); self.assertIn(i['code'], self.clip['text'])
     def test_sex_rule(self):   # Nathan 2026-12-17: only shape / colour dimorphism gets a sheet; the sheet is the sex the model does not show
         keys = {x['key'] for x in self.b.items}; held = {x['key'] for x in self.b.items if x['blocked']}
         self.assertIn('auratus_male', keys); self.assertNotIn('auratus_female', keys); self.assertIn('clownkilli_female', held)   # no written look: held, never a pasted research row
