@@ -12,8 +12,8 @@ Starting it is also the restart: an older run is stopped first. Colour / fin for
 
 ## What Nathan does
 1. Run the command. A small always-on-top window opens ("Sheet feeder").
-2. Open a NEW ChatGPT chat, press **Ctrl+Alt+N** (from any window; or the button). The next prompt is on the clipboard: Ctrl+V, Enter. Repeat in as many chats as he likes.
-   Ctrl+Alt+M puts the last prompt on the clipboard again; "Skip next" drops one for now.
+2. Open a NEW ChatGPT chat, press **Ctrl+Alt+N** (from any window; or the button). The fish's reference photos (one picture) are on the clipboard: Ctrl+V; two seconds later it beeps and the prompt has replaced them: Ctrl+V, Enter. Repeat in as many chats as he likes.
+   Ctrl+Alt+M puts the prompt on the clipboard at once (if the beep never comes); "Photos again" re-copies the photos; "Skip next" drops one for now.
 3. When an image finishes, click download (any file name). Nothing else.
 4. If the tool cannot read a sheet's code, a picker pops up listing only the still-open codes (oldest preselected) and a small picture; pick one or "not a sheet".
 5. `<SHEETS>/batch/status.md` is the table: item, code, prompt issued, sheet filed, built, checks. The chat that owns the build then does the human steps below.
@@ -37,6 +37,7 @@ Item keys: `<species>_female`, `<species>_albino`, `<species>_<colour|fin>_<form
   A female with no written look is HELD (not fed): a look needs photos (species-art-method); drop `looks/<key>.txt` or ask a chat to write it.
 - C: albino looks for the 7 species of R397 (generic albino clause: no melanin; needs the species' written look `species.txt`; oscar and peppered cory have none yet, so they are HELD).
 - D: colour / fin forms from `forms.json` (R414). Off by default (rule: no colour forms until every base model is approved). Look = form name only until photos are written.
+All prompts also need real reference photos in `batch/refs/<key>/` (Nathan 2026-12-17; pasted ahead of the prompt, whose first paragraph makes them the authority over the text); none = HELD.
 All prompts need the species' `species.txt` (PIPELINE step 4); no `species.txt` = HELD with the reason in `MISSING.md`.
 
 ## Auto-build (background, below-normal priority, one at a time)
