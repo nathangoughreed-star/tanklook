@@ -1820,7 +1820,7 @@
       "tier": 1,
       "blocker": null,
       "verified": "2026-12-16T17:26:22Z",
-      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved"
+      "action": "Replacement looks for the deleted female/albino forms; not started; sheets wait until base models are approved. Female looks only for species SOLD_BY marks sexed; albino looks only for species commonly sold albino (Nathan 12-17); 7 held species checked, see research/programs/R397-albino-sold-check.md; C45 assigns when the base-model rule lifts"
     },
     "R399": {
       "next": "claude",
