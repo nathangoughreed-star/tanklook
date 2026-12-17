@@ -9,4 +9,4 @@
 - Announced: SWP/QA coordinator (holding reply awaited), Coordinator 9.
 
 ## End
-(not yet)
+Closed 2026-12-17 (CST morning). Done: P0, P1, P2, P3 inventory plus fishu and gov20 retests (unresolved), P4 harness A and B (photo-60t GPU and bench-stress build toggles not measured). Not done: P3 T3-T6, E2.0 items needing feature code, P5, P6, P7: need a later window. Closed by C45 after runner reports; "closed" sent to SWP/QA, Coordinator 9, R237, R386, R267, QA40, R398.

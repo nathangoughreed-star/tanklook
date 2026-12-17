@@ -1,0 +1,54 @@
+{
+ "seed": 20261217,
+ "rounds": 4,
+ "plan": [
+  {
+   "scene": "betta-bowl",
+   "round": 1
+  },
+  {
+   "scene": "photo-60t",
+   "round": 1
+  },
+  {
+   "scene": "fig1",
+   "round": 1
+  },
+  {
+   "scene": "photo-60t",
+   "round": 2
+  },
+  {
+   "scene": "fig1",
+   "round": 2
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 2
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 3
+  },
+  {
+   "scene": "photo-60t",
+   "round": 3
+  },
+  {
+   "scene": "fig1",
+   "round": 3
+  },
+  {
+   "scene": "photo-60t",
+   "round": 4
+  },
+  {
+   "scene": "betta-bowl",
+   "round": 4
+  },
+  {
+   "scene": "fig1",
+   "round": 4
+  }
+ ]
+}

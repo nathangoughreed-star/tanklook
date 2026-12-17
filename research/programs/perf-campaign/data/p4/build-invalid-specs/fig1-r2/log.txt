@@ -1,0 +1,21 @@
+[   0 s] vf-shots at 659bc170b (build 6159); fx sets: default | default | -contact | -ground | -embed | -variety | -roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen | none
+[   1 s] fig1
+[   7 s]   fig1: ready in 3471 ms (93 draw calls, 1180664 triangles)
+[  15 s]   AA -> AA: GPU 6.2 -> 6.17 ms (paired delta -0.01, p95 0.03); CPU p95 2.1 -> 1.6; calls 93 -> 93; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  23 s]   AA -> contact: GPU 6.2 -> 5.4 ms (paired delta -0.77, p95 -0.53); CPU p95 1.3 -> 2.1; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  29 s]   AA -> ground: GPU 6.22 -> 5.41 ms (paired delta -0.8, p95 0.01); CPU p95 1.7 -> 1.9; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  35 s]   AA -> embed: GPU 6.23 -> 5.44 ms (paired delta -0.81, p95 -0.71); CPU p95 1.4 -> 2.2; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  41 s]   AA -> variety: GPU 6.26 -> 5.43 ms (paired delta -0.84, p95 -0.61); CPU p95 1.7 -> 2.5; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  46 s]   AA -> roomlook: GPU 6.29 -> 5.44 ms (paired delta -0.86, p95 -0.76); CPU p95 1.4 -> 2.1; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  52 s]   AA -> fxnone: GPU 6.29 -> 5.42 ms (paired delta -0.84, p95 -0.77); CPU p95 1.5 -> 2.2; calls 93 -> 152; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  53 s] wrote research\programs\perf-campaign\data\p4\build\fig1-r2\vf-shots.json
+
+--stderr--
+[2m2:23:43 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+

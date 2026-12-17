@@ -1,0 +1,157 @@
+{
+ "item": "t1",
+ "reps": 6,
+ "sha": "5acb581ca86d8c84a918deb34aa827f07f884288",
+ "dist": "dist-perf2",
+ "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+ "start": "2026-12-17T04:18:33.334Z",
+ "tries": [
+  {
+   "at": "2026-12-17T04:19:03.366Z",
+   "notQuiet": {
+    "n": 14,
+    "cpuMean": 25.54,
+    "cpuP95": 34.77,
+    "cpuMax": 34.77,
+    "perfMeanPct": 227.79,
+    "freqMeanMHz": 1154,
+    "gpu3dByLuid": {
+     "0x00000000_0x000135EE": {
+      "mean": 1.3,
+      "p95": 1.99,
+      "max": 1.99
+     },
+     "0x00000000_0x00013AC4": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "0x00000000_0x00013B02": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "tempMaxRaw": 345,
+    "tempMeanRaw": 343.29
+   }
+  }
+ ],
+ "preAmbient": {
+  "n": 14,
+  "cpuMean": 25.54,
+  "cpuP95": 34.77,
+  "cpuMax": 34.77,
+  "perfMeanPct": 227.79,
+  "freqMeanMHz": 1154,
+  "gpu3dByLuid": {
+   "0x00000000_0x000135EE": {
+    "mean": 1.3,
+    "p95": 1.99,
+    "max": 1.99
+   },
+   "0x00000000_0x00013AC4": {
+    "mean": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "0x00000000_0x00013B02": {
+    "mean": 0,
+    "p95": 0,
+    "max": 0
+   }
+  },
+  "tempMaxRaw": 345,
+  "tempMeanRaw": 343.29
+ },
+ "preAmbient2": {
+  "n": 14,
+  "cpuMean": 12.06,
+  "cpuP95": 33.43,
+  "cpuMax": 33.43,
+  "perfMeanPct": 198.12,
+  "freqMeanMHz": 1154,
+  "gpu3dByLuid": {
+   "0x00000000_0x000135EE": {
+    "mean": 1.28,
+    "p95": 1.81,
+    "max": 1.81
+   },
+   "0x00000000_0x00013AC4": {
+    "mean": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "0x00000000_0x00013B02": {
+    "mean": 0,
+    "p95": 0,
+    "max": 0
+   }
+  },
+  "tempMaxRaw": 333,
+  "tempMeanRaw": 322.93
+ },
+ "end": "2026-12-17T05:19:44.629Z",
+ "exit": 0,
+ "ambient": {
+  "columns": {
+   "gpu3d": 196,
+   "temp": 1
+  },
+  "before": {
+   "n": 14,
+   "cpuMean": 12.06,
+   "cpuP95": 33.43,
+   "cpuMax": 33.43,
+   "perfMeanPct": 198.12,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.28,
+     "p95": 1.81,
+     "max": 1.81
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 333,
+   "tempMeanRaw": 322.93
+  },
+  "during": {
+   "n": 1575,
+   "cpuMean": 31.44,
+   "cpuP95": 82.72,
+   "cpuMax": 95.14,
+   "perfMeanPct": 246.9,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.01,
+     "p95": 1.84,
+     "max": 5.41
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 364,
+   "tempMeanRaw": 342.73
+  }
+ },
+ "ok": true
+}

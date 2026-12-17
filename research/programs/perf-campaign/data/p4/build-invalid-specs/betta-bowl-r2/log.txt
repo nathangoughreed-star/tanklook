@@ -1,0 +1,21 @@
+[   0 s] vf-shots at 659bc170b (build 6159); fx sets: default | default | -contact | -ground | -embed | -variety | -roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen | none
+[   1 s] betta-bowl
+[  12 s]   betta-bowl: ready in 3664 ms (219 draw calls, 323059 triangles)
+[  22 s]   AA -> AA: GPU 6.47 -> 6.43 ms (paired delta -0.02, p95 0.13); CPU p95 2.9 -> 2.6; calls 219 -> 219; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  29 s]   AA -> contact: GPU 6.51 -> 4.07 ms (paired delta -2.48, p95 -2.3); CPU p95 2.8 -> 4.2; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  36 s]   AA -> ground: GPU 6.48 -> 4.07 ms (paired delta -2.4, p95 -2.34); CPU p95 2.5 -> 3.1; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  43 s]   AA -> embed: GPU 6.49 -> 4.08 ms (paired delta -2.42, p95 -1.4); CPU p95 2.7 -> 3.4; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  50 s]   AA -> variety: GPU 6.48 -> 4.09 ms (paired delta -2.4, p95 -2.22); CPU p95 2.8 -> 2.9; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  57 s]   AA -> roomlook: GPU 6.49 -> 4.07 ms (paired delta -2.41, p95 -1.54); CPU p95 3.5 -> 3.4; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  64 s]   AA -> fxnone: GPU 6.53 -> 4.1 ms (paired delta -2.37, p95 -2.34); CPU p95 2.5 -> 4; calls 219 -> 274; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  65 s] wrote research\programs\perf-campaign\data\p4\build\betta-bowl-r2\vf-shots.json
+
+--stderr--
+[2m2:25:09 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mTHREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshBasicMaterial
+
+Program Info Log: 
+
+

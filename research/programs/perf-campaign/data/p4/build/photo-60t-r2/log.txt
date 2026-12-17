@@ -1,0 +1,13 @@
+[   0 s] vf-shots at bd550d55a (build 6160); fx sets: default | default | +-contact | +-ground | +-embed | +-variety | +-roomtex,-roomform,-roomwood,-roomsoft,-noink,-roomcontact,-roomlight,-sheen | none
+[   1 s] photo-60t
+[  34 s]   photo-60t: ready in 20194 ms (194 draw calls, 4618101 triangles)
+[  54 s]   AA -> AA: GPU 21.18 -> 22.08 ms (paired delta 1.48, p95 5.36); CPU p95 3.6 -> 4.2; calls 194 -> 194; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  72 s]   AA -> contact: GPU 24.17 -> 25.52 ms (paired delta 1.73, p95 15.43); CPU p95 4.3 -> 4.1; calls 194 -> 193; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[  92 s]   AA -> ground: GPU 23.08 -> 25.67 ms (paired delta 0.05, p95 2.73); CPU p95 3.5 -> 4; calls 194 -> 194; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[ 113 s]   AA -> embed: GPU 29.91 -> 22.63 ms (paired delta -0.63, p95 0.99); CPU p95 4.4 -> 4.4; calls 194 -> 191; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[ 134 s]   AA -> variety: GPU 35.86 -> 26.46 ms (paired delta 2.11, p95 11.51); CPU p95 4.2 -> 4.3; calls 194 -> 194; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[ 161 s]   AA -> roomlook: GPU 47.04 -> 46.43 ms (paired delta -0.54, p95 7.78); CPU p95 4.3 -> 5.5; calls 194 -> 283; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[ 177 s]   AA -> fxnone: GPU 20.66 -> 17.55 ms (paired delta -2, p95 5.28); CPU p95 3.7 -> 4.7; calls 194 -> 279; GPU queries valid/lost/timeout 80/0/0 -> 80/0/0
+[ 178 s] wrote research\programs\perf-campaign\data\p4\build\photo-60t-r2\vf-shots.json
+
+--stderr--

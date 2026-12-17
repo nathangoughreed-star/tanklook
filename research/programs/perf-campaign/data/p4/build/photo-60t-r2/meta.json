@@ -1,0 +1,90 @@
+{
+ "id": "photo-60t-r2",
+ "scene": "photo-60t",
+ "round": 2,
+ "attempt": 1,
+ "sha": "bd550d55a06e4c9c004a2222f8a8253617072eae",
+ "dirtyLines": [],
+ "power": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+ "start": "2026-12-17T07:43:01.119Z",
+ "argvScene": "research/visual/vf0/scenes/photo-60t.json",
+ "end": "2026-12-17T07:46:19.799Z",
+ "exit": 0,
+ "ambient": {
+  "columns": {
+   "gpu3d": 193,
+   "temp": 1
+  },
+  "before": {
+   "n": 9,
+   "cpuMean": 9.54,
+   "cpuP95": 16.73,
+   "cpuMax": 16.73,
+   "perfMeanPct": 182.81,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.14,
+     "p95": 1.59,
+     "max": 1.59
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 339,
+   "tempMeanRaw": 332.44
+  },
+  "during": {
+   "n": 89,
+   "cpuMean": 24.24,
+   "cpuP95": 37.39,
+   "cpuMax": 90.84,
+   "perfMeanPct": 261.58,
+   "freqMeanMHz": 1154,
+   "gpu3dByLuid": {
+    "0x00000000_0x000135EE": {
+     "mean": 1.21,
+     "p95": 1.85,
+     "max": 2.19
+    },
+    "0x00000000_0x00013AC4": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    },
+    "0x00000000_0x00013B02": {
+     "mean": 0,
+     "p95": 0,
+     "max": 0
+    }
+   },
+   "tempMaxRaw": 361,
+   "tempMeanRaw": 347.15
+  }
+ },
+ "gpu": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "env": {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "dpr": 1,
+  "inner": [
+   1187,
+   870
+  ],
+  "hc": 22
+ },
+ "exe": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "size": [
+  1187,
+  870
+ ],
+ "checks": [],
+ "ok": true
+}

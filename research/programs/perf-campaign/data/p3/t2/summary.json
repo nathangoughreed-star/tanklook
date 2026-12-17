@@ -1,0 +1,455 @@
+{
+ "item": "t2",
+ "sha": "51b909ba7b90d520903e11e412821067f83d0bf6",
+ "fails": [],
+ "scenes": {
+  "bench-stress": {
+   "reps": 5,
+   "stats": {
+    "deliveredFps": {
+     "level": 32.938,
+     "varMean": 34.264,
+     "delta": {
+      "n": 5,
+      "mean": 1.326,
+      "half": 4.475,
+      "lo": -3.149,
+      "hi": 5.801
+     },
+     "pct": 4.026,
+     "aa": {
+      "n": 5,
+      "mean": -1.916,
+      "half": 8.968,
+      "lo": -10.884,
+      "hi": 7.052
+     },
+     "resolution": 8.968,
+     "verdict": "unresolved"
+    },
+    "gapP95": {
+     "level": 44.7,
+     "varMean": 43.48,
+     "delta": {
+      "n": 5,
+      "mean": -1.22,
+      "half": 4.343,
+      "lo": -5.563,
+      "hi": 3.123
+     },
+     "pct": -2.729,
+     "aa": {
+      "n": 5,
+      "mean": 1.2,
+      "half": 8.331,
+      "lo": -7.131,
+      "hi": 9.531
+     },
+     "resolution": 8.331,
+     "verdict": "unresolved"
+    },
+    "ratioMean": {
+     "level": 0.5,
+     "varMean": 0.5,
+     "delta": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "pct": 0,
+     "aa": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "resolution": 0,
+     "verdict": "unresolved"
+    },
+    "cpuP50": {
+     "level": 29.04,
+     "varMean": 27.8,
+     "delta": {
+      "n": 5,
+      "mean": -1.24,
+      "half": 5.126,
+      "lo": -6.366,
+      "hi": 3.886
+     },
+     "pct": -4.27,
+     "aa": {
+      "n": 5,
+      "mean": 2.68,
+      "half": 10.184,
+      "lo": -7.504,
+      "hi": 12.864
+     },
+     "resolution": 10.184,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 27.474,
+     "varMean": 26.012,
+     "delta": {
+      "n": 5,
+      "mean": -1.462,
+      "half": 5.409,
+      "lo": -6.871,
+      "hi": 3.947
+     },
+     "pct": -5.321,
+     "aa": {
+      "n": 5,
+      "mean": 2.631,
+      "half": 9.142,
+      "lo": -6.511,
+      "hi": 11.772
+     },
+     "resolution": 9.142,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": false,
+   "busyMax": 33
+  },
+  "betta-bowl": {
+   "reps": 5,
+   "stats": {
+    "deliveredFps": {
+     "level": 155.704,
+     "varMean": 156.312,
+     "delta": {
+      "n": 5,
+      "mean": 0.608,
+      "half": 1.05,
+      "lo": -0.442,
+      "hi": 1.658
+     },
+     "pct": 0.39,
+     "aa": {
+      "n": 5,
+      "mean": -0.992,
+      "half": 2.603,
+      "lo": -3.595,
+      "hi": 1.611
+     },
+     "resolution": 2.603,
+     "verdict": "unresolved"
+    },
+    "gapP95": {
+     "level": 22.78,
+     "varMean": 21.68,
+     "delta": {
+      "n": 5,
+      "mean": -1.1,
+      "half": 5.093,
+      "lo": -6.193,
+      "hi": 3.993
+     },
+     "pct": -4.829,
+     "aa": {
+      "n": 5,
+      "mean": 3.68,
+      "half": 14.66,
+      "lo": -10.98,
+      "hi": 18.34
+     },
+     "resolution": 14.66,
+     "verdict": "unresolved"
+    },
+    "ratioMean": {
+     "level": 1,
+     "varMean": 1,
+     "delta": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "pct": 0,
+     "aa": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "resolution": 0,
+     "verdict": "unresolved"
+    },
+    "cpuP50": {
+     "level": 3.76,
+     "varMean": 3.86,
+     "delta": {
+      "n": 5,
+      "mean": 0.1,
+      "half": 0.75,
+      "lo": -0.65,
+      "hi": 0.85
+     },
+     "pct": 2.66,
+     "aa": {
+      "n": 5,
+      "mean": -0.4,
+      "half": 1.445,
+      "lo": -1.845,
+      "hi": 1.045
+     },
+     "resolution": 1.445,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 6.157,
+     "varMean": 6.14,
+     "delta": {
+      "n": 5,
+      "mean": -0.017,
+      "half": 0.045,
+      "lo": -0.063,
+      "hi": 0.028
+     },
+     "pct": -0.276,
+     "aa": {
+      "n": 5,
+      "mean": 0.016,
+      "half": 0.123,
+      "lo": -0.107,
+      "hi": 0.139
+     },
+     "resolution": 0.123,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 54
+  },
+  "fig1": {
+   "reps": 5,
+   "stats": {
+    "deliveredFps": {
+     "level": 323.554,
+     "varMean": 328.906,
+     "delta": {
+      "n": 5,
+      "mean": 5.352,
+      "half": 11.998,
+      "lo": -6.646,
+      "hi": 17.35
+     },
+     "pct": 1.654,
+     "aa": {
+      "n": 5,
+      "mean": 2.686,
+      "half": 23.316,
+      "lo": -20.63,
+      "hi": 26.002
+     },
+     "resolution": 23.316,
+     "verdict": "unresolved"
+    },
+    "gapP95": {
+     "level": 19.58,
+     "varMean": 17.18,
+     "delta": {
+      "n": 5,
+      "mean": -2.4,
+      "half": 4.158,
+      "lo": -6.558,
+      "hi": 1.758
+     },
+     "pct": -12.257,
+     "aa": {
+      "n": 5,
+      "mean": -5.52,
+      "half": 8.984,
+      "lo": -14.504,
+      "hi": 3.464
+     },
+     "resolution": 8.984,
+     "verdict": "unresolved"
+    },
+    "ratioMean": {
+     "level": 1,
+     "varMean": 1,
+     "delta": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "pct": 0,
+     "aa": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "resolution": 0,
+     "verdict": "unresolved"
+    },
+    "cpuP50": {
+     "level": 0.9,
+     "varMean": 0.94,
+     "delta": {
+      "n": 5,
+      "mean": 0.04,
+      "half": 0.208,
+      "lo": -0.168,
+      "hi": 0.248
+     },
+     "pct": 4.444,
+     "aa": {
+      "n": 5,
+      "mean": 0.26,
+      "half": 0.486,
+      "lo": -0.226,
+      "hi": 0.746
+     },
+     "resolution": 0.486,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 2.846,
+     "varMean": 2.776,
+     "delta": {
+      "n": 5,
+      "mean": -0.071,
+      "half": 0.113,
+      "lo": -0.184,
+      "hi": 0.042
+     },
+     "pct": -2.494,
+     "aa": {
+      "n": 5,
+      "mean": -0.064,
+      "half": 0.173,
+      "lo": -0.236,
+      "hi": 0.109
+     },
+     "resolution": 0.173,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 34
+  },
+  "photo-60t": {
+   "reps": 5,
+   "stats": {
+    "deliveredFps": {
+     "level": 29.506,
+     "varMean": 29.664,
+     "delta": {
+      "n": 5,
+      "mean": 0.158,
+      "half": 0.316,
+      "lo": -0.158,
+      "hi": 0.474
+     },
+     "pct": 0.535,
+     "aa": {
+      "n": 5,
+      "mean": 0.4,
+      "half": 0.469,
+      "lo": -0.069,
+      "hi": 0.869
+     },
+     "resolution": 0.469,
+     "verdict": "unresolved"
+    },
+    "gapP95": {
+     "level": 116.86,
+     "varMean": 119.76,
+     "delta": {
+      "n": 5,
+      "mean": 2.9,
+      "half": 3.515,
+      "lo": -0.615,
+      "hi": 6.415
+     },
+     "pct": 2.482,
+     "aa": {
+      "n": 5,
+      "mean": -0.18,
+      "half": 5.965,
+      "lo": -6.145,
+      "hi": 5.785
+     },
+     "resolution": 5.965,
+     "verdict": "unresolved"
+    },
+    "ratioMean": {
+     "level": 1,
+     "varMean": 1,
+     "delta": {
+      "n": 5,
+      "mean": 0,
+      "half": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "pct": 0,
+     "aa": {
+      "n": 5,
+      "mean": -0.015,
+      "half": 0.041,
+      "lo": -0.055,
+      "hi": 0.026
+     },
+     "resolution": 0.041,
+     "verdict": "unresolved"
+    },
+    "cpuP50": {
+     "level": 11.74,
+     "varMean": 10.12,
+     "delta": {
+      "n": 5,
+      "mean": -1.62,
+      "half": 5.059,
+      "lo": -6.679,
+      "hi": 3.439
+     },
+     "pct": -13.799,
+     "aa": {
+      "n": 5,
+      "mean": -0.3,
+      "half": 5.016,
+      "lo": -5.316,
+      "hi": 4.716
+     },
+     "resolution": 5.016,
+     "verdict": "unresolved"
+    },
+    "gpuP50": {
+     "level": 33.8,
+     "varMean": 33.758,
+     "delta": {
+      "n": 5,
+      "mean": -0.042,
+      "half": 0.149,
+      "lo": -0.191,
+      "hi": 0.106
+     },
+     "pct": -0.124,
+     "aa": {
+      "n": 5,
+      "mean": -0.047,
+      "half": 0.152,
+      "lo": -0.198,
+      "hi": 0.105
+     },
+     "resolution": 0.152,
+     "verdict": "unresolved"
+    }
+   },
+   "callsEqualAA": true,
+   "busyMax": 47
+  }
+ }
+}
