@@ -4,7 +4,6 @@
 // from the card's centre line, + down. Tail and nose tips are sharp corners at u = 0 and u = 1 exactly.
 import { FORMS, formArt, formPlan } from './forms';
 import { NEO_BODY, registerNeo } from './shrimps';
-import { JSON_PLANS } from './fishartjson';
 import albinoSpecies from '../data/species.json';
 import { type Ctx, type Proj, type Pt, blob, body, eye, fin, gill, hexA, rng, scales, shimmer, shape, soft, style, wavyBand } from './paint';
 
@@ -1180,8 +1179,6 @@ export const PLANS: Record<string, Plan> = {
 // R267 E1: the 25 `<id>_f` female plans that used to be here are deleted. A female of a dimorphic fish species (species.json `female`) is drawn
 // with her species' own build-B look at the female's size until R397 draws her; only her colour / fin forms still repaint the male's old plan
 // at female strength (`<art>~f:<colour>:<fin>~fem`, below).
-// species migrated to JSON art data: the JSON plan is the sole authority (no TS entry may exist for them)
-for (const [k, v] of Object.entries(JSON_PLANS)) { if (PLANS[k]) throw new Error('fishart: ' + k + ' is migrated to JSON but PLANS still defines it'); PLANS[k] = v; }
 const her = (male: string, o: Partial<Plan>): Plan => ({ ...PLANS[male], ...o });
 
 // nano schoolers (S238, 2026-10-26): built from the chili and neon plans with their own paint; no reference photos opened, so colours are from

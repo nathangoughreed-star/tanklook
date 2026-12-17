@@ -44,9 +44,8 @@ export function cardSnapshot(id: string, look: string, art?: string): { wait: bo
   return { wait: livePending(id), look: getSpecies(id)?.look ?? look };
 }
 
-/** `?photoart`: every build-B fish, approved or not, plus the orchid dottyback cutout. */
+/** `?photoart`: every build-B fish, approved or not. */
 async function dogfood() {
-  await import('./photoart').catch(e => console.warn(e));
   const done = await (await photofish()).loadPhotoFish();
   for (const [id, e] of Object.entries(LIVE)) if (done.has(getSpecies(e.look)?.art ?? '') && goLive(id, e.look)) swapped.add(id);
 }
