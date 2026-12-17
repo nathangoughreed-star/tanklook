@@ -54,7 +54,7 @@ function fixture() {
   const fish: Rec[] = [
     { ...base, id: 1, uid: 'f-a', fin: 0.6, tl: 40, gender: 'f', species: SPECIES.find(s => s.female)!.id, sex: 'f' },
     { ...base, id: 2, uid: 'f-b', species: withForms.id, form: withForms.forms!.colour[0].id, finForm: withForms.forms!.fin[0].id },
-    { ...base, id: 4, uid: 'f-d', species: SPECIES.find(s => s.albino)!.id, albino: true },
+    { ...base, id: 4, uid: 'f-d', species: SPECIES.find(s => s.albinoHeld)!.id, albino: true },
     { ...base, id: 3, uid: 'f-c', species: SPECIES.find(s => s.surfaces?.includes('glass'))!.id, surface: 'glass' },
   ];
   const at = { x: T.tank.L / 2, depth: T.tank.D / 2, lift: 0, yaw: 10, pitch: 0, tilt: 0, seed: 7 };

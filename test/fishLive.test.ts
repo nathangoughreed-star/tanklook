@@ -18,11 +18,10 @@ describe('fishLive.json (approved build-B fish)', () => {
     }
   });
 
-  it('goLive draws the species with the look row art and size, and leaves the albino form alone', () => {
-    const s = getSpecies('angel')!, l = getSpecies('angelb')!, albinoArt = s.albinoForm?.art;
+  it('goLive draws the species with the look row art and size', () => {
+    const s = getSpecies('angel')!, l = getSpecies('angelb')!;
     expect(goLive('angel', 'angelb')).toBe(true);
     expect([s.art, s.aspect, s.rest, s.look]).toEqual([l.art, l.aspect, l.rest, l.look]);
-    expect(s.albinoForm?.art).toBe(albinoArt);
     expect(goLive('angel', 'nope')).toBe(false);
   });
 });

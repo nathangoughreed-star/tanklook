@@ -38,7 +38,9 @@ describe('R267 corpus: saved tanks that name any species id keep loading', () =>
   for (const name of names) it(`${name}.json opens with every animal and no warning`, () => {
     const raw = read(name + '.json'), want = raw.tanks[0].fish as { species: string; sex?: string; albino?: boolean; form?: string; finForm?: string }[];
     const { scene, warnings } = parseScene(raw);
-    expect(warnings).toEqual([]);
+    // R267 E2: the one allowed warning is the held-albino line (a saved albino:true of the 7 species keeps its flag and draws normal colour)
+    const held = want.filter(w => w.albino && getSpecies(w.species)?.albinoHeld).length;
+    expect(warnings).toEqual(held ? [`${held} albino animal${held === 1 ? ' is' : 's are'} shown in normal colour until their new models are ready.`] : []);
     const got = scene.tanks[0].fish;
     expect(got.length).toBe(want.length);
     want.forEach((w, i) => {
@@ -91,7 +93,7 @@ describe('R267 corpus: saved tanks that name any species id keep loading', () =>
   it('what the app saves from a corpus tank opens again (save -> open round trip)', async () => {
     for (const name of names) {
       const once = parseScene(read(name + '.json')).scene, twice = await readShare(await shareHash(once));
-      expect(twice.warnings, name).toEqual([]);
+      expect(twice.warnings.filter(w => !/albino animal/.test(w)), name).toEqual([]);   // (the held-albino line repeats, R267 E2)
       expect(twice.scene.tanks[0].fish.length, name).toBe(once.tanks[0].fish.length);
     }
   });

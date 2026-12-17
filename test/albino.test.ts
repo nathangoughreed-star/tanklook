@@ -1,79 +1,62 @@
+// R267 Stage E2: the albino look is held until R397 draws it. The seven species keep `albinoHeld` (the source for the new look); nothing offers the
+// switch, the search tag or the info row; a saved `albino: true` still opens, keeps its flag, draws normal colour and warns once.
 import { describe, it, expect } from 'vitest';
-import { SPECIES, getSpecies, speciesOf } from '../src/data/species';
-import { PLANS, artMeta } from '../src/art/fishgen';
-import { albinoColour } from '../src/art/albino';
+import { SPECIES, getSpecies, speciesOf, searchSpecies, wantsAlbino } from '../src/data/species';
+import { PLANS } from '../src/art/fishgen';
 import { parseScene } from '../src/scene/validate';
 import { emptyScene } from '../src/scene/defaults';
 import { Store } from '../src/scene/store';
 import { selectionView, setAlbino, speciesDetail } from '../src/shell/logic/animals';
 import { carryAnimals } from '../src/scene/carry';
-import { searchSpecies, wantsAlbino } from '../src/data/species';
 import { addSpecies } from '../src/shell/logic/animals';
 import { addPick } from '../src/shell/logic/discover';
 import { reconcileFish } from '../src/scene/reeval';
 
-const ALBINO = SPECIES.filter(s => s.albino);
+const HELD = ['angel', 'bristlenose', 'bronzecory', 'oscar', 'pepperedcory', 'rainbowshark', 'tigerbarb'];
 const fish = (id: string, extra: object = {}) => ({ id: 1, species: id, x: 100, y: 100, depth: 100, yaw: 0, pitch: 0, roll: 0, bend: 0, ...extra });
 
-describe('AL1 albino forms', () => {
-  it('only some species carry the flag, each with one https source', () => {
-    expect(ALBINO.map(s => s.id).sort()).toEqual(['angel', 'bristlenose', 'bronzecory', 'oscar', 'pepperedcory', 'rainbowshark', 'tigerbarb']);
-    for (const s of ALBINO) { expect(s.albino).toMatch(/^https:\/\//); expect(s.albinoForm?.art).toBe(s.art + '~albino'); expect(PLANS[s.art + '~albino']).toBeTruthy(); expect(artMeta(s.art + '~albino')).toEqual(artMeta(s.art)); }
-    expect(getSpecies('neon')!.albino).toBeUndefined();
+describe('R267 E2: held albino looks', () => {
+  it('seven species hold an albino look with a source; none offers one', () => {
+    expect(SPECIES.filter(s => s.albinoHeld).map(s => s.id).sort()).toEqual(HELD);
+    for (const id of HELD) { const s = getSpecies(id)!; expect(s.albinoHeld, id).toMatch(/^https:\/\//); expect(s.albino, id).toBeUndefined(); expect(s.albinoForm, id).toBeUndefined(); expect(PLANS[s.art + '~albino'], id).toBeUndefined(); }
+    expect(SPECIES.some(s => s.albino)).toBe(false);
+    expect(getSpecies('neon')!.albinoHeld).toBeUndefined();
   });
-  it('speciesOf gives the albino look only to a flagged fish of a flagged species', () => {
-    expect(speciesOf({ species: 'oscar', albino: true })!.look).toBe('oscar~a');
-    expect(speciesOf({ species: 'oscar' })!.look).toBe('oscar');
-    expect(speciesOf({ species: 'neon', albino: true })!.look).toBe('neon');
-    expect(speciesOf({ species: 'oscar', albino: true })!.tl).toBe(getSpecies('oscar')!.tl);
+  it('a fish flagged albino is drawn in the species normal look and size', () => {
+    for (const id of HELD) { const n = speciesOf({ species: id })!, a = speciesOf({ species: id, albino: true })!; expect(a, id).toBe(n); }
+    expect(speciesOf({ species: 'oscar', albino: true })!.look).toBe('oscar');
   });
-  it('the recolour drops the melanin: dark paint becomes pale, red fin pigment stays, eyes are pink', () => {
-    const lum = (h: string) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) / 255; };
-    expect(lum(albinoColour('#16140e'))).toBeGreaterThan(0.6);
-    expect(albinoColour('#c23a28').slice(1, 3) > albinoColour('#c23a28').slice(5)).toBe(true); // still red-dominant
-    const p = PLANS['bristlenose~albino'], q = PLANS.bristlenose;
-    expect(lum(p.shade[0])).toBeGreaterThan(lum(q.shade[0]) + 0.4);
-    expect(p.eye.pupil).toBeTruthy(); expect(p.eye.iris[0]).not.toBe(q.eye.iris[0]);
-    expect(PLANS['tigerbarb~albino'].marks?.some(m => 'c' in m && lum(m.c) < 0.45) ?? false).toBe(false);
-  });
-  it('round-trips save and load; old files and unflagged species load as normal colour', () => {
-    const S = emptyScene(); S.tanks[0].fish = [fish('oscar', { albino: true }), fish('neon', { id: 2, albino: true }), fish('bristlenose', { id: 3 })] as never;
-    const back = parseScene(JSON.parse(JSON.stringify(S))).scene.tanks[0].fish;
+  it('a saved albino:true keeps its flag on the held species, warns once, and is dropped on other species as before', () => {
+    const S = emptyScene(); S.tanks[0].fish = [fish('oscar', { albino: true }), fish('angel', { id: 4, albino: true }), fish('neon', { id: 2, albino: true }), fish('bristlenose', { id: 3 })] as never;
+    const { scene, warnings } = parseScene(JSON.parse(JSON.stringify(S))), back = scene.tanks[0].fish;
     expect(back.find(f => f.species === 'oscar')!.albino).toBe(true);
+    expect(back.find(f => f.species === 'angel')!.albino).toBe(true);
     expect(back.find(f => f.species === 'neon')!.albino).toBeUndefined();
     expect(back.find(f => f.species === 'bristlenose')!.albino).toBeUndefined();
+    expect(warnings).toEqual(['2 albino animals are shown in normal colour until their new models are ready.']);
+    const again = parseScene(JSON.parse(JSON.stringify(scene)));   // re-saved: the flag survives for R397, the one warning repeats
+    expect(again.scene.tanks[0].fish.filter(f => f.albino).length).toBe(2); expect(again.warnings.length).toBe(1);
+    const one = emptyScene(); one.tanks[0].fish = [fish('oscar', { albino: true })] as never;
+    expect(parseScene(JSON.parse(JSON.stringify(one))).warnings).toEqual(['1 albino animal is shown in normal colour until their new models are ready.']);
   });
-  it('the toggle is offered only for flagged species, sets the whole species, and undoes', () => {
-    const st = new Store(); st.edit(s => { s.fish = [fish('oscar'), fish('oscar', { id: 2 }), fish('neon', { id: 3 })] as never; });
-    const v = (id: number) => selectionView(st.tank, id, 'in')!;
-    expect(v(1).albino).toMatchObject({ on: false, n: 2 }); expect(v(3).albino).toBeNull();
-    st.select(1); setAlbino(st, true);
-    expect(st.tank.fish.map(f => !!f.albino)).toEqual([true, true, false]);
-    st.select(3); setAlbino(st, true); expect(st.tank.fish[2].albino).toBeUndefined();
-    st.undo(); st.undo?.();
-    expect(st.tank.fish.some(f => f.albino)).toBe(false);
+  it('no switch, no info row, no search tag; the albino word is ignored in search', () => {
+    const st = new Store(); st.edit(s => { s.fish = [fish('oscar'), fish('neon', { id: 3 })] as never; });
+    expect(selectionView(st.tank, 1, 'in')!.albino).toBeNull();
+    st.select(1); setAlbino(st, true); expect(st.tank.fish.some(f => f.albino)).toBe(false);
+    expect(speciesDetail(emptyScene().tanks[0], getSpecies('oscar')!, { level: 'ok', text: '', more: [], inTank: 0 } as never, 'in').rows.some(r => r[0] === 'Albino form')).toBe(false);
+    const ids = (q: string) => searchSpecies(q).map(s => s.id);
+    expect(wantsAlbino('Albino cory')).toBe(true); expect(wantsAlbino('albinotic')).toBe(false);
+    expect(ids('albino cory')).toEqual(ids('cory'));
+    expect(ids('albino cory')).toContain('bronzecory');
+    expect(ids('oscar albino')).toEqual(ids('oscar'));
+    expect(ids('albino')).toEqual([]);
+    const s2 = new Store(); addSpecies(s2, getSpecies('bronzecory')!, undefined, 100, true); expect(s2.tank.fish.some(f => f.albino)).toBe(false);
+    expect(addPick([], 'bronzecory', true)[0].albino).toBeUndefined();
   });
-  it('detail note and carry-over', () => {
-    const d = speciesDetail(emptyScene().tanks[0], getSpecies('oscar')!, { level: 'ok', text: '', more: [], inTank: 0 } as never, 'in');
-    expect(d.rows.some(r => r[0] === 'Albino form')).toBe(true);
+  it('carrying animals between tanks keeps a held albino flag (the copy of a saved fish)', () => {
     const a = { fish: [fish('oscar', { albino: true })] }, b = { fish: [fish('oscar')] };
     carryAnimals(a as never, b as never); expect((b.fish[0] as { albino?: boolean }).albino).toBe(true);
-  });
-  it('AL3: an albino search finds the base species, and Add puts them in albino', () => {
-    const ids = (q: string) => searchSpecies(q).map(s => s.id).sort();
-    expect(wantsAlbino('Albino cory')).toBe(true); expect(wantsAlbino('albinotic')).toBe(false);
-    expect(ids('albino cory')).toEqual(['bronzecory', 'pepperedcory']);
-    expect(ids('albino pleco')).toEqual(['bristlenose']);
-    expect(ids('albino bristlenose')).toEqual(['bristlenose']);
-    expect(ids('oscar albino')).toEqual(['oscar']);
-    expect(ids('albino')).toEqual(ALBINO.map(s => s.id).sort());
-    expect(ids('cory')).toContain('pandacory');
-    const st = new Store(); const r = addSpecies(st, getSpecies('pepperedcory')!, undefined, 100, true);
-    expect(r.ok).toBe(true); expect(st.tank.fish.length).toBeGreaterThanOrEqual(6); expect(st.tank.fish.every(f => f.albino)).toBe(true);
-    const st2 = new Store(); addSpecies(st2, getSpecies('bronzecory')!); expect(st2.tank.fish.some(f => f.albino)).toBe(false);
-    // the door: the pick carries the flag and the scene's animals come out albino
-    const picks = addPick([], 'bronzecory', true); expect(picks[0].albino).toBe(true);
-    expect(addPick([], 'neon', true)[0].albino).toBeUndefined();
-    const T = { fish: [], pairs: undefined } as never; reconcileFish(T, picks); expect((T as { fish: { albino?: boolean }[] }).fish.every(f => f.albino)).toBe(true);
+    const T = { fish: [], pairs: undefined } as never; reconcileFish(T, [{ id: 'oscar', n: 1, albino: true } as never]);
+    expect((T as { fish: { albino?: boolean }[] }).fish.every(f => f.albino)).toBe(true);   // a stock plan with the flag keeps it for R397
   });
 });

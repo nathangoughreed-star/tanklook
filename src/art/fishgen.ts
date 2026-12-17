@@ -2,7 +2,6 @@
 // (see placeholder.ts), so the species list can grow without hand-drawing each fish. Same unit frame as the
 // hand-drawn art: u = 0 (tail tip) .. 1 (nose tip) across the card width W (== adult TL), v = offset in widths
 // from the card's centre line, + down. Tail and nose tips are sharp corners at u = 0 and u = 1 exactly.
-import { albinoPlan } from './albino';
 import { FORMS, formArt, formPlan } from './forms';
 import { NEO_BODY, registerNeo } from './shrimps';
 import { JSON_PLANS } from './fishartjson';
@@ -1327,11 +1326,7 @@ const shrimpPlan = (s: ShrimpSpec): Plan => ({
 });
 const SHRIMP_PLANS = Object.fromEntries(Object.entries(SHRIMP).map(([k, s]) => [k, shrimpPlan(s)]));
 /** The body plan the 3D loft and the card cut-out use: a fish plan, or a drawn body's (shrimp). */
-// AL1: each species sold in an albino form also has its plan recoloured under `<art>~albino` (a female's too)
-for (const r of albinoSpecies.species as { albino?: string; art: string; female?: { art?: string } }[]) {
-  if (!r.albino) continue;
-  for (const a of [r.art, r.female?.art]) if (a && PLANS[a]) PLANS[a + '~albino'] = albinoPlan(PLANS[a], a);
-}
+// R267 E2: the `<art>~albino` plans (the albino look of seven species, repainted from their old plans) are deleted; R397 draws the new albino looks.
 
 // CM3: black skirt tetra (Gymnocorymbus ternetzi): a deep silvery-grey body, two dark bars behind the gill, tall dark dorsal and the long black anal "skirt"
 Object.assign(PLANS, {

@@ -5,7 +5,7 @@ import { COLOUR_PATCH, FIN_PATCH, FORMS, formArt } from '../src/art/forms';
 import { parseScene } from '../src/scene/validate';
 import { emptyScene } from '../src/scene/defaults';
 import { Store } from '../src/scene/store';
-import { selectionView, setForm, setAlbino, addSpecies } from '../src/shell/logic/animals';
+import { selectionView, setForm, addSpecies } from '../src/shell/logic/animals';
 import { groupPicker, OK_FIT } from '../src/scene/pickerKind';
 import { carryAnimals } from '../src/scene/carry';
 
@@ -60,15 +60,14 @@ describe('CM3 colour / fin forms', () => {
     expect(back[0]).toMatchObject({ form: 'koi', finForm: 'halfmoon' });
     expect(back[1].form).toBeUndefined(); expect(back[2].form).toBeUndefined(); expect(back[3].form).toBeUndefined(); expect(back[3].finForm).toBeUndefined();
   });
-  it('the menu: whole species or one animal, undoable view, and exclusive with albino', () => {
+  it('the menu: whole species or one animal, undoable view', () => {
     const st = new Store(); st.edit(s => { s.fish = [fish('angel'), fish('angel', { id: 2 }), fish('neon', { id: 3 })] as never; });
     const v = (id: number) => selectionView(st.tank, id, 'in')!;
     expect(v(1).forms!.axes.map(a => a.axis)).toEqual(['colour', 'fin']); expect(v(3).forms).toBeNull();
     expect(v(1).forms!.axes[0].list[0].id).toBe('');
     st.select(1); setForm(st, 'colour', 'koi'); expect(st.tank.fish.map(f => f.form)).toEqual(['koi', 'koi', undefined]);
     setForm(st, 'colour', 'zebra', false); expect(st.tank.fish.map(f => f.form)).toEqual(['zebra', 'koi', undefined]);
-    setAlbino(st, true); expect(st.tank.fish.slice(0, 2).every(f => !f.form && f.albino)).toBe(true);
-    setForm(st, 'colour', 'gold'); expect(st.tank.fish.slice(0, 2).every(f => f.form === 'gold' && !f.albino)).toBe(true);
+    setForm(st, 'colour', 'gold'); expect(st.tank.fish.slice(0, 2).every(f => f.form === 'gold' && !f.albino)).toBe(true);   // (R267 E2: no albino switch to exclude any more)
     setForm(st, 'colour', 'bogus'); expect(st.tank.fish[0].form).toBe('gold');
     setForm(st, 'colour', ''); expect(st.tank.fish.some(f => f.form)).toBe(false);
     st.select(3); setForm(st, 'colour', 'koi'); expect(st.tank.fish[2].form).toBeUndefined();
