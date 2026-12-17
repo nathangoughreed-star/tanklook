@@ -66,7 +66,7 @@ class T(unittest.TestCase):
         got = []; self.b.clipboard_image = got.append; i = self.b.next_item()
         if i['key'] != 'cpd_female': self.b.issue_next(); self.assertEqual(Image.open(got[0]).height, 800); self.b.recopy(); self.assertIn(i['code'], self.clip['text'])
     def test_ab_pilot(self):   # Nathan 2026-12-17: A = format only, B = today's described prompt; only served with --ab, never built
-        items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 9)
+        items = {i['key']: i for i in sb.build_items(sb.ROOT, self.sheets, False, True) if i['tier'] == 'E'}; self.assertEqual(len(items), 36); D = items['ab_angel_D_r2']; self.assertIn('geometry and consistency', D['prompt']); [self.assertNotIn(w, D['prompt'].lower()) for w in ('silver', 'stripe', '% of standard', 'compressed')]
         for sp in sb.AB_SPECIES:
             C = items[f'ab_{sp}_C']; self.assertTrue(C['prompt'] and C['nophotos'] and 'attached to this message' in C['prompt']); A, B = items[f'ab_{sp}_A'], items[f'ab_{sp}_B']; self.assertTrue(A['enabled'] and A['nophotos'] and A['prompt'])
             for w in ('silver', 'stripe', 'bar ', '%', 'compressed'): self.assertNotIn(w, A['prompt'].lower())
