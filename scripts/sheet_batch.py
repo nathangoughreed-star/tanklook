@@ -24,7 +24,7 @@ DEFAULT_SHEETS = 'C:/Users/nreed/fish-sheets'
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.webp')
 CODE_ALPHABET = 'CDEFHJKMNPRTUVWXY'   # 17 capital letters that the OCR and the image model rarely swap with each other or with digits
 CODE_LEN = 5
-TIER_NAME = {'A': 'no approved build-B model', 'B': 'separate female look', 'C': 'albino look', 'D': 'colour / fin form (off by default)', 'E': 'A/B prompt pilot (only with --ab)'}
+TIER_NAME = {'A': 'no approved build-B model', 'B': 'separate female look', 'C': 'albino look', 'D': 'colour / fin form (off by default)', 'E': 'A/B/C prompt pilot (only with --ab)'}
 DEFAULT_TIERS = 'ABC'
 FILING_LINE = ('FILING CODE (the only text allowed anywhere on the canvas; it overrides the "no labels" rule above): print exactly the five capital letters {code} once, '
                'in plain white sans-serif capitals about 2 % of the canvas height, in the top-left corner of the canvas on the black background, clear of every fish, fin and view. '
@@ -172,6 +172,9 @@ ROW 5: an exact recolouring of the full side view in row 1, in flat colours with
 CONSISTENCY: rows 1, 2 and 5 share the same body silhouette; rows 1 and 5 share the same full silhouette including fins; rows 2 and 3 have the same length and aligned ends; the front-view width matches the top-view width; every fin attaches at the same place in the picture and its colour map.'''
 
 
+AB_C_LINE = '\n\nREFERENCE PHOTOS of this species are attached (one picture, {n} photo{s} side by side). Use them to decide how the fish looks. Do not copy the photo background, lighting, pose or any lettering; draw one clean specimen in the format above.'
+
+
 def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=False):
     """The whole list (all tiers, forms included; `enabled` says whether the feeder serves it). Re-computable: same repo, same list."""
     S = read_species(root); live = json.load(open(os.path.join(root, 'src', 'data', 'fishLive.json'), encoding='utf-8'))['live']
@@ -218,9 +221,11 @@ def build_items(root=ROOT, sheets=DEFAULT_SHEETS, with_forms=False, with_ab=Fals
     for i in AB_SPECIES:   # E: the pilot. No photos, no look text, no builds.
         if i not in fish: continue
         r = fish[i]; st = base_species_txt(sheets, i); arms = {'A': (AB_FORMAT.format(name=r['name'], sci=r['sci']), None), 'B': item_prompt(sheets, i, None)}
+        nC = len(ref_photos(sheets, f'ab_{i}_C'))   # C = A's prompt + a couple of real photos; ChatGPT still decides everything
+        arms['C'] = (AB_FORMAT.format(name=r['name'], sci=r['sci']) + AB_C_LINE.format(n=nC, s='' if nC == 1 else 's'), None if nC else f'needs 2+ photos in batch/refs/ab_{i}_C/')
         for arm, (pr, why) in arms.items():
-            items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B {r["name"]}: {"A format only" if arm == "A" else "B described (today)"}', 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
-                          'buildId': '', 'look': 'A: none (ChatGPT decides)' if arm == 'A' else 'species.txt', 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': True})
+            items.append({'key': f'ab_{i}_{arm}', 'tier': 'E', 'base': i, 'kind': 'ab', 'title': f'A/B/C {r["name"]}: ' + {'A': 'A format only', 'B': 'B described (today)', 'C': 'C format + photos'}[arm], 'name': r['name'], 'sci': r['sci'], 'tl': r['tl'],
+                          'buildId': '', 'look': {'A': 'none (ChatGPT decides)', 'B': 'species.txt', 'C': 'photos only'}[arm], 'prompt': pr if not why else None, 'blocked': why, 'enabled': with_ab, 'nophotos': arm != 'C'})
     codes = make_codes([x['key'] for x in items], jload(os.path.join(sheets, 'batch', 'codes.json'), {}))
     jsave(os.path.join(sheets, 'batch', 'codes.json'), codes)
     for x in items: x['code'] = codes[x['key']]
@@ -753,10 +758,10 @@ def scan(b):
         for i, (p, t) in enumerate(((cur, 'CURRENT ' + x['base']), (new, 'NEW ' + x['key'] + '  ' + flag))):
             im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (i * 700, 40)); d.text((i * 700 + 8, 6), t, font=font, fill='white')
         c.save(os.path.join(out, x['key'] + '.png'))
-    for i in AB_SPECIES:   # the pilot: approved sheet | A (format only) | B (described), one picture per species
-        ps = [(os.path.join(os.path.dirname(base_species_txt(b.sheets, i) or ''), 'sheet.webp'), 'CURRENT (approved)')] + [(os.path.join(b.folder(f'ab_{i}_{arm}'), 'sheet.webp'), t) for arm, t in (('A', 'A: format only'), ('B', 'B: described'))]
+    for i in AB_SPECIES:   # the pilot: approved sheet | A (format only) | B (described) | C (format + photos), one picture per species
+        ps = [(os.path.join(os.path.dirname(base_species_txt(b.sheets, i) or ''), 'sheet.webp'), 'CURRENT (approved)')] + [(os.path.join(b.folder(f'ab_{i}_{arm}'), 'sheet.webp'), t) for arm, t in (('A', 'A: format only'), ('B', 'B: described'), ('C', 'C: format+photos'))]
         if sum(os.path.exists(p) for p, _ in ps) < 2: continue
-        c = Image.new('RGB', (2100, 1060), '#222'); d = ImageDraw.Draw(c)
+        c = Image.new('RGB', (2800, 1060), '#222'); d = ImageDraw.Draw(c)
         for j, (p, t) in enumerate(ps):
             if os.path.exists(p): im = Image.open(p).convert('RGB'); im.thumbnail((680, 1020)); c.paste(im, (j * 700, 40))
             d.text((j * 700 + 8, 6), f'{i}  {t}', font=font, fill='white')
@@ -779,7 +784,7 @@ def redo(b, key):
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', default='run', choices=['run', 'list', 'status', 'file', 'ocr-check', 'dry-run', 'scan', 'redo'])
     ap.add_argument('args', nargs='*'); ap.add_argument('--sheets', default=DEFAULT_SHEETS); ap.add_argument('--downloads', default=os.path.join(os.path.expanduser('~'), 'Downloads'))
-    ap.add_argument('--forms', action='store_true', help='also serve tier D (colour / fin forms): only after every base model is approved'); ap.add_argument('--n', type=int, default=30); ap.add_argument('--ab', action='store_true', help='serve ONLY the A/B prompt pilot (tier E, 3 species x 2 arms)')
+    ap.add_argument('--forms', action='store_true', help='also serve tier D (colour / fin forms): only after every base model is approved'); ap.add_argument('--n', type=int, default=30); ap.add_argument('--ab', action='store_true', help='serve ONLY the A/B/C prompt pilot (tier E, 3 species x 3 arms)')
     a = ap.parse_args(argv); sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     if a.cmd == 'dry-run': sys.exit(0 if dry_run() else 1)
     if a.cmd == 'ocr-check': ocr_check(a.sheets, a.n); return
