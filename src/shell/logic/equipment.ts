@@ -38,6 +38,8 @@ const LABEL: Record<CatId, string> = { filter: 'Filter', heater: 'Heater', light
 const SINGULAR: Record<CatId, string> = { filter: 'filter', heater: 'heater', light: 'light', co2: 'CO2 kit', air: 'air pump', uv: 'UV sterilizer', skimmer: 'skimmer', chiller: 'chiller', ato: 'auto top-off', overflow: 'overflow box', sump: 'sump tank', flow: 'powerhead', surfskim: 'surface skimmer', ferts: 'fertilizer', conditioner: 'water conditioner', rodi: 'RO/DI unit', wcmethod: 'water-change tool', feeder: 'auto feeder', dosing: 'dosing setup', salinity: 'salinity tester', saltmix: 'salt mix', heatlamp: 'heat lamp', thermostat: 'thermostat', uvb: 'UVB lamp', gauge: 'gauge', mist: 'misting setup', timer: 'timer' };
 export const catLabel = (c: string) => LABEL[c as CatId] ?? c;
 export const isCat = (c: string): c is CatId => (ORDER as readonly string[]).includes(c);
+/** Every category a product can be required in (R386 C2), in chip order; unlike categories() it does not depend on the tank's tech rows. */
+export const allCategories = (): { id: CatId; label: string }[] => ORDER.map(id => ({ id, label: LABEL[id] }));
 
 export function categories(S: TankSetup): { id: CatId; label: string }[] {
   const have = new Set(rowsFor(S).map(r => r.id));
