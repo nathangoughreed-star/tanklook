@@ -1562,7 +1562,7 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
-      "verified": "2026-12-17T18:40:00Z",
+      "verified": "2026-12-18T18:23:52Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
@@ -1570,7 +1570,12 @@
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
       "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
-      "blocker": "capacity: one lane at a time; weekly allowance 80% used"
+      "blocker": "capacity: one lane at a time; weekly allowance 80% used",
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 14
     },
     "R380": {
       "next": "claude",
