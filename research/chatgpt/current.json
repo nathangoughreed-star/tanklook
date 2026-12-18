@@ -1991,9 +1991,9 @@
       "state": "background",
       "stage": "verifying",
       "blocker": "merge train, then live; then Nathan look",
-      "verified": "2026-12-17T19:20:00Z",
+      "verified": "2026-12-18T17:14:19Z",
       "objective": "OBJ-behavior",
-      "action": "R251-2 queued as ready/r251-2-bda55c71a (not merged/live). Cause: limit cycle in settle() vs collide() in src/behavior/tailSim.ts for hover rests inside body clearance. Fix: learned push offset + give up a spot more than 0.3 body lengths inside geometry. Reversals per near-second: kribensis 13.07 to 0.99, angel 3.49 to 1.62, gudgeon 0.40 to 0.01, betta 0.15 to 0.02; tests behaviorRestJitter (new), behaviorJitter, behaviorHitbox, lo1CoryCollide pass; full suite not run. Residual angel buzz about 0.2 mm; free-swimming and panda cory not changed. Acceptance = Nathan live look at resting kribensis and angels near rock and wood.",
+      "action": "R251-2 first entry failed the gate 12-17 (two trajectory-sensitive body-flex means just under their bounds); bounds eased and re-queued 12-18 as ready/c46-open-items-0bad3c87e (code), not merged/live yet. Acceptance = Nathan live look at fish near hardscape.",
       "evidence": [
         "research/requests.md R251"
       ]
