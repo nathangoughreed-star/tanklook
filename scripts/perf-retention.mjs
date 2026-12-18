@@ -31,7 +31,9 @@ let ws, send, sessionId;
 const out = opt('out','perf-retention.json');
 try {
   const file = join(profile,'DevToolsActivePort');
-  for(let i=0;i<200&&!existsSync(file);i++) { if(launchError) throw launchError; if(proc.exitCode!==null) throw Error(`Browser exited ${proc.exitCode}`); await sleep(100); }
+  // Edge's launcher process can exit 0 while the real (headless) browser keeps running under the same --user-data-dir (W2 2026-12-17: two attempts died here with 'Browser exited 0' and left live browsers). Only a NON-zero exit is a launch failure; wait up to 60 s for the DevToolsActivePort file.
+  for(let i=0;i<600&&!existsSync(file);i++) { if(launchError) throw launchError; if(proc.exitCode!==null && proc.exitCode!==0) throw Error(`Browser exited ${proc.exitCode}`); await sleep(100); }
+  if(!existsSync(file)) throw Error('Browser never wrote DevToolsActivePort (launcher exit '+proc.exitCode+')');
   const [port, path] = readFileSync(file,'utf8').trim().split(/\r?\n/);
   ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
   await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
@@ -95,6 +97,6 @@ try {
 finally{
   writeFileSync(out,JSON.stringify(report,null,2)+'\n');
   if(send&&ws?.readyState===1){try{await Promise.race([send('Browser.close'),sleep(1500)]);}catch{}}
-  ws?.close();proc.kill();await sleep(500);try{rmSync(profile,{recursive:true,force:true});}catch{}
+  ws?.close();proc.kill();try{if(process.platform==='win32')execFileSync('powershell',['-NoProfile','-Command',`Get-CimInstance Win32_Process -Filter "Name='msedge.exe' or Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*${profile.replace(/'/g,"''")}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`],{stdio:'ignore'});}catch{}await sleep(500);try{rmSync(profile,{recursive:true,force:true});}catch{}
   console.log(`Report: ${out}`);
 }

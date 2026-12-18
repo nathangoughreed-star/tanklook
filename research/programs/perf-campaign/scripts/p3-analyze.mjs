@@ -13,7 +13,7 @@ const runs = {}, fails = [];
 for (const f of readdirSync(DIR).filter(f => f.endsWith('.json'))) {
   const r = JSON.parse(readFileSync(join(DIR, f), 'utf8')), m = /^(.*)-(ctrl|var2|var|aa)-r(\d+)$/.exec(r.tag); if (!m) continue;
   const why = [], g = r.raw.gpuMs ?? [], n = r.raw.log.cpu.length;
-  if (!/Arc/i.test(r.hardware?.renderer ?? '')) why.push('gpu ' + r.hardware?.renderer);
+  if (!(meta.gpuMode === 'nvidia' ? /NVIDIA/i : /Arc/i).test(r.hardware?.renderer ?? '')) why.push('gpu ' + r.hardware?.renderer);
   if (!r.hardware?.timerQuery) why.push('no timer query');
   if (g.filter(Number.isFinite).length < 0.95 * n) why.push(`timer valid ${g.filter(Number.isFinite).length}/${n}`);
   if (why.length) fails.push({ tag: r.tag, why });
