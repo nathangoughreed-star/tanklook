@@ -1458,12 +1458,16 @@
       "stage": "approved",
       "action": "Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost",
       "tier": 3,
-      "verified": "2026-12-15T22:14:00Z",
+      "verified": "2026-12-18T18:27:02Z",
       "blocker": "priority after the owed-work order: a one-line document correction, batched with the next docs change",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes"
+      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 19
     },
     "R279": {
       "next": "nathan",
