@@ -2079,16 +2079,17 @@
       ]
     },
     "R251": {
-      "next": "claude",
-      "state": "background",
+      "next": "chatgpt",
+      "state": "chatgpt-review",
       "stage": "verifying",
       "blocker": "merge train, then live; then Nathan look",
-      "verified": "2026-12-18T17:27:55Z",
+      "verified": "2026-12-18T23:22:42Z",
       "objective": "OBJ-behavior",
-      "action": "R251-2 redone 12-18 with the existing body-flex bounds unchanged: queued ready/c46-r251-redo-4ad7cdf3a (code), not merged/live yet. The earlier entry that loosened two bounds was withdrawn. Acceptance = Nathan live look at fish near hardscape.",
+      "action": "R251-2 landed behind ?bhrest (off by default, fa33bb4b3); fish still vibrate by default. Result review pending, then Nathan's look; making it the default needs golden re-records",
       "evidence": [
         "research/requests.md R251"
-      ]
+      ],
+      "note": "supersedes failed ready/c46-r251-redo-4ad7cdf3a; landed via ready/c46-r251-redo2-3fa6d8287 as fa33bb4b3"
     },
     "R415": {
       "next": "claude",
