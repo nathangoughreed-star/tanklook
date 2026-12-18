@@ -1777,10 +1777,10 @@
     },
     "R395": {
       "next": "claude",
-      "action": "R391 correction round (our half queued as c43-232c5d939, SWP4 half done); research pace via QA40 (RR-CN-2 after Water live); decision list answered 12-16",
-      "state": "executing",
+      "action": "Our R391 correction half LANDED on main (c43-232c5d939 is an ancestor of origin/main). Remaining: care-needs research one family at a time via the exchange after Water is live and QA40 has used it; decision list answered 12-16.",
+      "state": "background",
       "stage": "approved",
-      "verified": "2026-12-16T13:54:42Z"
+      "verified": "2026-12-18T17:14:42Z"
     },
     "R398": {
       "next": "claude",
