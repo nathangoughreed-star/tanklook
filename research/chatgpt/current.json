@@ -1222,7 +1222,11 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-18T18:19:54Z",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 8
     },
     "R180": {
       "next": "claude",
