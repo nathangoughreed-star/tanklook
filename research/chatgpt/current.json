@@ -1408,12 +1408,16 @@
       "stage": "proposed",
       "action": "Fin motion and ray shading: authorized 12-01 (\"i would like to try all of what you said\"). Check what later fin work covered, then do the rest",
       "tier": 1,
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-18T18:22:33Z",
       "blocker": "owed-work order 12-15: Nathan \"Do not restart all neglected work simultaneously\"",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/requests.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 12
     },
     "R275": {
       "next": "claude",
