@@ -1500,11 +1500,15 @@
       "stage": "implementing",
       "action": "Water depth colour (V18): APPROVED on by default, Nathan 12-03 \"i approved it\". Check in moving water and on a blackwater tank, then turn it on",
       "blocker": "first water item after the room look lands (same files)",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-18T18:21:51Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/decisions.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 11
     },
     "R348": {
       "next": "claude",
