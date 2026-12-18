@@ -11,6 +11,7 @@ import { inferTech, type GearPlace } from '../scene/tech';
 import type { Store } from '../scene/store';
 import type { TankSetup } from '../scene/types';
 import type { Viewer, Viewport } from '../render/viewer';
+import type { Pane } from '../render/gear/common';
 import { gearShown, lidTop, onTop, type GearMount, type GearPiece } from '../render/gear3d';
 import { cycle, piecesOf, type GearSelection } from '../render/gearSel';
 
@@ -62,6 +63,12 @@ export function placeFor(S: TankSetup, ray: THREE.Ray, mount: GearMount, prev?: 
   }
   if (mount === 'rim' && rim) {
     // lane GD1: rim gear slides along the rim of the wall it hangs on (back unless the owner moved it): the pointer's ray meets that wall's plane, and the spot is held clear
+    if (rim.wall === 'back' && rim.pane) {
+      // R180: the pane's own vertical plane (x, depth) -> world (x, y, -depth); u runs from its end a toward b
+      const pn = rim.pane, nW = new THREE.Vector3(pn.n[0], 0, -pn.n[1]), aW = new THREE.Vector3(pn.a[0], 0, -pn.a[1]);
+      const p = ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(nW, aW), new THREE.Vector3());
+      if (p) { const u = ((p.x - aW.x) * (pn.b[0] - pn.a[0]) - (p.z - aW.z) * (pn.b[1] - pn.a[1])) / pn.len; return { wall: 'back', at: clamp(clearSpot(u, rim) / pn.len, 0, 1) }; }
+    }
     const wall = rim.wall, pl = wall === 'back' ? new THREE.Plane(new THREE.Vector3(0, 0, 1), Db) : new THREE.Plane(new THREE.Vector3(1, 0, 0), wall === 'left' ? 0 : -T.L);
     const p = ray.intersectPlane(pl, new THREE.Vector3());
     if (p) { const len = wall === 'back' ? T.L : Db, c = clearSpot(wall === 'back' ? p.x : -p.z, rim); return { wall, at: clamp(c / len, 0, 1) }; }
@@ -154,9 +161,9 @@ export function nudgePlace(S: TankSetup, p: GearPlace, mount: GearMount, dx: num
   if (p.wall === 'floor') { q.at = clamp((p.at ?? 0.5) + dx / T.L, 0.04, 0.96); q.y = clamp((p.y ?? 0.8) - dy / T.D, 0.06, 0.94); return q; }
   if (p.wall === 'lid') { q.at = clamp((p.at ?? 0.5) + dx / T.L, 0, 1); q.y = clamp((p.y ?? 0.5) - dy / T.D, 0, 1); return q; }
   // along a wall: the back runs left to right, a side runs front to back (at 0 = front)
-  q.at = clamp((p.at ?? 0) + (p.wall === 'back' || p.wall === 'front' ? dx / T.L : p.wall === 'left' ? dx / Db : -dx / Db), 0, 1);
+  q.at = clamp((p.at ?? 0) + (p.wall === 'back' && rim?.pane ? dx / rim.pane.len : p.wall === 'back' || p.wall === 'front' ? dx / T.L : p.wall === 'left' ? dx / Db : -dx / Db), 0, 1);
   if (mount === 'glass') { const wy = waterY(T, S.water.level); q.y = clamp((p.y ?? 0.5) + dy / Math.max(1, wy), 0, 1); }
-  if (mount === 'rim' && rim && rim.wall === p.wall) { const len = p.wall === 'back' ? T.L : Db; q.at = clamp(clearSpot(q.at * len, rim) / len, 0, 1); } // held clear of the corners, braces and other rim gear
+  if (mount === 'rim' && rim && rim.wall === p.wall) { const len = p.wall === 'back' ? (rim.pane?.len ?? T.L) : Db; q.at = clamp(clearSpot(q.at * len, rim) / len, 0, 1); } // held clear of the corners, braces and other rim gear
   return q;
 }
 
@@ -179,7 +186,7 @@ export function pickRow(viewer: Viewer, store: Store, vi: number, row: string): 
 
 /** Where rim gear may sit along the wall it hangs on (mm along the wall: x on the back, depth from the front on an end): `lo`..`hi` clear of the corners
  *  (and an eurobrace's end strips), `blocked` = spans the centre must keep a body half-width `hw` off (the brace's cross strips, other rim gear). */
-export interface RimLimits { wall: 'back' | 'left' | 'right'; lo: number; hi: number; hw: number; blocked: [number, number][] }
+export interface RimLimits { wall: 'back' | 'left' | 'right'; lo: number; hi: number; hw: number; blocked: [number, number][]; /** R180: the back is this slanted pane (a HOB on a polygon or pie tank): positions run along it from its end a */ pane?: Pane }
 
 /** The nearest centre to `c` that fits: inside the limits and off every blocked span; `c` held inside the limits when nothing is free. */
 export function clearSpot(c: number, r: Pick<RimLimits, 'lo' | 'hi' | 'hw' | 'blocked'>): number {
@@ -193,14 +200,20 @@ export function clearSpot(c: number, r: Pick<RimLimits, 'lo' | 'hi' | 'hw' | 'bl
 const RIM_GAP = 10;
 /** The limits for `row` on `wall` of tank `vi`, read from the gear as drawn now (the other rim pieces) and the tank's brace. */
 export function rimFor(S: TankSetup, vi: number, row: string, wall: GearPlace['wall'] | undefined): RimLimits {
-  const T = S.tank, w: RimLimits['wall'] = wall === 'left' || wall === 'right' ? wall : 'back', Db = T.D - backdropDepth(S.backdrop, T), len = w === 'back' ? T.L : Db;
+  const T = S.tank, w: RimLimits['wall'] = wall === 'left' || wall === 'right' ? wall : 'back', Db = T.D - backdropDepth(S.backdrop, T);
   const pieces = piecesOf(vi), mine = pieces.find(p => p.row === row);
-  const spanOn = (b: THREE.Box3, on: string): [number, number] => on === 'back' ? [b.min.x, b.max.x] : [-b.max.z, -b.min.z], span = (b: THREE.Box3) => spanOn(b, w);
+  const pane = w === 'back' ? mine?.pane : undefined, len = pane ? pane.len : w === 'back' ? T.L : Db; // R180: a HOB's back on a tank with no flat back is the slanted pane
+  const alongPane = (b: THREE.Box3): [number, number] => { // a box's extent along the pane (u from its end a)
+    const pn = pane!, dx = (pn.b[0] - pn.a[0]) / pn.len, dd = (pn.b[1] - pn.a[1]) / pn.len; let lo = Infinity, hi = -Infinity;
+    for (const x of [b.min.x, b.max.x]) for (const z of [b.min.z, b.max.z]) { const u = (x - pn.a[0]) * dx + (-z - pn.a[1]) * dd; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+    return [lo, hi];
+  };
+  const spanOn = (b: THREE.Box3, on: string): [number, number] => on === 'back' ? (pane ? alongPane(b) : [b.min.x, b.max.x]) : [-b.max.z, -b.min.z], span = (b: THREE.Box3) => spanOn(b, w);
   const here = S.tech?.place?.[row]?.wall ?? 'back'; // the piece is measured on the wall it hangs on now: its width is what must fit the wall it is going to
   // the body: the core's width over the lip's share of it (hob() draws the lip 0.8 of the body wide)
   const c = mine ? spanOn(mine.core ?? mine.box, here) : [0, 0], hw = mine?.core ? Math.max(30, (c[1] - c[0]) / 2 / 0.8) : Math.max(30, (c[1] - c[0]) / 2);
   const br = S.render.brace && !S.render.rim ? S.render.brace : undefined, margin = Math.max(10, br ? br.width + 4 : 0), blocked: [number, number][] = [];
-  if (br && w === 'back') {
+  if (br && w === 'back' && !pane) {
     const n = Math.round(br.cross ?? 0), cw = br.crossWidth ?? br.width;
     for (let i = 0; i < n; i++) { const m = T.L * (i + 1) / (n + 1), a = m - cw / 2 + 0.2 * hw, b = m + cw / 2 - 0.2 * hw; blocked.push([Math.min(a, m - 1), Math.max(b, m + 1)]); } // the lip (0.8 of the body) is what meets a strip
   }
@@ -209,12 +222,12 @@ export function rimFor(S: TankSetup, vi: number, row: string, wall: GearPlace['w
     if ((S.tech?.place?.[p.row]?.wall ?? 'back') !== w) continue;
     const [a, b] = span(p.core ?? p.box); blocked.push([a - RIM_GAP, b + RIM_GAP]);
   }
-  return { wall: w, lo: margin, hi: len - margin, hw, blocked };
+  return { wall: w, lo: margin, hi: len - margin, hw, blocked, ...(pane ? { pane } : {}) };
 }
 
 /** A rim piece moved to another wall's rim, centred as far as it can be (the menu's "Hangs on"). Null when it cannot hang there. */
 export function hangOn(S: TankSetup, vi: number, row: string, wall: 'back' | 'left' | 'right'): GearPlace | null {
-  const r = rimFor(S, vi, row, wall), T = S.tank, len = wall === 'back' ? T.L : T.D - backdropDepth(S.backdrop, T);
+  const r = rimFor(S, vi, row, wall), T = S.tank, len = wall === 'back' ? (r.pane?.len ?? T.L) : T.D - backdropDepth(S.backdrop, T);
   if (r.hi - r.lo < 2 * r.hw) return null;
   const c = clearSpot(len / 2, r);
   return { wall, at: clamp(c / len, 0, 1) };

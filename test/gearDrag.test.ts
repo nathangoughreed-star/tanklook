@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { SCENES } from '../src/examples/scenes';
 import { parseScene } from '../src/scene/validate';
-import { placeFor, withPlace } from '../src/interact/gearDrag';
+import { placeFor, withPlace, rimFor } from '../src/interact/gearDrag';
+import { hobPane } from '../src/render/gear/common';
+import { setPieceSource } from '../src/render/gearSel';
+import { normTank } from '../src/scene/shape';
+import { inferTech } from '../src/scene/tech';
 import { buildGear, gearPicks, lidTop, mountOf, type GearPiece } from '../src/render/gear3d';
 import { parseTech, techOf } from '../src/scene/tech';
 import type { TankSetup } from '../src/scene/types';
@@ -86,5 +90,34 @@ describe('gear on the lid', () => {
     expect(tot(dragged)).toEqual(base);
     const mist = { ...S, tech: { ...techOf(S), rows: { ...techOf(S).rows, mist: 'mister' } } };
     expect(tot(mist).minPerWeek).toBeLessThan(base.minPerWeek);
+  });
+});
+
+describe('R180: a HOB on a tank with no flat back hangs on its slanted pane', () => {
+  const pent = (): TankSetup => {
+    const S = ex('planted'), tank = normTank({ ...S.tank, shape: 'poly', sides: 5, L: 900 } as TankSetup['tank']);
+    return { ...S, tank, tech: { ...(S.tech ?? { rows: inferTech({ ...S, tank }).rows }), place: {} } } as TankSetup;
+  };
+  const hobRow = (S: TankSetup) => { const m = buildGear(S, S.tank, [])[0].userData.gearPieces as GearPiece[]; return m.find(p => p.pane); };
+  it('the piece carries the pane, and a drag along it stays on the pane and sticks', () => {
+    const S = pent(), pc = hobRow(S);
+    if (!pc) { expect(hobPane(S.tank, 'left')).toBeNull(); return; } // no HOB in this scene
+    setPieceSource(() => buildGear(S, S.tank, [])[0].userData.gearPieces as GearPiece[]);
+    const pn = pc.pane!, rim = rimFor({ ...S }, 0, pc.row, 'back');
+    expect(rim.pane?.len).toBeCloseTo(pn.len, 3);
+    // a ray at the pane's quarter point meets the pane there
+    const at = 0.4, u = at * pn.len, dx = (pn.b[0] - pn.a[0]) / pn.len, dd = (pn.b[1] - pn.a[1]) / pn.len;
+    const hit = new THREE.Vector3(pn.a[0] + dx * u, 100, -(pn.a[1] + dd * u));
+    const ray = new THREE.Ray(hit.clone().addScaledVector(new THREE.Vector3(pn.n[0], 0, -pn.n[1]), -1500), new THREE.Vector3(pn.n[0], 0, -pn.n[1]));
+    const p = placeFor(S, ray, 'rim', undefined, [0, 0], false, { ...rim, hw: 10, blocked: [] })!;
+    expect(p.wall).toBe('back'); expect(p.at).toBeCloseTo(at, 2);
+  });
+  it('a placed HOB is drawn on the pane at its share, not on the bounding box back line', () => {
+    const S0 = pent(), pc0 = hobRow(S0); if (!pc0) return;
+    const S = { ...S0, tech: withPlace(S0, pc0.row, { wall: 'back', at: 0.7 }) } as TankSetup, pc = hobRow(S)!, pn = pc.pane!;
+    const c = pc.box.getCenter(new THREE.Vector3()), dx = (pn.b[0] - pn.a[0]) / pn.len, dd = (pn.b[1] - pn.a[1]) / pn.len;
+    const u = (c.x - pn.a[0]) * dx + (-c.z - pn.a[1]) * dd, off = (c.x - pn.a[0]) * pn.n[0] + (-c.z - pn.a[1]) * pn.n[1];
+    expect(u).toBeGreaterThan(0.55 * pn.len); expect(u).toBeLessThan(0.85 * pn.len); // near 0.7 along the pane
+    expect(off).toBeLessThan(150); // within a HOB's depth of the glass plane
   });
 });
