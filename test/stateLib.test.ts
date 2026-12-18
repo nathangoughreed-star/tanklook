@@ -157,3 +157,17 @@ describe('objective identity', () => {
     expect(vCur(cur).some((m: string) => /OBJ-x/.test(m))).toBe(true); expect(JSON.stringify(cur)).toBe(before);
   });
 });
+
+describe('QA-38 waits and concurrency', () => {
+  it('accepts checkable waitsFor/priority, rejects prose-only stops, validates concurrency', async () => {
+    const m: any = await import('../scripts/state-lib.mjs');
+    const ok = m.applyPatch(base(), 'R1', { waitsFor: ['capacity:lanes', 'after:2026-12-19T04:00Z'], priority: 3, state: 'capacity' }, NOW).cur.entries.R1;
+    expect(ok.waitsFor).toHaveLength(2); expect(ok.priority).toBe(3);
+    expect(() => m.applyPatch(base(), 'R1', { waitsFor: ['someday'] }, NOW)).toThrow(/waitsFor/);
+    expect(() => m.applyPatch(base(), 'R1', { stoppedBecause: 'not now' }, NOW)).toThrow(/prose only/);
+    expect(m.applyPatch(base(), 'R1', { stoppedBecause: 'Nathan OR-57 freeze' }, NOW).cur.entries.R1.stoppedBecause).toBeTruthy();
+    expect(m.validateConcurrency({ limit: 3 })).not.toEqual([]);
+    expect(m.validateConcurrency({ limit: 3, source: 'x' })).toEqual([]);
+    expect(m.applyTop(base(), { limit: 3, source: 'x' }).cur.concurrency.limit).toBe(3);
+  });
+});
