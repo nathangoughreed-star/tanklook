@@ -1883,15 +1883,19 @@
       ]
     },
     "R406": {
-      "next": "claude",
-      "state": "background",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "proposed",
       "tier": 1,
-      "blocker": "one-button trace command not prepared yet; then Nathan runs it",
-      "verified": "2026-12-17T17:00:00Z",
-      "action": "C46 owner. Trace triage fixes a and b live (build 6224). Next: one fresh Chrome trace from Nathan laptop to see if hover long tasks and the 650 ms build task are gone (one-button do ticket, not yet prepared), then a matched heavy-scene-load test. Campaign window closed; P5/P6/P7 not started.",
+      "blocker": "Nathan runs the one-button trace (do-ticket R406-trace)",
+      "verified": "2026-12-18T17:19:56Z",
+      "action": "One-button Chrome trace command prepared 12-18 (scripts/trace-orbit.ps1, queued) and posted as do-ticket R406-trace. Next: Nathan runs it once; then a matched heavy-scene-load test. No default change authorized.",
       "note": "Dogfooding DF01, DF02 (12-16); trace held privately",
-      "objective": "OBJ-performance"
+      "objective": "OBJ-performance",
+      "decision": "blocking",
+      "question": "Will you run the one-button trace command once (do-ticket R406-trace) and orbit your big tank for a minute?",
+      "recommendation": "Yes, once, when convenient; it changes no default.",
+      "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
       "next": "claude",
