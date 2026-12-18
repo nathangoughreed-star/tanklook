@@ -160,6 +160,7 @@ describe('objective identity', () => {
 
 describe('QA-38 waits and concurrency', () => {
   it('accepts checkable waitsFor/priority, rejects prose-only stops, validates concurrency', async () => {
+    // @ts-expect-error plain .mjs module
     const m: any = await import('../scripts/state-lib.mjs');
     const ok = m.applyPatch(base(), 'R1', { waitsFor: ['capacity:lanes', 'after:2026-12-19T04:00Z'], priority: 3, state: 'capacity' }, NOW).cur.entries.R1;
     expect(ok.waitsFor).toHaveLength(2); expect(ok.priority).toBe(3);
