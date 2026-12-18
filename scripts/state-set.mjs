@@ -9,16 +9,19 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applyPatch, validateEntry, PATCH_FIELDS } from './state-lib.mjs';
+import { applyTop, applyPatch, validateEntry, PATCH_FIELDS } from './state-lib.mjs';
 
 const argv = process.argv.slice(2), id = argv[0];
 const flag = n => argv.includes('--' + n);
 const val = n => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : undefined; };
 const all = n => argv.flatMap((a, i) => a === '--' + n ? [argv[i + 1]] : []);
 const die = (c, m) => { console.error('state-set: ' + m); process.exit(c); };
-if (!/^R\d+$/.test(id || '')) die(6, 'usage: node scripts/state-set.mjs R<n> --next ... --action ... (see header)');
+if (!/^(R\d+|TOP)$/.test(id || '')) die(6, 'usage: node scripts/state-set.mjs R<n> --next ... --action ... (see header)');
 const patch = {};
 for (const f of PATCH_FIELDS) if (val(f) !== undefined) patch[f] = val(f);
+if (patch.waitsFor && patch.waitsFor !== 'none') patch.waitsFor = patch.waitsFor.split(',').map(x => x.trim()).filter(Boolean); // comma list
+if (patch.priority && patch.priority !== 'none') patch.priority = Number(patch.priority);
+if (id === 'TOP') { if (val('concurrency') === undefined) die(6, 'usage: node scripts/state-set.mjs TOP --concurrency \'{"limit":n,"source":"...","override":{...}}\''); try { patch.concurrency = JSON.parse(val('concurrency')); } catch { die(6, 'concurrency must be JSON'); } }
 if (all('evidence-add').length) patch.evidenceAdd = all('evidence-add');
 if (!Object.keys(patch).length) die(6, 'nothing to set');
 const lane = (val('lane') || 'x').replace(/[^\w-]/g, '').slice(0, 12) || 'x';
@@ -33,9 +36,11 @@ function attempt() {
     git(['worktree', 'add', '-q', '--detach', wt, 'origin/main']);
     const cur = JSON.parse(readFileSync(join(wt, CP), 'utf8'));
     const base = Object.fromEntries(Object.keys(patch).filter(k => k !== 'evidenceAdd').map(k => [k, cur.entries[id]?.[k] ?? null]));
-    const { cur: next, changed } = applyPatch(cur, id, patch, new Date().toISOString().slice(0, 19) + 'Z', { create: flag('create') });
-    const errs = validateEntry(id, next.entries[id]); if (errs.length) /* only the entry being saved: another row's old problem must not block this save */ die(6, 'validation: ' + errs.slice(0, 4).join('; '));
-    if (flag('dry-run')) { console.log(JSON.stringify(next.entries[id], null, 2)); return { dry: true }; }
+    const TOP = id === 'TOP';
+    let applied; try { applied = TOP ? applyTop(cur, patch.concurrency) : applyPatch(cur, id, patch, new Date().toISOString().slice(0, 19) + 'Z', { create: flag('create') }); } catch (e) { die(6, 'validation: ' + e.message); }
+    const { cur: next, changed } = applied;
+    const errs = TOP ? [] : validateEntry(id, next.entries[id]); if (errs.length) /* only the entry being saved: another row's old problem must not block this save */ die(6, 'validation: ' + errs.slice(0, 4).join('; '));
+    if (flag('dry-run')) { console.log(JSON.stringify(TOP ? next.concurrency : next.entries[id], null, 2)); return { dry: true }; }
     writeFileSync(join(wt, CP), JSON.stringify(next, null, 2) + '\n');
     git(['-c', 'user.name=' + (gitOk(['config', 'user.name']) || 'state-set'), '-c', 'user.email=' + (gitOk(['config', 'user.email']) || 'state-set@users.noreply.github.com'),
       'commit', '-q', '-am', `state: ${id} ${changed.join(',') || 'verified'} [${lane}]`], wt);
@@ -48,6 +53,7 @@ function attempt() {
 
 let r = attempt();
 if (r.dry || !flag('wait')) process.exit(0);
+if (id === 'TOP') die(6, '--wait is not supported for TOP');
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 const want = (k, v) => (v === 'none' && k === 'blocker' ? null : v);
 const origBase = r.base; // values of the touched fields BEFORE this caller's first attempt: the basis for detecting a same-field conflict
