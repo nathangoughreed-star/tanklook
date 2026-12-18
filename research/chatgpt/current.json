@@ -1917,12 +1917,12 @@
     },
     "R409": {
       "next": "claude",
-      "state": "capacity",
+      "state": "executing",
       "stage": "approved",
       "tier": 1,
-      "blocker": "capacity: one lane at a time; weekly allowance 80% used",
-      "verified": "2026-12-17T18:40:00Z",
-      "action": "Gramma pilot accepted: new better, keep (D-20261217182341-yrzfk5). Next: watchman goby pilot (his order; no shrimp-dug mound), capacity-gated; default-on for royal gramma asked as R409-gramma-default.",
+      "blocker": null,
+      "verified": "2026-12-18T17:16:16Z",
+      "action": "Royal gramma default-on (D-20261217194031-t1pn7x): the 12-17 gramma-live entries failed on a decisions.md conflict; merged with main and re-queued 12-18 as ready/c46-gramma-c971e0df5 (behaviorLive.json royalgramma, off switch ?bhsp=none); owner-answer claim stays open until it lands. Then watchman goby pilot (capacity-gated, no shrimp-dug mound).",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
       "objective": "OBJ-behavior"
     },
