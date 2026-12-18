@@ -1921,8 +1921,8 @@
       "stage": "approved",
       "tier": 1,
       "blocker": "capacity: one lane at a time; weekly allowance 80% used",
-      "verified": "2026-12-17T18:40:00Z",
-      "action": "Gramma pilot accepted: new better, keep (D-20261217182341-yrzfk5). Next: watchman goby pilot (his order; no shrimp-dug mound), capacity-gated; default-on for royal gramma asked as R409-gramma-default.",
+      "verified": "2026-12-17T20:00:00Z",
+      "action": "Royal gramma default ON for everyone (D-20261217194031-t1pn7x): behaviorLive.json, off switch ?bhsp=none, queued with this row; check live after the deploy. Next: watchman goby pilot (his order; no shrimp-dug mound), capacity-gated.",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
       "objective": "OBJ-behavior"
     },

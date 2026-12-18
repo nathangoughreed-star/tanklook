@@ -23,7 +23,7 @@ const run = (sim: ReturnType<typeof mk>, ids: number[], secs: number, dt = 0.05,
 };
 
 describe('royal gramma pilot profile (R409)', () => {
-  it('is off by default and only the flag/gate would turn it on', () => { expect(bhOnFor('royalgramma')).toBe(false); expect(BH_SPECIES.royalgramma.mind.home.kind).toBe('owned'); });
+  it('is live by default (Nathan 2026-12-17)', () => { expect(bhOnFor('royalgramma')).toBe(true); expect(BH_SPECIES.royalgramma.mind.home.kind).toBe('owned'); });
   it('1. two fish, one home: exactly one owner; the loser is homeless, nobody jumps', () => {
     const S = scene([1], 2), sim = mk(S);
     expect(sim.map!.places.filter(p => HOME_TAGS.includes(p.tag)).length).toBe(1);

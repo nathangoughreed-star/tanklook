@@ -47,7 +47,9 @@ export const bhSpecies = (search: string = typeof location === 'undefined' ? '' 
   if (search !== spKey) { spKey = search; spSet = new Set((new URLSearchParams(search).get('bhsp') ?? '').split(',').map(t => t.trim()).filter(Boolean)); }
   return spSet;
 };
-export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhParams().on || (!!kind && (Object.prototype.hasOwnProperty.call(LIVE, kind) || bhSpecies().has(kind))));
+const bhspGiven = (): boolean => typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhsp');
+/** A `?bhsp` list replaces the live list, so `?bhsp=none` is the off switch for live species (R409, Nathan 2026-12-17: "the flag stays as an off switch"). */
+export const bhOnFor = (kind: string | undefined): boolean => override ?? (bhParams().on || (!!kind && (bhspGiven() ? bhSpecies().has(kind) : Object.prototype.hasOwnProperty.call(LIVE, kind))));
 export const setBhActive = (on: boolean | null) => { override = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhSet?: (on: boolean | null) => void }).__bhSet = setBhActive;
 
