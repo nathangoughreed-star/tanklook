@@ -1257,15 +1257,15 @@
       "priority": 8
     },
     "R180": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
-      "blocker": "priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "action": "R180 built and queued; verify polygon-tank HOB drag on live after it lands",
+      "blocker": "queued ready/c46-r180-909296943; lands when the merge train is green",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:17:30Z",
+      "verified": "2026-12-18T20:31:39Z",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
@@ -2009,8 +2009,8 @@
       "stage": "approved",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-18T17:16:16Z",
-      "action": "Royal gramma default-on (D-20261217194031-t1pn7x): the 12-17 gramma-live entries failed on a decisions.md conflict; merged with main and re-queued 12-18 as ready/c46-gramma-c971e0df5 (behaviorLive.json royalgramma, off switch ?bhsp=none); owner-answer claim stays open until it lands. Then watchman goby pilot (capacity-gated, no shrimp-dug mound).",
+      "verified": "2026-12-18T20:33:12Z",
+      "action": "Royal gramma LIVE: landed as 15e4c82d4 on main (royalgramma in src/data/behaviorLive.json, approved 2026-12-17); off switch is ?bhsp=none. Owner answer D-20261217194031-t1pn7x applied. Next: watchman goby pilot (capacity-gated, no shrimp-dug mound).",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
       "objective": "OBJ-behavior"
     },
