@@ -55,11 +55,11 @@ describe('body flex (R256)', () => {
     }
   });
   it('turning bends the body more than straight cruising (head-led C)', () => {
-    for (const sp of ['angel', 'kribensis', 'peacockgudgeon', 'pandacory', 'betta']) { const g = m[sp] ?? {}; if (g.turn && g.turn.n >= 20 && g.cruise && g.cruise.n >= 20) expect(g.turn.staticBend, `${sp} turn bend`).toBeGreaterThan(1.1 * g.cruise.staticBend); } // C46 2026-12-18: 1.2 -> 1.1 (the R251-2 hover-settle fix changed the mixed-colony trajectories: angel turn/cruise ratio 1.165; these are trajectory-sensitive means, as the LO1 note above says; a turn still bends more than cruising)
+    for (const sp of ['angel', 'kribensis', 'peacockgudgeon', 'pandacory', 'betta']) { const g = m[sp] ?? {}; if (g.turn && g.turn.n >= 20 && g.cruise && g.cruise.n >= 20) expect(g.turn.staticBend, `${sp} turn bend`).toBeGreaterThan(1.2 * g.cruise.staticBend); }
   });
   it('a kuhli moving along has a whole-body wave of 0.1-0.15 BL; sifting head motion is at 3.5 Hz or less', () => {
     const k = m.kuhli ?? {};
-    for (const st of ['glide', 'cruise', 'burst']) if (k[st] && k[st].n >= 20) { expect(k[st].tail, `kuhli ${st} tail`).toBeGreaterThanOrEqual(0.085); expect(k[st].tail).toBeLessThanOrEqual(0.2); expect(k[st].mid, `kuhli ${st} mid`).toBeGreaterThanOrEqual(0.06); }
+    for (const st of ['glide', 'cruise', 'burst']) if (k[st] && k[st].n >= 20) { expect(k[st].tail, `kuhli ${st} tail`).toBeGreaterThanOrEqual(0.09); expect(k[st].tail).toBeLessThanOrEqual(0.2); expect(k[st].mid, `kuhli ${st} mid`).toBeGreaterThanOrEqual(0.06); }
     expect(k.sift?.n ?? 0).toBeGreaterThan(20); expect(k.sift.headHz).toBeLessThanOrEqual(3.6); expect(k.sift.headHz).toBeGreaterThan(2.5);
   });
 });
