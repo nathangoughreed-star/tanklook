@@ -59,6 +59,12 @@ export const leafOn = (): boolean => leafOverride ?? (typeof location !== 'undef
 export const setLeafOn = (on: boolean | null) => { leafOverride = on; };
 if (typeof window !== 'undefined') (window as unknown as { __bhLeaf?: (on: boolean | null) => void }).__bhLeaf = setLeafOn;
 
+/** R251-2 rest offset learning (tailSim settle): `?bhrest` (or `__bhRest(true)`) stops resting hoverers buzzing against hardscape. OFF by default: it moves default trajectories (golden hashes, turn-back bound), so it ships as a flag. */
+let restOverride: boolean | null = null;
+export const restOffOn = (): boolean => restOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhrest'));
+export const setRestOffOn = (on: boolean | null) => { restOverride = on; };
+if (typeof window !== 'undefined') (window as unknown as { __bhRest?: (on: boolean | null) => void }).__bhRest = setRestOffOn;
+
 /** R326 height levels (L4-R5, `levels.ts`): `?levels` (or `__bhLevels(true)`) puts the common schoolers into their own part of the water column. OFF by default. */
 let levelsOverride: boolean | null = null;
 export const levelsOn = (): boolean => levelsOverride ?? (typeof location !== 'undefined' && new URLSearchParams(location.search).has('levels'));
