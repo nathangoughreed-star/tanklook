@@ -158,7 +158,7 @@ describe('queue entry binding (review 2026-12-17, F1)', () => {
   });
   it('one unverified required entry stops the whole set from asserting a landing', () => {
     const r = bindQueueEntries(['x-aaaaaaaaa', 'unknown-bbbbbbbbb'], io({ tipOf: (n: string) => (n === 'x-aaaaaaaaa' ? C1 : null) }));
-    expect(r.shas).toEqual([]); expect(r.unverified.map(u => u.name)).toEqual(['unknown-bbbbbbbbb']);
+    expect(r.shas).toEqual([]); expect(r.unverified.map((u: { name: string }) => u.name)).toEqual(['unknown-bbbbbbbbb']);
   });
   it('an ambiguous or unknown prefix is unverified', () => {
     expect(bindQueueEntries(['x-ccccccccc'], io()).unverified[0].why).toMatch(/unambiguous/);
