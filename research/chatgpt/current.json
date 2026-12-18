@@ -1485,10 +1485,14 @@
       "stage": "implementing",
       "action": "Remaining Behind Glass cues: moss on rock and wood, denser planting, small-fish school at the back (depth haze needs his side-by-side yes)",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:21:10Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 10
     },
     "R272": {
       "next": "claude",
