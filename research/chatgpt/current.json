@@ -1257,15 +1257,15 @@
       "priority": 8
     },
     "R180": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
-      "blocker": "priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "action": "R180 built and queued; verify polygon-tank HOB drag on live after it lands",
+      "blocker": "queued ready/c46-r180-909296943; lands when the merge train is green",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:17:30Z",
+      "verified": "2026-12-18T20:31:39Z",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
