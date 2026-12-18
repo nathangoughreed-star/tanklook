@@ -2171,5 +2171,15 @@
       "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10; research/decisions.md 12-16 rows",
       "accountable": "local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802"
     }
-  ]
+  ],
+  "concurrency": {
+    "limit": 3,
+    "source": "Nathan 2026-12-18 QA38-LANE-LIMITS (Control Center owner-requirements 01abd8e)",
+    "override": {
+      "limit": 1,
+      "until": "2026-12-19T04:00Z",
+      "reason": "temporary one-lane rationing until weekly reset",
+      "source": "Nathan 2026-12-18 QA38-LANE-LIMITS (same)"
+    }
+  }
 }
