@@ -10,7 +10,7 @@ import { filterProduct, genericHeaterW, pumpProduct } from '../data/gearCatalog'
 import { backdropDepth, clamp } from '../scene/physics';
 import type { Tank, TankSetup } from '../scene/types';
 import { tankView } from './tankView';
-import { GearSpot, GearPick, GearSide, Bucket, Kit, GearWall, Frame, frame, hobPane, Spot } from './gear/common';
+import { GearSpot, GearPick, GearSide, Bucket, Kit, GearWall, Frame, frame, hobPane, Spot, Pane } from './gear/common';
 import { heater } from './gear/heater';
 import { hob, sponge, internal, canister } from './gear/filter';
 import { sump, skimmerHob, uv, ato, surfaceSkim, chillerFan } from './gear/reef';
@@ -122,7 +122,7 @@ const isHeater = (id: string) => HEATER_MODELS.find(m => m.id === id);
 
 /** A piece the owner can grab: its tech row, id, how it mounts and its box (in the tank, not the parts in the stand). */
 /** `box` = everything of the piece in the water (what a click grabs); `core` = its body without tubes and thin rods (what the selection outline draws). */
-export interface GearPiece { row: string; id: string; mount: GearMount; box: THREE.Box3; core?: THREE.Box3 }
+export interface GearPiece { row: string; id: string; mount: GearMount; box: THREE.Box3; core?: THREE.Box3; /** a HOB or skimmer on a tank with no flat back: the pane its "back" rim is (R180) */ pane?: Pane }
 
 /** Build the gear for `picks` (default: gearPicks(S)) in tank S, clear of the solid pieces `solids` (world boxes). The
  *  first mesh carries the grabbable pieces (userData.gearPieces). */
@@ -143,12 +143,14 @@ export function buildGear(S: TankSetup, T: Tank, solids: THREE.Box3[], picks = g
     if (cup && q && q.wall === 'back') return { f: fr(q.u < T.L / 2 ? 'left' : 'right'), sp: { u: Dbg * 0.5, fixed: true, y: q.y, lean: q.lean } as Spot };
     if (!q || q.wall === 'lid') return { f: back, sp: { u } as Spot };
     if (q.wall === 'floor') { const x = q.u; return { f: back, sp: { u: dflt === 'left' ? x : T.L - x, fixed: true, b: T.D - backdropDepth(S.backdrop, T) - (q.d ?? 0) } }; }
+    // R180: a HOB or skimmer on a no-flat-back tank hangs on the pane; its share runs along the pane, not the tank's length
+    if (q.wall === 'back' && pane && (isFilter(p.id)?.kind === 'hob' || p.id === 'skimmer')) return { f: paneF()!, sp: { u: q.u / T.L * pane.len, fixed: true, y: q.y, lean: q.lean } as Spot };
     if (q.wall === 'back') return { f: back, sp: { u: dflt === 'left' ? q.u : T.L - q.u, fixed: true, y: q.y, lean: q.lean } };
     if (q.wall === 'front') return { f: fr('front'), sp: { u: q.u, fixed: true, y: q.y, lean: q.lean } };
     return { f: fr(q.wall), sp: { u: q.u, fixed: true, y: q.y, lean: q.lean } };
   };
   // each piece's box: what the kit gained while building it, above the stand
-  const track = (p: GearPick, build: () => void, all = false) => {
+  const track = (p: GearPick, build: () => void, all = false, pn?: Pane | null) => {
     const n0 = (Object.keys(kit.parts) as Bucket[]).map(k => kit.parts[k].length); build();
     const box = new THREE.Box3(), v = new THREE.Vector3();
     // the parts in the water first (cords, hoses and bodies outside the glass would make a box as big as the tank)
@@ -161,7 +163,7 @@ export function buildGear(S: TankSetup, T: Tank, solids: THREE.Box3[], picks = g
     for (const k of ['wet', 'clear', 'glow'] as Bucket[]) for (const g of kit.parts[k].slice(n0[(['wet', 'room', 'clear', 'glow'] as Bucket[]).indexOf(k)])) {
       if (kit.lines.has(g)) continue; const a = g.attributes.position; for (let j = 0; j < a.count; j += 3) { v.fromBufferAttribute(a, j); if (v.y > -25 && v.x > -25 && v.x < T.L + 25 && v.z > -T.D - 60 && v.z < 40 && v.y < T.H + 80) core.expandByPoint(v); }
     }
-    if (!box.isEmpty() && p.row) pieces.push({ row: p.row, id: p.id, mount: mountOf(p.id), box, ...(core.isEmpty() ? {} : { core }) });
+    if (!box.isEmpty() && p.row) pieces.push({ row: p.row, id: p.id, mount: mountOf(p.id), box, ...(pn ? { pane: pn } : {}), ...(core.isEmpty() ? {} : { core }) });
   };
   const get = (id: string) => picks.find(p => p.id === id), has = (id: string) => !!get(id);
   // every heater and every filter (Nathan 2026-10-20: as many as the owner adds); the first filter feeds the UV and CO2
@@ -179,15 +181,15 @@ export function buildGear(S: TankSetup, T: Tank, solids: THREE.Box3[], picks = g
       const onPane = fk.kind === 'hob' && !fp.place && paneF();
       const { f, sp } = onPane ? { f: onPane, sp: { u: Math.max(22, onPane.len / 2 - 80) } as Spot } : spot(fp, k && !fp.place ? after() : cursor), n0 = f.taken.length;
       const prod = filterProduct(fp.product), pk = prod?.kind === fk.kind ? prod : undefined;
-      track(fp, () => { if (fk.kind === 'hob') hob(f, fk, sp, pk); else if (fk.kind === 'canister') canister(f, fk, sp, pk, fp.inline); else if (fk.kind === 'sponge') sponge(f, fk, sp, pk); else internal(f, fk, sp, pk); });
+      track(fp, () => { if (fk.kind === 'hob') hob(f, fk, sp, pk); else if (fk.kind === 'canister') canister(f, fk, sp, pk, fp.inline); else if (fk.kind === 'sponge') sponge(f, fk, sp, pk); else internal(f, fk, sp, pk); }, false, fk.kind === 'hob' ? pane : undefined);
       const mine = f.taken.slice(n0);
       if (mine.length && !k) outlet = { f, u: fk.kind === 'canister' ? mine[mine.length - 1][0] + 35 : (mine[0][0] + mine[0][1]) / 2 };
     });
     if (!pass) cursor = after();
-    const one = (id: string, b: (f: Frame, sp: Spot, pk?: GearPick) => void, u = () => after()) => { const p = get(id); if (!go(p)) return; const { f, sp } = spot(p!, u()); track(p!, () => b(f, sp, p)); };
+    const one = (id: string, b: (f: Frame, sp: Spot, pk?: GearPick) => void, u = () => after()) => { const p = get(id); if (!go(p)) return; const { f, sp } = spot(p!, u()); track(p!, () => b(f, sp, p), false, id === 'skimmer' ? pane : undefined); };
     one('uv', (f, sp, pk) => uv(f, sp, has('sump') ? undefined : fm, pk), () => fm?.kind === 'canister' || has('sump') ? outlet.u + 40 : cursor);
     const sk = get('skimmer'), skPane = !has('sump') && go(sk) && !sk!.place && paneF();
-    if (skPane) track(sk!, () => skimmerHob(skPane, { u: Math.max(22, skPane.len / 2 - 80) }, sk));
+    if (skPane) track(sk!, () => skimmerHob(skPane, { u: Math.max(22, skPane.len / 2 - 80) }, sk), false, pane);
     else if (!has('sump')) one('skimmer', skimmerHob);
     one('surfskim', surfaceSkim); one('chillerfan', chillerFan);
     one('airstone', airstone);
