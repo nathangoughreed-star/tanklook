@@ -1129,11 +1129,16 @@
       "state": "capacity",
       "stage": "merged",
       "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
-      "verified": "2026-12-17T19:00:00Z",
+      "verified": "2026-12-18T18:26:37Z",
       "objective": "OBJ-articulation",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 18
     },
     "R329": {
       "next": "unknown",
