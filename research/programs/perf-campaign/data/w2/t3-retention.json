@@ -1,0 +1,21 @@
+{
+  "commit": "333d0cce366e38ce120aadb8d0e83031773ab7cc",
+  "dirty": "",
+  "time": "2026-12-17T23:40:06.680Z",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "base": "http://127.0.0.1:5173/",
+  "rounds": 12,
+  "frames": 60,
+  "settleMs": 1000,
+  "scenes": [
+    "src/examples/planted.json",
+    "src/examples/iwagumi.json",
+    "src/examples/ss2-blackwater.json",
+    "src/examples/reef.json",
+    "src/examples/ss2-clownnano.json",
+    "src/examples/betta-bowl.json"
+  ],
+  "records": [],
+  "timings": [],
+  "error": "Error: Browser exited 0\n    at file:///C:/Users/nreed/Glass%20Box/.claude/worktrees/perf-campaign-12-17-ed5d40/scripts/perf-retention.mjs:34:113"
+}

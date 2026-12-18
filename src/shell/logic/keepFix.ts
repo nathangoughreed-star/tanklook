@@ -4,7 +4,8 @@ import type { Store } from '../../scene/store';
 import type { TankSetup } from '../../scene/types';
 import { keepTreeOn } from '../../scene/keepFlag';
 import { keepWords, releaseTargetsOf, sceneNames, type KeepNames } from '../../scene/keepTree';
-import { catLabel } from './equipment';
+import { catLabel, itemName } from './equipment';
+import type { ApplyResult } from '../../scene/proposal';
 import type { Violation } from '../../scene/locks';
 import { LIBRARY } from '../../scene/items';
 import { speciesOf } from '../../data/species';
@@ -14,12 +15,16 @@ import type { FixPlan } from './noteFixes';
 
 type Say = (text: string, bad?: boolean) => void;
 /** Names as the shell shows them: the same piece names as the Placed list, the species' common name. */
-export const shellNames: KeepNames = { ...sceneNames(id => speciesOf({ species: id })?.name ?? id, v => LIBRARY[v]?.label ?? v), item: (t, it) => pieceName(t, it), cat: c => catLabel(c) };
+export const shellNames: KeepNames = { ...sceneNames(id => speciesOf({ species: id })?.name ?? id, v => LIBRARY[v]?.label ?? v), item: (t, it) => pieceName(t, it), cat: c => catLabel(c), gear: (c, i) => itemName(c, i) };
 /** "Tank > Size and shape is kept" for what a refusal names, in the shell's words. */
 export const refusalWords = (t: TankSetup, vs: readonly Violation[]): string => {
   const w = keepWords(t, vs, shellNames), keep = w.filter(x => x !== 'Keep'), only = w.length === 1 && w[0] === 'Keep';
   return only ? 'it would change the Keep settings' : `${keep.join(' and ')} ${keep.length === 1 ? 'is' : 'are'} kept`;
 };
+
+/** R386 C4: the words for an Apply that a kept item refused: names the kept item (`old` stays for a stale or out-of-scope refusal, and when the Keep tree is off). */
+export const applyRefusal = (store: Store, r: Exclude<ApplyResult, { ok: true }>, old: string): string =>
+  keepTreeOn() && r.reason === 'locks' && r.violations.length ? `Not applied: ${refusalWords(store.tank, r.violations)}.` : old;
 
 /** One plan, one undo step. Returns whether it was applied; a refusal says which kept item is in the way (nothing changed). */
 export function applyFix(store: Store, p: FixPlan, say: Say, release?: readonly string[]): boolean {

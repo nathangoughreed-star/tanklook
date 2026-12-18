@@ -1,0 +1,56 @@
+[
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-ctrl",
+  "q": "?breathe=1&finart=1&strike=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-var",
+  "q": "?breathe=1&finart=1&strike=1&detail=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-aa",
+  "q": "?breathe=1&finart=1&strike=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-ctrl",
+  "q": "?breathe=1&finart=1&strike=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-var",
+  "q": "?breathe=1&finart=1&strike=1&detail=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-aa",
+  "q": "?breathe=1&finart=1&strike=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()"
+ }
+]

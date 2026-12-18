@@ -13,6 +13,7 @@ import type { DiscoveryProposal } from '../scene/discover';
 import { emptyBrief } from '../ui/setupBrief';
 import { createInline, applyCard, TAB_LABEL, countText, type InlineController, type Preview, type RunResult, type BlockerResult } from '../ui/discover/logic';
 import { keepTreeOn } from '../scene/keepFlag';
+import { applyRefusal } from './logic/keepFix';
 import { KeepCard } from './keepTree';
 import { conflictCardHtml } from '../ui/infeasibleCard';
 import { discoverTabs } from '../scene/discoverScope';
@@ -106,7 +107,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
     const p = gal ? gal.items[gal.sel] : cur; if (!p) return;
     if (p.baseRev !== store.rev) { setNote('Your design changed: run it again before applying.'); return; }
     const r = applyCard(store, p.proposal as unknown as DiscoveryProposal, keep);
-    if (!r.ok) { setNote(r.reason === 'stale' ? 'Your design changed: run it again before applying.' : 'That conflicts with something you kept.'); return; }
+    if (!r.ok) { setNote(r.reason === 'stale' ? 'Your design changed: run it again before applying.' : applyRefusal(store, r, 'That conflicts with something you kept.')); return; }
     reset(); say(keep ? 'Applied and kept. Undo steps back.' : 'Applied. Undo steps back.');
   };
   const again = () => { if (mode === 'whole') run('whole'); else go(() => ctl.regenerate()); };
@@ -137,6 +138,8 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
   );
 
   const md = modeOf(mode), p = gal ? gal.items[gal.sel] : cur, ran = !!(cur || gal || fail);
+  // R386 C4: with the Keep tree on, the old per-kept-thing buttons (Let Discover change the tank, Stop keeping X, Switch X on) are gone from the conflict card: releasing is the Keep card's job (the blocker card offers Release X, and Open Keep is always one press away)
+  const failRel = fail ? (keepTreeOn() ? fail.relaxations.filter(x => x.act !== 'unlockTank' && x.act !== 'release' && x.act !== 'switchOn') : fail.relaxations) : [];
   // QA20 (?propcost): the proposal on view is told to the header, so it can show what it costs before Apply; nothing on view (or a stale one) clears it
   const shown = propCostOn() && p && !p.stale ? p.proposal : null;
   useEffect(() => { if (propCostOn()) setProposalOnView(shown); }, [shown]);
@@ -150,7 +153,7 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
         ? <div class="chips" role="group" aria-label="Section to fill">{gaps.map(g => <button type="button" class="chip" disabled={busy} onClick={() => run('gaps', g as Tab)}>Fill {GAP_LABEL[g] ?? g}</button>)}</div>
         : <div class="card dnote" role="status"><b class="t">Nothing to fill</b><span class="m">{scope ? `${scopeName(scope)} already has something in it.` : 'Every section has something in it.'} Try Refine to improve what is there.</span></div>)
         : <div class="acts"><button type="button" class="btn primary" disabled={busy} onClick={() => run(mode)}>{ran ? 'Show another' : mode === 'whole' ? 'Show me three setups' : 'Show me an idea'}</button></div>}
-      {mode === 'whole' && discoverTabs(eff).includes('tank') ? <p class="hint">{ctl.tankKept() ? <>The tank stays as it is. <button type="button" class="link" onClick={() => { ctl.unlockTank(); bump(n => n + 1); }}>Let Discover pick a different tank</button></> : <>Discover may pick a different tank. <button type="button" class="link" onClick={() => { ctl.keepTank(); bump(n => n + 1); }}>Keep the tank</button></>}</p> : null}
+      {!keepTreeOn() && mode === 'whole' && discoverTabs(eff).includes('tank') ? <p class="hint">{ctl.tankKept() ? <>The tank stays as it is. <button type="button" class="link" onClick={() => { ctl.unlockTank(); bump(n => n + 1); }}>Let Discover pick a different tank</button></> : <>Discover may pick a different tank. <button type="button" class="link" onClick={() => { ctl.keepTank(); bump(n => n + 1); }}>Keep the tank</button></>}</p> : null}
       {busy ? <Busy label="Looking for designs that fit" hint="Still looking. Bigger designs take a few seconds." /> : null}
       {gal ? <div class="gallery" role="group" aria-label="Complete setups">{gal.items.map((g, i) => (
         <button type="button" class={`card gal${i === gal.sel ? ' sel' : ''}`} aria-pressed={i === gal.sel} onClick={() => showBack(g)}>
@@ -161,13 +164,14 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
       {gal && p ? <div class="card preview"><b class="t">{p.title}</b><ul>{p.rows.map(r => <li>{rowText(r)}</li>)}{p.rows.length ? null : <li>No change</li>}</ul></div> : null}
       {p ? <div class="acts dacts">
         <button type="button" class="btn primary" disabled={busy || (!gal && !!cur?.stale)} onClick={() => apply(false)}>Apply</button>
-        <button type="button" class="btn" disabled={busy} title="Apply, and lock what was added so Discover never changes it" onClick={() => apply(true)}>Keep</button>
+        <button type="button" class="btn" disabled={busy} title="Apply, and lock what was added so Discover never changes it" onClick={() => apply(true)}>{keepTreeOn() ? 'Apply and keep' : 'Keep'}</button>
         <button type="button" class="btn ghost" disabled={busy} onClick={again}>Show another</button>
       </div> : null}
       {fail ? <div class="dfail" dangerouslySetInnerHTML={{ __html: fail.exhausted ? `<div class="card dnote" role="status"><b class="t">That was every design</b><span class="m">${esc(fail.conflicts[0] ?? '')}</span></div>`
         : fail.nothingMissing ? `<div class="card dnote" role="status"><b class="t">Nothing to fill</b><span class="m">${esc(fail.conflicts[0] ?? '')}</span></div>`
-          : conflictCardHtml({ conflicts: fail.conflicts, relaxations: fail.relaxations, ...(fail.kept ? { kept: fail.kept } : {}) }) }}
-        onClick={e => { const el = (e.target as HTMLElement).closest<HTMLElement>('[data-a="relax"]'); if (el) { const r = fail.relaxations[Number(el.dataset.i)]; if (r) go(() => ctl.relax(r)); } }} /> : null}
+          : conflictCardHtml({ conflicts: fail.conflicts, relaxations: failRel, ...(fail.kept ? { kept: fail.kept } : {}) }) }}
+        onClick={e => { const el = (e.target as HTMLElement).closest<HTMLElement>('[data-a="relax"]'); if (el) { const r = failRel[Number(el.dataset.i)]; if (r) go(() => ctl.relax(r)); } }} /> : null}
+      {keepTreeOn() && fail && !fail.exhausted && !fail.nothingMissing && !blk ? <div class="acts"><button type="button" class="btn ghost" data-openkeep onClick={() => setKeepOpen(true)}>Open Keep</button></div> : null}
       {blk === 'looking' ? <p class="hint" role="status">Looking for what is in the way...</p> : null}
       {blk && blk !== 'looking' ? <div class="card dnote" role="status"><b class="t">What is in the way</b><span class="m">{blk.text}</span>
         <div class="acts">{blk.offers.map(o => <button type="button" class="btn" onClick={() => { setBlk(undefined); go(() => ctl.relax(o)); }}>{o.label}</button>)}
@@ -205,7 +209,7 @@ function ThisOrThat({ store, getViewer, profile, scope, say, phone, onBack }: { 
   const use = (rec: NonNullable<Extract<PairResult, { ok: true }>['a']>) => {
     getViewer()?.showPair(null); freeze(false);
     const r = acceptPlan(store, rec, engine.session());
-    if (r.ok) { say('Applied. Undo steps back.'); engine.pause(); onBack(); } else { freeze(true); say('That design conflicts with something you kept.', true); draw(res); }
+    if (r.ok) { say('Applied. Undo steps back.'); engine.pause(); onBack(); } else { freeze(true); say(applyRefusal(store, r, 'That design conflicts with something you kept.'), true); draw(res); }
   };
   const ok = !busy && res && res.ok ? res : undefined;
   return (

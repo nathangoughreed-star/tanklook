@@ -1162,3 +1162,7 @@ button.pctedit:disabled { cursor: default; }
 .keepcard .kplist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .keepcard .kplist li { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .keepcard .kcats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* R386 C4: with ?keeptree the old padlock buttons are gone; a kept row only shows a quiet padlock, and the hints say where Keep lives */
+.lockbtn.static { display: inline-flex; align-items: center; padding: 0 6px; color: var(--accent, #6aa9ff); cursor: default }
+[data-keephint] { display: inline-flex; align-items: center; gap: 6px }

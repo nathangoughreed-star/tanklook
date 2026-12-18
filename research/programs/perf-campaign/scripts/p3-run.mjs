@@ -14,12 +14,16 @@ const pre = {
   t1: on => `(() => { if (typeof window.__fishuSet !== 'function') throw new Error('no fishu hook'); window.__fishuSet(${on}); return 1; })()`,
   t2: bud => `(() => { if (__gb.viewer.govBudget !== ${bud}) throw new Error('govBudget ' + __gb.viewer.govBudget + ' != ${bud}'); return 1; })()`,
 };
+const plantTris = `(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()`;
+const fishTris = `(() => { let t = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { if (o.isMesh && o.userData?.moA) { const g = o.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return { fishTris: Math.round(t), draws: __gb.viewer.renderer.info.render.triangles }; })()`;
 const plan = [];
 for (const [s, f] of Object.entries(SCENES)) {
   const base = { dist: DIST, scene: f };
   if (item === 't1') for (const [k, q, on] of [['ctrl', '?x=1', false], ['var', '?po1=fishu', true], ['aa', '?x=2', false]]) plan.push({ ...base, id: `${s}-${k}`, q, mode: 'swim', adaptive: false, pre: pre.t1(on) });
   else if (item === 't2') for (const [k, q, b] of [['ctrl', '?x=1', 26], ['var', '?po1=gov20', 20], ['aa', '?x=2', 26]]) plan.push({ ...base, id: `${s}-${k}`, q, mode: 'orbit', adaptive: true, pre: pre.t2(b) });
-  else throw new Error('item t1|t2');
+  else if (item === 't5') for (const [k, q] of [['ctrl', '?pl1=all&pl1g=0&pl1d=1'], ['var', '?pl1=all&pl1g=0'], ['var2', '?pl1=all'], ['aa', '?pl1=all&pl1g=0&pl1d=1&x=2']]) plan.push({ ...base, id: `${s}-${k}`, q, mode: 'swim', adaptive: false, pre: plantTris });
+  else if (item === 't6') { if (!/photo|bench/.test(s)) continue; for (const [k, q] of [['ctrl', '?breathe=1&finart=1&strike=1'], ['var', '?breathe=1&finart=1&strike=1&detail=1'], ['aa', '?breathe=1&finart=1&strike=1&x=2']]) plan.push({ ...base, id: `${s}-${k}`, q, mode: 'swim', adaptive: false, pre: fishTris }); }
+  else throw new Error('item t1|t2|t5|t6');
 }
 const REPS = +opt('reps', item === 't1' ? 6 : 5);
 mkdirSync(OUT, { recursive: true });
