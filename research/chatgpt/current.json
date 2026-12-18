@@ -1603,10 +1603,14 @@
       "stage": "merged",
       "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
       "blocker": "one scripted browser check, batched with the next live checks",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:27:43Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 20
     },
     "R353": {
       "next": "unknown",
