@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { bh1Scene } from '../src/behavior/bh1Scene';
 import { makeMixedSim } from '../src/behavior/mixSim';
 import { buildAffordance } from '../src/behavior/affordance';
+import { setRestOffOn } from '../src/behavior/params';
 import type { SwimmerSpec } from '../src/scene/swimTypes';
 
 const LEN: Record<string, number> = { pandacory: 45, peacockgudgeon: 35, kribensis: 80, betta: 60, angel: 100 };
@@ -34,7 +35,8 @@ function measure(seeds: number[], T: number) {
 }
 describe('resting hoverers do not buzz against hardscape (R251-2)', () => {
   it('position direction reversals near rock / wood stay rare for kribensis and angel', () => {
-    const by = measure([1, 3], 100), out: Record<string, unknown> = {};
+    setRestOffOn(true); let by: ReturnType<typeof measure>; try { by = measure([1, 3], 100); } finally { setRestOffOn(null); }
+    const out: Record<string, unknown> = {};
     for (const k of Object.keys(by)) out[k] = { nearSec: Math.round(by[k].sec), altPerSec: +(by[k].alt / Math.max(1, by[k].sec)).toFixed(3), worst1s: by[k].worst1s };
     console.log('R251-2', JSON.stringify(out));
     const rate = (k: string) => by[k].alt / Math.max(1, by[k].sec);

@@ -17,7 +17,7 @@ import { POSTURE, GRAB_DIP, GRAB_PITCH, newBite, sampleBite, biteDur, type Bite 
 import { clipFor, newPlayer, stepDisplay, type DispPlayer } from './displayClips';
 import { BH_SPECIES, type BhSpecies } from './species';
 import { easeSpeed, speedPeak } from './speed';
-import { cbendOn } from './params';
+import { cbendOn, restOffOn } from './params';
 /** LO2 ?cbend ESTIMATED parameters (engineering mapping, not a fit): the C reaches 0.5 body lengths of tail offset for a snap of 100 degrees (the bluegill escape in research/behavior/rotation.md turns 104 degrees in two stages of 35 + 18 ms), and straightens with a 0.12 s time constant (the stage-2 recoil is about 18 ms; a 30 Hz frame is 33 ms). */
 const C_PEAK = 0.5, C_REF_DEG = 100, C_TAU = 0.12;
 import { Colony, Mind, findCover, pickIndex, type Behavior, type ColonyEntry } from './mind';
@@ -56,6 +56,7 @@ const smoothS = (a: number, b: number, x: number) => { const t = Math.min(1, Mat
 /** LO1 tuning knobs (tests set pkSlew = Infinity to reproduce the old teleport). */
 export const lo1Tune = { pkSlew: 11, collideCap: 2.5, stepGuard: true, collideBLs: 4.9 };
 export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: number, colony: Colony = new Colony()): BhSwimSim {
+  const restOn = restOffOn(); // R251-2 flag (?bhrest), read once per sim; off = main's trajectories
   let clockT = 0;
   const env = map.env, perch = perches(map), poses: SwimPose[] = [], agents: Agent[] = [], byId = new Map<number, number>();
   const g: V3 = [0, 0, 0];
@@ -340,7 +341,7 @@ export function makeBehaviorSim(specs: SwimmerSpec[], map: AffordanceMap, seed: 
     // R251-2: a hover spot that lies inside the collision clearance (a cave mouth, a perch against a branch) was pulled toward every frame and pushed out of by collide() every frame:
     // a 30 Hz buzz of a millimetre or so for as long as it rested. The offset the collision demands is remembered (and very slowly forgotten) and the pull aims at spot + offset.
     // A fish lying or perched on a surface has its own contact closing below, so it keeps the plain spot.
-    const hv = G.kind === 'hover', so = a.so, fk = Math.min(1, dt * 0.6);
+    const hv = restOn && G.kind === 'hover', so = a.so, fk = Math.min(1, dt * 0.6);
     so[0] -= so[0] * fk; so[1] -= so[1] * fk; so[2] -= so[2] * fk;
     if (hv) { st[0] += so[0]; st[1] += so[1]; st[2] += so[2]; }
     a.x += (st[0] - a.x) * k; a.y += (st[1] - a.y) * k; a.z += (st[2] - a.z) * k;
