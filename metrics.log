@@ -334,3 +334,4 @@
 2026-12-18T01:44:05Z run=50201606449 result=green entries=1 landed=eecc82d6b wall_s=808 oldest_entry_age_s=0 attempts=0
 2026-12-18T17:29:36Z run=50346355318 result=red-2 entries=2 wall_s=1088
 2026-12-18T18:33:13Z run=50358353679 result=red-3 entries=3 wall_s=1032
+2026-12-18T18:47:45Z run=50361702151 result=red-1 entries=1 wall_s=790
