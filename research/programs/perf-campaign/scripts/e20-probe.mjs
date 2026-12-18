@@ -32,9 +32,9 @@ try {
   res.loadToReadyMs = Date.now() - t0;
   res.hw = await ev(`(() => { const g = __gb.viewer.renderer.getContext(), d = g.getExtension('WEBGL_debug_renderer_info'); return { renderer: d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?', timer: !!g.getExtension('EXT_disjoint_timer_query_webgl2') }; })()`);
   // (c) first interaction, cold (first after load) then 5 warm: CDP mouse drag on the canvas; dt = pointerdown event timeStamp -> first render after the first pointermove
-  await ev(`window.__fi = []; const cv = __gb.viewer.renderer.domElement; cv.addEventListener('pointerdown', e => { window.__cur = { t0: e.timeStamp, f0: __gb.viewer.renderer.info.render.frame, t1: null }; window.__fi.push(window.__cur); }, true);
+  await ev(`window.__fi = []; window.addEventListener('pointerdown', e => { window.__cur = { t0: e.timeStamp, f0: __gb.viewer.renderer.info.render.frame, t1: null }; window.__fi.push(window.__cur); }, true);
     (function tick() { const c = window.__cur; if (c && c.t1 == null && __gb.viewer.renderer.info.render.frame > c.f0 + 1) c.t1 = performance.now(); requestAnimationFrame(tick); })(); 1`);
-  const box = await ev(`(() => { const r = __gb.viewer.renderer.domElement.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+  const box = await ev(`(() => { const r = __gb.viewer.renderer.domElement.getBoundingClientRect(); return { x: r.left + 70, y: r.top + 70 }; })()`);
   for (let k = 0; k < 6; k++) {
     await s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x, y: box.y }); await s('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', buttons: 1, clickCount: 1 });
     for (let j = 1; j <= 6; j++) { await s('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x + j * 12, y: box.y, button: 'left', buttons: 1 }); await sleep(30); }
