@@ -339,3 +339,4 @@
 2026-12-18T19:24:07Z run=50367192197 result=red-1 entries=1 wall_s=1175
 2026-12-18T19:38:49Z run=50370941005 result=red-1 entries=1 wall_s=803
 2026-12-18T19:55:58Z run=50373558198 result=green entries=1 landed=15e4c82d4 wall_s=951 oldest_entry_age_s=0 attempts=0
+2026-12-18T20:50:29Z run=50382420059 result=green entries=1 landed=88d8e9932 wall_s=1099 oldest_entry_age_s=0 attempts=0
