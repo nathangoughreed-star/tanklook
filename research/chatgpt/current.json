@@ -1488,10 +1488,14 @@
       "stage": "approved",
       "action": "Discover preview header shows the old cost without saying so: label it",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:16:31Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 2
     },
     "R215": {
       "next": "claude",
