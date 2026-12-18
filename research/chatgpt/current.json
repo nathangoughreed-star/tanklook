@@ -1466,10 +1466,14 @@
       "stage": "approved",
       "action": "Apply the six onboarding rules to the older species together with R142; multi-angle photos missing for the 8 marine fish",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:20:38Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 9
     },
     "R190": {
       "next": "claude",
