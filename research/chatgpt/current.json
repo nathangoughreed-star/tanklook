@@ -1539,11 +1539,16 @@
       "stage": "implementing",
       "action": "Room realism continues as R387 (ER1 room form study) and the ER2 environment-realism program; next unit E2 instrumentation (Opus steps need Nathan guard-override file). No lane running; started when capacity allows.",
       "objective": "OBJ-visual-realism",
-      "verified": "2026-12-17T17:00:00Z",
+      "verified": "2026-12-18T18:23:15Z",
       "blocker": "capacity; weekly allowance 80% used",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 13
     },
     "R373": {
       "next": "claude",
