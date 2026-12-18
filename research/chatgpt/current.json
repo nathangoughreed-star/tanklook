@@ -1996,9 +1996,9 @@
       "state": "background",
       "stage": "verifying",
       "blocker": "merge train, then live; then Nathan look",
-      "verified": "2026-12-18T17:14:19Z",
+      "verified": "2026-12-18T17:27:55Z",
       "objective": "OBJ-behavior",
-      "action": "R251-2 first entry failed the gate 12-17 (two trajectory-sensitive body-flex means just under their bounds); bounds eased and re-queued 12-18 as ready/c46-open-items-0bad3c87e (code), not merged/live yet. Acceptance = Nathan live look at fish near hardscape.",
+      "action": "R251-2 redone 12-18 with the existing body-flex bounds unchanged: queued ready/c46-r251-redo-4ad7cdf3a (code), not merged/live yet. The earlier entry that loosened two bounds was withdrawn. Acceptance = Nathan live look at fish near hardscape.",
       "evidence": [
         "research/requests.md R251"
       ]
