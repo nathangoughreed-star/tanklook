@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-18T23:24:46.129Z",
+ "adapters": [
+  {
+   "Name": "Intel(R) Arc(TM) Pro Graphics",
+   "DriverVersion": "32.0.101.8804"
+  },
+  {
+   "Name": "NVIDIA RTX 500 Ada Generation Laptop GPU",
+   "DriverVersion": "32.0.15.9734"
+  }
+ ],
+ "cases": [
+  {
+   "id": "default",
+   "flags": [],
+   "results": {
+    "none": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "default"
+    },
+    "high-performance": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "high-performance"
+    },
+    "low-power": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "low-power"
+    }
+   }
+  },
+  {
+   "id": "force_high_performance_gpu",
+   "flags": [
+    "--force_high_performance_gpu"
+   ],
+   "results": {
+    "none": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "default"
+    },
+    "high-performance": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "high-performance"
+    },
+    "low-power": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "low-power"
+    }
+   }
+  },
+  {
+   "id": "force_low_power_gpu",
+   "flags": [
+    "--force_low_power_gpu"
+   ],
+   "results": {
+    "none": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "default"
+    },
+    "high-performance": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "high-performance"
+    },
+    "low-power": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "low-power"
+    }
+   }
+  },
+  {
+   "id": "angle-d3d11",
+   "flags": [
+    "--use-angle=d3d11"
+   ],
+   "results": {
+    "none": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "default"
+    },
+    "high-performance": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "high-performance"
+    },
+    "low-power": {
+     "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Pro Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "low-power"
+    }
+   }
+  },
+  {
+   "id": "angle-d3d11-high",
+   "flags": [
+    "--use-angle=d3d11",
+    "--force_high_performance_gpu"
+   ],
+   "results": {
+    "none": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "default"
+    },
+    "high-performance": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "high-performance"
+    },
+    "low-power": {
+     "renderer": "ANGLE (NVIDIA, NVIDIA RTX 500 Ada Generation Laptop GPU (0x000028BA) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "attr": "low-power"
+    }
+   }
+  }
+ ]
+}
