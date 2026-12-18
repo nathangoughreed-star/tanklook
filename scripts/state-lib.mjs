@@ -6,7 +6,37 @@ export const STATE = STATE_KEYS; // everything a record may hold; hand-setting i
 const HAND_STATES = ['executing', 'background', 'background-job', 'dependency', 'dependency-blocked', 'capacity', 'chatgpt-review', 'nathan-decision', 'ready', 'backlog', 'finished', 'unverified', 'superseded', 'abandoned'];
 // stages a lane may state; queued/merged/live/closed are DERIVED from git by scripts/current-sync.mjs, never hand-set
 export const HAND_STAGES = ['proposed', 'approved', 'implementing', 'verifying', 'held', 'superseded', 'abandoned'];
-export const PATCH_FIELDS = ['next', 'action', 'state', 'stage', 'decision', 'blocker', 'question', 'recommendation', 'reason', 'tier', 'note'];
+export const PATCH_FIELDS = ['next', 'action', 'state', 'stage', 'decision', 'blocker', 'question', 'recommendation', 'reason', 'tier', 'note', 'waitsFor', 'stoppedBecause', 'priority'];
+// QA-38 2.1: checkable waits. waitsFor = list (AND) of landed:<ref>|item:<id>|after:<UTC time>|ticket:<id>|capacity:lanes[:<project>]|capacity:allowance; priority = number (1 = first)
+const WAIT_RE = /^(landed:\S+|item:R?\d+|after:\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z|ticket:\S+|capacity:lanes(:\w+)?|capacity:allowance)$/;
+const STOP_REF = /(D-\d{10,}-\w+|OR-\d+|owner-requirements\.md:\d+)/;
+export function validateWaits(e) {
+  const p = [];
+  if (e.waitsFor !== undefined && e.waitsFor !== null) {
+    if (!Array.isArray(e.waitsFor) || !e.waitsFor.length) p.push('waitsFor must be a non-empty array of strings');
+    else for (const w of e.waitsFor) if (typeof w !== 'string' || !WAIT_RE.test(w)) p.push(`waitsFor "${w}" is not landed:|item:|after:<UTC>|ticket:|capacity:lanes|capacity:allowance`);
+  }
+  if (e.priority !== undefined && e.priority !== null && !(typeof e.priority === 'number' && Number.isFinite(e.priority))) p.push('priority must be a number');
+  if (e.stoppedBecause !== undefined && e.stoppedBecause !== null) {
+    const okWait = Array.isArray(e.waitsFor) && e.waitsFor.length && !validateWaits({ waitsFor: e.waitsFor }).length;
+    if (typeof e.stoppedBecause !== 'string' || !e.stoppedBecause.trim()) p.push('stoppedBecause must be text');
+    else if (!okWait && !STOP_REF.test(e.stoppedBecause)) p.push('stoppedBecause is prose only: it needs a checkable waitsFor or a decision ref (D-<id>, OR-<n>, owner-requirements.md:<line>)');
+  }
+  return p;
+}
+/** QA-38 8.1: top-level concurrency {limit, override:{limit, until, reason, source}}; a limit without a recorded source is refused. */
+export function validateConcurrency(c) {
+  if (c === undefined) return [];
+  const p = [];
+  if (!c || typeof c !== 'object' || !Number.isInteger(c.limit) || c.limit < 1) return ['concurrency.limit must be a positive integer'];
+  if (!c.source || typeof c.source !== 'string') p.push('concurrency.source (the recorded decision) is required');
+  if (c.override !== undefined) { const o = c.override; if (!o || !Number.isInteger(o.limit) || o.limit < 1 || !/^\d{4}-\d\d-\d\dT/.test(o.until || '') || !o.reason || !o.source) p.push('concurrency.override needs limit, until (UTC), reason, source'); }
+  return p;
+}
+export function applyTop(cur, concurrency, nowIso) {
+  const errs = validateConcurrency(concurrency); if (errs.length) throw new Error(errs.join('; '));
+  const out = JSON.parse(JSON.stringify(cur)); out.concurrency = concurrency; return { cur: out, changed: ['concurrency'] };
+}
 export const ALL_STAGES = STAGES;
 export const RETIRED_LANE_KEYS = ['status', 'state', 'verified', 'unpushed']; // dynamic lane status is derived, never hand-kept
 
@@ -18,6 +48,7 @@ export function validatePatch(patch, { create = false } = {}) {
   if (patch.state !== undefined && !HAND_STATES.includes(patch.state)) errs.push(`state must be one of ${HAND_STATES.join('|')}`);
   if (patch.stage !== undefined && !HAND_STAGES.includes(patch.stage)) errs.push(`stage "${patch.stage}" is derived from git (queued/merged/live/closed); you may set ${HAND_STAGES.join('|')}`);
   if (create) for (const k of ['stage', 'next', 'action', 'state']) if (patch[k] === undefined) errs.push(`creating an entry needs ${k}`);
+  { const w = { ...patch }; for (const k of ['waitsFor', 'stoppedBecause', 'priority']) if (w[k] === 'none') delete w[k]; errs.push(...validateWaits(w)); }
   if (patch.state === 'nathan-decision' && patch.next !== undefined && patch.next !== 'nathan') errs.push('state nathan-decision needs next=nathan');
   return errs;
 }
@@ -38,7 +69,7 @@ export function applyPatch(cur, id, patch, nowIso, { create = false } = {}) {
       if (add.length) { e.evidence = [...(e.evidence || []), ...add]; changed.push('evidence'); }
       continue;
     }
-    const val = v === 'none' && k === 'blocker' ? null : v;
+    const val = v === 'none' && ['blocker', 'waitsFor', 'stoppedBecause', 'priority'].includes(k) ? null : v;
     if (e[k] !== val) { e[k] = val; changed.push(k); }
   }
   if (e.state !== 'nathan-decision' && e.decision && patch.decision === undefined) { delete e.decision; changed.push('decision'); } // a resolved decision leaves nothing for the reader to reject
@@ -48,7 +79,7 @@ export function applyPatch(cur, id, patch, nowIso, { create = false } = {}) {
 }
 
 /** Problems of ONE merged entry, prefixed with its id: the same validator the readers use. An entry that could not be read back is not saved. */
-export function validateEntry(id, e) { return validateRecord(e).map(p => `${id}: ${p}`); }
+export function validateEntry(id, e) { return [...validateRecord(e), ...validateWaits(e)].map(p => `${id}: ${p}`); }
 
 /** Structural problems of a whole current.json ([] = fine). Unknown legacy values are reported, not silently accepted. */
 export function validateCurrent(cur) {
@@ -56,6 +87,7 @@ export function validateCurrent(cur) {
   if (!cur || typeof cur !== 'object' || typeof cur.entries !== 'object' || cur.entries === null) return ['current.json: entries object missing'];
   for (const [id, e] of Object.entries(cur.entries)) errs.push(...validateEntry(id, e));
   errs.push(...validateObjectives(cur.objectives));
+  errs.push(...validateConcurrency(cur.concurrency));
   return errs;
 }
 
