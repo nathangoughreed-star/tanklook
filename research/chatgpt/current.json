@@ -1946,9 +1946,13 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": "mockup not made; capacity",
-      "verified": "2026-12-17T17:00:00Z",
+      "verified": "2026-12-18T18:17:01Z",
       "action": "C46 owner. Stocking doc done (30% vs his 33% at 40 gal breeder: bounded, not closed). Recommendation: no marine score change; make a named-limit headline mockup behind a flag, then ask him with the picture. Mockup not made yet; no question until it exists.",
-      "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed"
+      "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 3
     },
     "R411": {
       "next": "claude",
