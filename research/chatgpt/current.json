@@ -1284,12 +1284,12 @@
       "next": "none",
       "state": "dependency",
       "stage": "approved",
-      "action": "queued ready/r273-rocks-9a70d7-ee54dbd62 (65a661d85 port + minimum-contact nest rule); waits for the merge train, then verify live",
+      "action": "requeued ready/r273-rocks-9a70d7-e7d1e4c0f (+ README e-entry): over() dropped after ds2-pirate golden failure; contact rule + diagnostic; verify live",
       "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-19T03:41:34Z",
+      "verified": "2026-12-19T05:22:11Z",
       "waitsFor": [
         "capacity:lanes:yourarium",
         "after:2026-12-19T04:00Z"
