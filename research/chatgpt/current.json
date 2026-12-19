@@ -1257,15 +1257,15 @@
       "priority": 8
     },
     "R180": {
-      "next": "none",
-      "state": "executing",
+      "next": "nathan",
+      "state": "finished",
       "stage": "approved",
-      "action": "R180 built and queued; verify polygon-tank HOB drag on live after it lands",
+      "action": "Landed 5d296bfd9 (polygon-tank HOB/skimmer back pane); not yet checked on live",
       "blocker": "queued ready/c46-r180-909296943; lands when the merge train is green",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T20:31:39Z",
+      "verified": "2026-12-19T03:27:05Z",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
