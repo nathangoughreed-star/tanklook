@@ -1454,13 +1454,13 @@
       "note": "Question withdrawn 12-15: it was stale, IV2 rebuilt the hermit crab and snails after it was asked"
     },
     "R347": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "finished",
       "stage": "approved",
-      "action": "Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost",
+      "action": "QA1 writeup step 8b corrected (copy removed after edited retry, no data lost); queued c46-r347",
       "tier": 3,
-      "verified": "2026-12-18T18:27:02Z",
-      "blocker": "priority after the owed-work order: a one-line document correction, batched with the next docs change",
+      "verified": "2026-12-19T03:26:05Z",
+      "blocker": null,
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
