@@ -1491,7 +1491,8 @@ function starterItemsRaw(S: TankSetup, keepHard?: Item[]): Item[] {
  * Set by the renderer (it has the pieces' real shapes): drops each raised coral onto the actual top of the rock under
  * it. The layouts only guess a rock's top from its box, which left corals floating over a tipped or lumpy rock.
  */
-export const seatHook: { corals?: (S: TankSetup) => void; epiphytes?: (S: TankSetup) => number; hardscape?: (S: TankSetup, hold?: Set<number>) => void } = {};
+/** `firstSight` (R416 pass 3, ?reef1=3, set by render/items.ts): reseat the corals the first time a tank is seen, since the flag reshapes the rock they were seated on. */
+export const seatHook: { firstSight?: () => boolean; corals?: (S: TankSetup) => void; epiphytes?: (S: TankSetup) => number; hardscape?: (S: TankSetup, hold?: Set<number>) => void } = {};
 
 /** Pieces held by the pointer mid-drag (they float with the pointer; they drop on release). Set by interact/pointer.ts. */
 export const heldItems = new Set<number>();
@@ -1506,7 +1507,7 @@ export function keepHardscapeSeated(t: TankSetup) {
   const sig = supportSig(t), prev = lastRest.get(t);
   if (prev !== sig) seatHook.hardscape(t, heldItems); // a tank seen for the first time too: a floating piece is wrong in any scene
   const now = supportSig(t);
-  if (now !== sig) seatHook.corals?.(t); // something fell: its corals come down with it (even where keepCoralsSeated has not seen the tank yet)
+  if (now !== sig || (prev === undefined && !!seatHook.firstSight?.())) seatHook.corals?.(t); // something fell: its corals come down with it (even where keepCoralsSeated has not seen the tank yet)
   lastRest.set(t, now);
 }
 const isSolid = (it: Item) => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial';
@@ -1541,5 +1542,5 @@ export function keepCoralsSeated(t: TankSetup) {
   if (!t.items.some(it => it.kind === 'coral')) { lastSupport.delete(t); return; }
   const sig = supportSig(t), prev = lastSupport.get(t);
   lastSupport.set(t, sig);
-  if (prev !== undefined && prev !== sig) seatHook.corals?.(t);
+  if ((prev !== undefined && prev !== sig) || (prev === undefined && !!seatHook.firstSight?.())) seatHook.corals?.(t);
 }

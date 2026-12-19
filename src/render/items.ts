@@ -21,7 +21,7 @@ import { ownAtlas, plantAtlas } from './plantAtlas';
 import { AQ_MAX } from '../scene/lightout';
 import { pl1Gate, pl1Tier } from '../art/plantPL1';
 import { artificialGeometry, bendPlant, carpetOnGround, clumpOnGround, dropPlant, growShader, grownView, plant3d, plantGeometry, plantRaycast, revealPlant, unpackGeometry, uploadPlant, type JobOut, type PlantJob } from './plant3d';
-import { reefShape } from './coral3d';
+import { REEF1, reefShape } from './coral3d';
 import { ornamentShape } from './ornament3d';
 import { CELL_N, NOISE_N, gritUniforms } from './gritTex';
 import { stoneCap } from './stonecap';
@@ -702,6 +702,25 @@ export function solidParts(T: Tank) {
   const { planes, patch } = glassClip(T), look = solidLook(0.55);
   return { planes, pre: (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); } };
 }
+/**
+ * R416 pass 3 (?reef1=3): a tone step for reef pieces after the light, as the plants have (PLANT_TONE): corals (grit 11,
+ * 12) get a saturation lift (under a reef light their pigments and fluorescence read rich in the photos, not pastel) with
+ * a knee that tames only the most saturated pixels, and an exposure; live rock (16) an exposure only; both darker toward
+ * the substrate (the rockwork shades its own base). Values as uniforms of one shared object; `?reeftone=sat:1.3;low:0.7`
+ * tries others on a dev page. Off (no flag): the block is not compiled in, the solid shader is the old one.
+ */
+export const REEFTONE = { sat: 1.3, ks: 0.82, rs: 0.45, coral: 0.95, rock: 0.92, low: 0.68 };
+if (import.meta.env?.DEV && typeof location !== 'undefined') for (const kv of (new URLSearchParams(location.search).get('reeftone') ?? '').split(';').filter(Boolean)) { const [k, x] = kv.split(':'); if (k in REEFTONE) (REEFTONE as Record<string, number>)[k] = +x; }
+const reefTonePost = (sh: THREE.WebGLProgramParametersWithUniforms) => {
+  const f = (x: number) => x.toFixed(3), R = REEFTONE;
+  sh.fragmentShader = sh.fragmentShader.replace('if (uMapOn > 0.5 && uSub > 0.5)', `{ int rtK = int(vGrit.w + 0.5);
+  if (rtK == 11 || rtK == 12 || rtK == 16) { vec3 rtW = vec3(0.2126, 0.7152, 0.0722); bool rtC = rtK != 16;
+    vec3 rtX = rtC ? max(mix(vec3(dot(outgoingLight, rtW)), outgoingLight, ${f(R.sat)}), 0.0) : outgoingLight;
+    float rtM = max(rtX.r, max(rtX.g, rtX.b)), rtS = rtM > 1e-4 ? (rtM - min(rtX.r, min(rtX.g, rtX.b))) / rtM : 0.0;
+    if (rtS > ${f(R.ks)}) rtX = mix(vec3(dot(rtX, rtW)), rtX, (${f(R.ks)} + (rtS - ${f(R.ks)}) * ${f(R.rs)}) / rtS);
+    outgoingLight = rtX * (rtC ? ${f(R.coral)} : ${f(R.rock)}) * mix(${f(R.low)}, 1.0, smoothstep(0.0, 0.55, vAqP.y / max(uWater.y, 1.0))); } }
+  if (uMapOn > 0.5 && uSub > 0.5)`);
+};
 export function solidMaterial(T: Tank) {
   const k = glassKey(T);
   let m = glassMats.get(k);
@@ -713,8 +732,8 @@ export function solidMaterial(T: Tank) {
   // the lighting pass (render/lighting.ts aqPatch) takes over onBeforeCompile and runs userData.pre first
   const pre = (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); };
   m.onBeforeCompile = pre;
-  m.customProgramCacheKey = () => 'glass-clip';
-  Object.assign(m.userData, { keep: true, solid: true, pre });
+  m.customProgramCacheKey = () => REEF1.v3 ? 'glass-clip-rt' : 'glass-clip';
+  Object.assign(m.userData, { keep: true, solid: true, pre }, REEF1.v3 ? { post: reefTonePost } : {});
   return remember(glassMats, k, m, 16, x => x.dispose());
 }
 
@@ -1612,6 +1631,7 @@ function seatCoralsOn(S: TankSetup) {
   }
 }
 seatHook.corals = seatCorals;
+seatHook.firstSight = () => REEF1.v3; // R416 pass 3: the flag's rock shapes differ from the ones a saved scene's corals were seated on
 
 /**
  * HS-DROP (Nathan 2026-11-28): every raised piece of hardscape (not in `hold`) falls straight down until some point of

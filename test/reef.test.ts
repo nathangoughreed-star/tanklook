@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { REEF1, reefShape } from '../src/render/coral3d';
 import { defaultScene } from '../src/scene/defaults';
-import { LIBRARY, itemDims, makeItem, starterItems } from '../src/scene/items';
+import { LIBRARY, itemDims, makeItem, starterItems, stoneDims } from '../src/scene/items';
 import { defaultSetup } from '../src/scene/defaults';
 import { LAYOUT_IDS } from '../src/scene/validate';
 import { parseScene } from '../src/scene/validate';
@@ -79,5 +79,22 @@ describe('R416 photo-matched reef look (?reef1=1)', () => {
     const kind = () => Math.round(reefShape('liverock', 7, 150).attributes.aGrit.getW(0));
     expect(kind()).toBe(3);
     REEF1.on = true; try { expect(kind()).toBe(13); REEF1.v2 = true; expect(kind()).toBe(16); } finally { REEF1.on = false; REEF1.v2 = false; }
+  });
+});
+
+describe('R416 pass 3 rock forms (?reef1=3)', () => {
+  it('keeps each live-rock piece in its footprint (length, height, width within 1 mm), builds every seed, off unchanged', () => {
+    const off = [1, 2, 3, 4, 5, 6, 7, 8].map(sd => reefShape('liverock', sd, 160).attributes.position.count);
+    REEF1.on = REEF1.v2 = REEF1.v3 = true;
+    try {
+      for (let sd = 1; sd <= 8; sd++) {
+        const g = reefShape('liverock', sd, 160); g.computeBoundingBox(); const b = g.boundingBox!;
+        const [l, h, w] = stoneDims('liverock', sd, 160);
+        expect(b.max.x - b.min.x).toBeCloseTo(l, 0); expect(b.max.y - b.min.y).toBeCloseTo(h, 0); expect(b.max.z - b.min.z).toBeCloseTo(w, 0);
+        expect(g.attributes.position.array.every(Number.isFinite)).toBe(true);
+        expect(g.attributes.position.count).toBeLessThan(12000); // near the boulder's budget (detail-3 lumps)
+      }
+    } finally { REEF1.on = REEF1.v2 = REEF1.v3 = false; }
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map(sd => reefShape('liverock', sd, 160).attributes.position.count)).toEqual(off);
   });
 });

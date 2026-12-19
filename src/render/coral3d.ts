@@ -95,8 +95,8 @@ function rockGeo0(r: R, l: number, h: number, w: number) {
 // ---------- R416 (Nathan 2026-12-19): photo-matched reef look, behind ?reef1=1 ----------
 /** ?reef1=1: live rock and the four reef-example corals drawn to the reference photos (research/screens/R416/README.md).
  *  Off (the default) = exactly the shapes above, so nothing changes until Nathan approves the look. */
-export const REEF1 = { on: false, v2: false };
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); REEF1.on = q === '1' || q === '2'; REEF1.v2 = q === '2'; }
+export const REEF1 = { on: false, v2: false, v3: false };
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); REEF1.on = q === '1' || q === '2' || q === '3'; REEF1.v2 = q === '2' || q === '3'; REEF1.v3 = q === '3'; }
 /** Pass 1: the holey-limestone grit (pores, few cracks) instead of dragon stone's cracks; pass 2 (?reef1=2): grit kind 16,
  *  rougher still and with the coralline and biofilm drawn per pixel (render/items.ts gritC). */
 const rockKind = () => REEF1.v2 ? LIVEROCK : REEF1.on ? HOLEY : ROCK;
@@ -131,14 +131,16 @@ function noise3(seed: number) {
  * Shape: more, smaller, stretched lumps with knobbly fbm relief (no single smooth swell), more shaved faces for the
  * broken look, deep channels and pores. Same vertex budget as the old rock (detail 4 per lump, 3-6 lumps).
  */
-function rockGeo1(r: R, l: number, h: number, w: number) {
-  const N = noise3(Math.floor(r() * 1e6)), v = new THREE.Vector3(), u = new THREE.Vector3(), q = new THREE.Vector3(), cut = -0.5, lumps: G[] = [];
-  for (let m = 0, n = 3 + Math.floor(r() * 4); m < n; m++) {
-    const c = m ? V((r() - 0.5) * 1.4, r() * 0.3, (r() - 0.5) * 0.8) : V(0, 0.08, 0), rad = m ? 0.32 + r() * 0.3 : 0.58, off = r() * 50;
-    const st = V(0.8 + r() * 0.5, 0.65 + r() * 0.35, 0.8 + r() * 0.4); // stretched: not a sphere
+/** A lump of a planned rock (pass 3): centre, radius, stretch, icosahedron detail (unit space, fitted to the piece after). */
+type Lump = { c: THREE.Vector3; rad: number; st?: THREE.Vector3; det?: number };
+function rockGeo1(r: R, l: number, h: number, w: number, plan?: Lump[], cut = -0.5) {
+  const N = noise3(Math.floor(r() * 1e6)), v = new THREE.Vector3(), u = new THREE.Vector3(), q = new THREE.Vector3(), lumps: G[] = [];
+  for (let m = 0, n = plan ? plan.length : 3 + Math.floor(r() * 4); m < n; m++) {
+    const P = plan?.[m], c = P ? P.c : m ? V((r() - 0.5) * 1.4, r() * 0.3, (r() - 0.5) * 0.8) : V(0, 0.08, 0), rad = P ? P.rad : m ? 0.32 + r() * 0.3 : 0.58, off = r() * 50;
+    const st0 = V(0.8 + r() * 0.5, 0.65 + r() * 0.35, 0.8 + r() * 0.4), st = P?.st ?? st0; // stretched: not a sphere
     const faces = Array.from({ length: 7 + Math.floor(r() * 6) }, () => ({ n: V(r() - 0.5, r() * 1.1 - 0.35, r() - 0.5).normalize(), o: 0.5 + r() * 0.3 }));
     const pits = Array.from({ length: 30 + Math.floor(r() * 16) }, (_, i) => ({ d: V(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), w: i < 6 ? 0.16 + r() * 0.12 : 0.05 + r() * 0.08, k: 0.18 + r() * 0.26 }));
-    const g: G = new THREE.IcosahedronGeometry(1, 4);
+    const g: G = new THREE.IcosahedronGeometry(1, P?.det ?? 4);
     g.deleteAttribute('normal'); g.deleteAttribute('uv');
     const p = g.attributes.position, dent = new Float32Array(p.count);
     for (let i = 0; i < p.count; i++) {
@@ -193,6 +195,44 @@ function rockGeo1(r: R, l: number, h: number, w: number) {
     return c;
   });
   return out;
+}
+
+/**
+ * Live rock, R416 pass 3 (?reef1=3): open reef rockwork instead of lumps. Photos (README): aquarium rock is branching,
+ * arched and shelved, with holes through it and caves under ledges (Branching_live_rock_Aquarium_of_the_Pacific.jpg: arms
+ * and an arch). Each piece keeps its footprint (length, height, width, so stored seating and the scape generator's
+ * placement still hold) and picks a form by seed: an arch on two legs, a shelf overhanging a cave, a branching piece with
+ * arms, or the pass-2 boulder. Built from the same knobbly lumps (pass 1/2 surface and colour); smaller lumps at detail 3
+ * keep the vertex count near the boulder's.
+ */
+function rockGeo3(r: R, l: number, h: number, w: number) {
+  const f = r(), J = (k: number) => (r() - 0.5) * k;
+  if (Math.min(l, w) < 55 || f < 0.15) return rockGeo1(r, l, h, w); // pebbles and some boulders stay boulders
+  const plan: Lump[] = [];
+  if (f < 0.45) { // arch: two feet and a bridge, open underneath
+    const n = 8, span = 0.62, top = 0.7 + r() * 0.2, bow = J(0.5);
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, end = Math.abs(t - 0.5) * 2;
+      plan.push({ c: V(-span + 2 * span * t, top * Math.sin(Math.PI * t) ** 0.8 + 0.05, bow * Math.sin(Math.PI * t) + J(0.12)), rad: 0.2 + 0.12 * end ** 2 + J(0.04), det: end > 0.8 ? 4 : 3 });
+    }
+    return rockGeo1(r, l, h, w, plan, -0.18);
+  }
+  if (f < 0.75) { // shelf: a flat ledge over a smaller base, overhanging a cave on one side
+    const side = r() < 0.5 ? 1 : -1;
+    // base and neck overlap the ledge (lumps shrink up to ~40 % under the relief and broken faces, so they overlap generously)
+    plan.push({ c: V(-0.3 * side, 0.05, 0), rad: 0.38, st: V(1, 1.2, 1), det: 4 }, { c: V(-0.22 * side, 0.36, J(0.2)), rad: 0.3, det: 3 });
+    for (let i = 0; i < 4; i++) plan.push({ c: V((-0.3 + 0.26 * i) * side, 0.56 - 0.04 * i + J(0.05), J(0.3)), rad: 0.32 + J(0.04), st: V(1.2, 0.55, 1.15), det: 3 });
+    return rockGeo1(r, l, h, w, plan, -0.32);
+  }
+  // branching: a base with two or three arms reaching out and up
+  plan.push({ c: V(0, 0.05, 0), rad: 0.4, st: V(1, 0.8, 1), det: 4 });
+  const arms = 2 + (r() < 0.5 ? 1 : 0), a0 = r() * 6.28;
+  for (let k = 0; k < arms; k++) {
+    const a = a0 + k * 6.28 / arms + J(0.6), el = 0.35 + r() * 0.45, d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el) * 0.6);
+    // lumps every 0.13 at radius 0.21 down to 0.15: they overlap even shaved to half (broken faces), so the arm stays whole
+    for (let j = 1; j <= 5; j++) plan.push({ c: d.clone().multiplyScalar(0.13 * j + 0.12).add(V(J(0.04), J(0.03) + 0.05, J(0.04))), rad: 0.225 - 0.015 * j, det: 2 + (j < 2 ? 1 : 0) });
+  }
+  return rockGeo1(r, l, h, w, plan, -0.3);
 }
 
 // ---------- Branching (Acropora) ----------
@@ -671,7 +711,7 @@ function fit(g: G, s: number) {
 /** The shape of a reef piece (unlit colours + aGrit), base on y = 0. */
 export function reefShape(variant: string, seed: number, size: number): G {
   const r = rng(seed * 23 + 9);
-  if (variant === 'liverock') { const [l, h, w] = stoneDims(variant, seed, size); return part(rockGeo(r, l, h, w), rockKind(), seed); }
+  if (variant === 'liverock') { const [l, h, w] = stoneDims(variant, seed, size); return part(REEF1.v3 ? rockGeo3(r, l, h, w) : rockGeo(r, l, h, w), rockKind(), seed); }
   if (variant === 'acropora') return branching(r, size);
   if (variant === 'montipora') return plate(r, size);
   if (variant === 'mushroom') return mushroom(r, size);
