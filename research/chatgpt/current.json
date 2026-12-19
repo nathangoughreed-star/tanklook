@@ -2005,13 +2005,13 @@
       "objective": "OBJ-articulation"
     },
     "R409": {
-      "next": "claude",
-      "state": "executing",
+      "next": "none",
+      "state": "finished",
       "stage": "approved",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-18T20:33:12Z",
-      "action": "Royal gramma LIVE: landed as 15e4c82d4 on main (royalgramma in src/data/behaviorLive.json, approved 2026-12-17); off switch is ?bhsp=none. Owner answer D-20261217194031-t1pn7x applied. Next: watchman goby pilot (capacity-gated, no shrimp-dug mound).",
+      "verified": "2026-12-19T03:27:46Z",
+      "action": "Royal gramma live by default (15e4c82d4); ?bhsp=none is the off switch; owner claim done",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
       "objective": "OBJ-behavior"
     },
