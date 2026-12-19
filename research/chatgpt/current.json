@@ -2046,7 +2046,7 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-19T01:38:51Z",
+      "verified": "2026-12-19T01:39:52Z",
       "decision": "optional",
       "action": "Failed entries failed/...1cc3aecc8 and failed/...34e66d448 SUPERSEDED, replaced by ready/worktree-agent-a68442647c410f1f5-bf710625b (compatrisk typing fixed; survey v4 table retabled for B07, moved by R413). After it is live: verify, then acceptance ticket with the 5 pictures and earlier asks. Ticket R413 stays open.",
       "evidence": [
@@ -2055,9 +2055,9 @@
         "research/programs/R413-dimorphism-research.md"
       ],
       "waitsFor": [
-        "landed:ready/worktree-agent-a68442647c410f1f5-bf710625b",
         "ticket:R413"
-      ]
+      ],
+      "note": "R413 implementation entry withheld (not landed): it regenerates research/calib/tables/v4.json so calibtablesv4 B07 passes; that golden change waits for Nathan's R413 ticket (accept the table as basis). Backup: local branch c46-r413-backup (commit bf710625b); requeue after acceptance."
     },
     "R412": {
       "next": "claude",
