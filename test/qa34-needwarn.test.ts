@@ -82,7 +82,7 @@ describe('part 3: ?needwarn flag', () => {
     const S = betta(); flags({ __needWarn: false });
     const sm = summaryOf(S, 'in'); expect(sm.worst).toBe('problem');
     expect(JSON.stringify(sm)).not.toContain('"need"');
-    expect(habitatView(S, 'in').pill.word).toBe('Problem');
+    expect(habitatView(S, 'in').pill.word).toMatch(/^Problem( · \d+ not checked)?$/);   // R142: the betta now has NEEDS lines, so the pill may count the unchecked ones
     expect(verdictOf(S, emptyBrief(), { units: 'in' }).gates.some(i => /needs a lid/.test(i.text))).toBe(true);
     expect(titles(S)).not.toContain('Needs not met yet'); expect(titles(S)).toContain('Welfare and physical limits');
     delete g.window; expect(JSON.stringify(summaryOf(S, 'in'))).not.toBe(JSON.stringify(sm));   // no override at all = ON now (QA35)

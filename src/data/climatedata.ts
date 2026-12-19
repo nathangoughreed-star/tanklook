@@ -137,6 +137,9 @@ export const WATER: Record<string, { ok: R; tol: R; est?: true }> = {
   cpo: { ok: [18,26], tol: [15,28] }, cajundwarf: { ok: [18,24], tol: [15,28] },
   rswcrayfish: { ok: [18,28], tol: [10,30] }, redclaw: { ok: [23,28], tol: [18,30] },
   thaicrab: { ok: [22,28], tol: [20,30], est: true }, asellus: { ok: [16,24], tol: [4,28], est: true },
+  comet: { ok: [18,22], tol: [15.6,26.7], est: true }, // R142: the existing care.ts range kept; Fishkeeping World states 50-75 F (10-24 C) overall, a wider low end and a lower top than the app (a conflict left for review, research/r142-onboarding-backfill.md)
+  discus: { ok: [26,30], tol: [26,30] }, // R142: Seriously Fish states 26-30 C (79-86 F) and a steady temperature; the same as care.ts
+  neon: { ok: [21,25], tol: [20,26], est: true }, // R142: Seriously Fish states 21-25 C (70-77 F) as one range; ok uses it. tol [20,26] is the existing care.ts tolerance and is not stated by Seriously Fish. (tol kept from care.ts, not a source figure: est)
 };
 export const AIRDATA: Record<string, { c: R; tol: R; rh?: R; rhTol?: R; warm?: R; night?: R; est?: true }> = {
   dartfrog: { c: [21,26], tol: [18,27], rh: [80,100], rhTol: [60,100], night: [18,21] },
