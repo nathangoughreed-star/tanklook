@@ -106,7 +106,8 @@ describe('VF-C ground and contact', () => {
     S.items = S.items.filter(i => i.id === 31); // 31 mm across, 15 mm tall, at the front
     const b = build(S), m = blob(b.scene)!, g = m.geometry; g.computeBoundingBox();
     const box = g.boundingBox!.getSize(new THREE.Vector3());
-    expect(Math.max(box.x, box.z)).toBeLessThan(70); // the grid (the fade's full reach): was 87 mm (3.4 in) for this 31 mm pebble
+    // pass-3 reef rock (boxier) fits 71.7 mm; was 70; 87 mm was rejected (R416, C46 review 2026-12-19)
+    expect(Math.max(box.x, box.z)).toBeLessThan(72); // the grid (the fade's full reach): was 87 mm (3.4 in) for this 31 mm pebble
     const col = g.attributes.color.array as Float32Array;
     expect(Math.max(...col)).toBeLessThan(0.08); // linear; the big rocks reach about 0.25
     expect(contacts(b.scene).filter(o => (o as THREE.InstancedMesh).isInstancedMesh)).toHaveLength(0);
