@@ -2113,13 +2113,13 @@
     },
     "R416": {
       "next": "nathan",
-      "action": "Nathan's verdict on the ?reef1=1 reef look",
+      "action": "Nathan's verdict on pass 2 (ticket R416)",
       "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "verified": "2026-12-19T03:56:22Z",
+      "verified": "2026-12-19T04:18:25Z",
       "decision": "blocking",
-      "question": "Approve the ?reef1=1 reef look as default, iterate (per-pixel coralline shader; salt-tank exposure), or reject? Pictures: research/screens/R416/sheet-tank.jpg, sheet-items.jpg"
+      "question": "Approve pass 2 (?reef1=2 + reef exposure) as the default, or iterate? Dashboard ticket R416 with sheets"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
