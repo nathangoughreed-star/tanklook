@@ -349,3 +349,4 @@
 2026-12-19T04:17:53Z run=50440648427 result=green entries=1 landed=9bd0ea96d wall_s=1048 oldest_entry_age_s=0 attempts=0
 2026-12-19T04:30:07Z run=50442451979 result=red-2 entries=2 wall_s=685
 2026-12-19T04:41:42Z run=50443597838 result=red-1 entries=1 wall_s=644
+2026-12-19T04:56:50Z run=50444681857 result=red-1 entries=1 wall_s=819
