@@ -1,0 +1,191 @@
+[
+ {
+  "id": "g20L-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-sand",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-sand.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-g3",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g3.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-g5",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-g8",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g8.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-g12",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g12.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g20L-aa",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-none.json",
+  "q": "?x=2",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-sand",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-sand.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-g3",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g3.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-g5",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-g8",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g8.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-g12",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g12.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g60-aa",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-none.json",
+  "q": "?x=2",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-sand",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-sand.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-g3",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-g3.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-g5",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-g8",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-g8.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-g12",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-g12.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ },
+ {
+  "id": "g125-aa",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g125-none.json",
+  "q": "?x=2",
+  "mode": "orbit",
+  "adaptive": false,
+  "pre": "(() => { const v = __gb.viewer; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, meshes = 0; for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { inst += o.count; instTris += o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } if (o.isMesh) meshes++; }); return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? null, meshes, instances: inst, instancedTris: Math.round(instTris), pixelRatio: v.renderer.getPixelRatio() }; })()"
+ }
+]

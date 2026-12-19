@@ -19,3 +19,4 @@ Closed 2026-12-17 (CST morning). Done: P0, P1, P2, P3 inventory plus fishu and g
 - Window 2 END 2026-12-17T23:41Z: quiet reached after 48 min; T5, T6, T4 run, T3 failed twice (launcher), results in W2.md. Hold released by one message each to Coordinator 9 and the SWP/QA coordinator; no benchmark process left (stale T3 headless Edge trees killed by profile name).
 
 ## Window 3 (2026-12-19): reopened by the campaign lane on C46's instruction after the weekly reset; told (one message each): Coordinator 9 (local_b418d1a5), SWP/QA coordinator of record local_60037566 (verified on Control Center HANDOFF line 12). Stop rules unchanged (5-hour 85 %, weekly 95 %); usage at open: weekly 2 %, 5-hour 4 %.
+- Window 3 END 2026-12-19T~10:30Z: stages a (T3, P5 Arc), b (P5 NVIDIA), c (E2.0 probe) done; no benchmark process left; hold released by one message each to Coordinator 9 and SWP/QA coordinator local_60037566. Usage at end: weekly 2 %, 5-hour 0 %.

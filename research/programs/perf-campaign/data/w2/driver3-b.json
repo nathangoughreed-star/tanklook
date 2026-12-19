@@ -1,0 +1,21 @@
+{
+ "stage": "b",
+ "steps": [
+  {
+   "name": "p5-nv",
+   "exit": 0,
+   "sec": 6066,
+   "tail": "2026-12-19T08:11:38.619Z start p5 cdec6cc18 reps 4\n2026-12-19T09:52:11.069Z p5 done exit 0\n"
+  },
+  {
+   "name": "p5-nv-analyze",
+   "exit": 0,
+   "sec": 0,
+   "tail": " 1.36 [1.041, 1.679] | resolved | 4.525 | 175.488 | 7.875 |\n| none | 29598 | 88 | 74 | 1.482 |  | control | 3.2 | 235.995 | 4.736 |\n| sand | 46640 | 88 | 77 | 2.018 | 0.537 [-0.353, 1.426] | unresolved | 3.725 | 215.488 | 5.49 |\n\nA/A GPU p50 delta 0.366 [-0.199, 0.931] (resolution +-0.565 ms, n=4)\n\n"
+  }
+ ],
+ "start": "2026-12-19T08:11:08.257Z",
+ "sha": "cdec6cc18414ece1dbd5463e0bdff9b0b7384b42",
+ "end": "2026-12-19T09:52:14.244Z",
+ "result": "DONE"
+}

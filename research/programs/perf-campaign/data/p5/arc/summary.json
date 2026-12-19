@@ -1,0 +1,482 @@
+{
+ "fails": [],
+ "out": {
+  "g125": {
+   "aa": {
+    "n": 4,
+    "mean": -0.139,
+    "half": 0.362,
+    "lo": -0.501,
+    "hi": 0.223
+   },
+   "arms": {
+    "aa": {
+     "level": 2.495,
+     "delta": {
+      "n": 4,
+      "mean": -0.139,
+      "half": 0.362,
+      "lo": -0.501,
+      "hi": 0.223
+     },
+     "verdict": "A/A",
+     "pre": {
+      "calls": 69,
+      "triangles": 25950,
+      "geometries": 63,
+      "textures": 9,
+      "programs": 41,
+      "meshes": 55,
+      "instances": 116,
+      "instancedTris": 3712,
+      "pixelRatio": 1
+     }
+    },
+    "g12": {
+     "level": 7.587,
+     "delta": {
+      "n": 4,
+      "mean": 4.953,
+      "half": 0.168,
+      "lo": 4.785,
+      "hi": 5.122
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 92,
+      "triangles": 1177576,
+      "geometries": 86,
+      "textures": 11,
+      "programs": 49,
+      "meshes": 78,
+      "instances": 14129,
+      "instancedTris": 1124752,
+      "pixelRatio": 1
+     }
+    },
+    "g3": {
+     "level": 49.965,
+     "delta": {
+      "n": 4,
+      "mean": 47.331,
+      "half": 3.57,
+      "lo": 43.762,
+      "hi": 50.901
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 106,
+      "triangles": 9234928,
+      "geometries": 90,
+      "textures": 12,
+      "programs": 51,
+      "meshes": 92,
+      "instances": 114841,
+      "instancedTris": 9181624,
+      "pixelRatio": 1
+     }
+    },
+    "g5": {
+     "level": 24.332,
+     "delta": {
+      "n": 4,
+      "mean": 21.698,
+      "half": 1.704,
+      "lo": 19.995,
+      "hi": 23.402
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 106,
+      "triangles": 4890528,
+      "geometries": 90,
+      "textures": 12,
+      "programs": 51,
+      "meshes": 92,
+      "instances": 60536,
+      "instancedTris": 4837224,
+      "pixelRatio": 1
+     }
+    },
+    "g8": {
+     "level": 8.663,
+     "delta": {
+      "n": 4,
+      "mean": 6.029,
+      "half": 0.237,
+      "lo": 5.792,
+      "hi": 6.266
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 92,
+      "triangles": 1448696,
+      "geometries": 86,
+      "textures": 11,
+      "programs": 49,
+      "meshes": 78,
+      "instances": 17518,
+      "instancedTris": 1395872,
+      "pixelRatio": 1
+     }
+    },
+    "none": {
+     "level": 2.634,
+     "delta": null,
+     "verdict": "control",
+     "pre": {
+      "calls": 69,
+      "triangles": 25950,
+      "geometries": 63,
+      "textures": 9,
+      "programs": 41,
+      "meshes": 55,
+      "instances": 116,
+      "instancedTris": 3712,
+      "pixelRatio": 1
+     }
+    },
+    "sand": {
+     "level": 2.712,
+     "delta": {
+      "n": 4,
+      "mean": 0.078,
+      "half": 0.392,
+      "lo": -0.314,
+      "hi": 0.47
+     },
+     "verdict": "unresolved",
+     "pre": {
+      "calls": 72,
+      "triangles": 57016,
+      "geometries": 66,
+      "textures": 10,
+      "programs": 45,
+      "meshes": 58,
+      "instances": 116,
+      "instancedTris": 3712,
+      "pixelRatio": 1
+     }
+    }
+   }
+  },
+  "g20L": {
+   "aa": {
+    "n": 4,
+    "mean": -0.041,
+    "half": 0.134,
+    "lo": -0.175,
+    "hi": 0.092
+   },
+   "arms": {
+    "aa": {
+     "level": 1.203,
+     "delta": {
+      "n": 4,
+      "mean": -0.041,
+      "half": 0.134,
+      "lo": -0.175,
+      "hi": 0.092
+     },
+     "verdict": "A/A",
+     "pre": {
+      "calls": 76,
+      "triangles": 13942,
+      "geometries": 70,
+      "textures": 8,
+      "programs": 23,
+      "meshes": 82,
+      "instances": 54,
+      "instancedTris": 1728,
+      "pixelRatio": 1
+     }
+    },
+    "g12": {
+     "level": 2.603,
+     "delta": {
+      "n": 4,
+      "mean": 1.359,
+      "half": 0.105,
+      "lo": 1.254,
+      "hi": 1.464
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 99,
+      "triangles": 357308,
+      "geometries": 93,
+      "textures": 10,
+      "programs": 27,
+      "meshes": 105,
+      "instances": 4261,
+      "instancedTris": 338288,
+      "pixelRatio": 1
+     }
+    },
+    "g3": {
+     "level": 13.461,
+     "delta": {
+      "n": 4,
+      "mean": 12.217,
+      "half": 0.093,
+      "lo": 12.124,
+      "hi": 12.311
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 113,
+      "triangles": 5592380,
+      "geometries": 97,
+      "textures": 10,
+      "programs": 28,
+      "meshes": 119,
+      "instances": 69702,
+      "instancedTris": 5573360,
+      "pixelRatio": 1
+     }
+    },
+    "g5": {
+     "level": 8.53,
+     "delta": {
+      "n": 4,
+      "mean": 7.285,
+      "half": 0.109,
+      "lo": 7.176,
+      "hi": 7.395
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 113,
+      "triangles": 3049900,
+      "geometries": 97,
+      "textures": 10,
+      "programs": 28,
+      "meshes": 119,
+      "instances": 37921,
+      "instancedTris": 3030880,
+      "pixelRatio": 1
+     }
+    },
+    "g8": {
+     "level": 2.806,
+     "delta": {
+      "n": 4,
+      "mean": 1.562,
+      "half": 0.123,
+      "lo": 1.439,
+      "hi": 1.685
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 99,
+      "triangles": 437068,
+      "geometries": 93,
+      "textures": 10,
+      "programs": 27,
+      "meshes": 105,
+      "instances": 5258,
+      "instancedTris": 418048,
+      "pixelRatio": 1
+     }
+    },
+    "none": {
+     "level": 1.244,
+     "delta": null,
+     "verdict": "control",
+     "pre": {
+      "calls": 76,
+      "triangles": 13942,
+      "geometries": 70,
+      "textures": 8,
+      "programs": 23,
+      "meshes": 82,
+      "instances": 54,
+      "instancedTris": 1728,
+      "pixelRatio": 1
+     }
+    },
+    "sand": {
+     "level": 1.509,
+     "delta": {
+      "n": 4,
+      "mean": 0.265,
+      "half": 0.107,
+      "lo": 0.158,
+      "hi": 0.372
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 79,
+      "triangles": 20748,
+      "geometries": 73,
+      "textures": 9,
+      "programs": 25,
+      "meshes": 85,
+      "instances": 54,
+      "instancedTris": 1728,
+      "pixelRatio": 1
+     }
+    }
+   }
+  },
+  "g60": {
+   "aa": {
+    "n": 4,
+    "mean": 0.145,
+    "half": 0.265,
+    "lo": -0.121,
+    "hi": 0.41
+   },
+   "arms": {
+    "aa": {
+     "level": 2.607,
+     "delta": {
+      "n": 4,
+      "mean": 0.145,
+      "half": 0.265,
+      "lo": -0.121,
+      "hi": 0.41
+     },
+     "verdict": "A/A",
+     "pre": {
+      "calls": 74,
+      "triangles": 29598,
+      "geometries": 68,
+      "textures": 9,
+      "programs": 43,
+      "meshes": 66,
+      "instances": 88,
+      "instancedTris": 2816,
+      "pixelRatio": 1
+     }
+    },
+    "g12": {
+     "level": 5.499,
+     "delta": {
+      "n": 4,
+      "mean": 3.037,
+      "half": 0.363,
+      "lo": 2.674,
+      "hi": 3.4
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 97,
+      "triangles": 610368,
+      "geometries": 91,
+      "textures": 11,
+      "programs": 51,
+      "meshes": 89,
+      "instances": 7139,
+      "instancedTris": 566896,
+      "pixelRatio": 1
+     }
+    },
+    "g3": {
+     "level": 35.187,
+     "delta": {
+      "n": 4,
+      "mean": 32.725,
+      "half": 4.582,
+      "lo": 28.143,
+      "hi": 37.307
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 111,
+      "triangles": 6920640,
+      "geometries": 95,
+      "textures": 12,
+      "programs": 53,
+      "meshes": 103,
+      "instances": 86015,
+      "instancedTris": 6876816,
+      "pixelRatio": 1
+     }
+    },
+    "g5": {
+     "level": 20.917,
+     "delta": {
+      "n": 4,
+      "mean": 18.455,
+      "half": 0.456,
+      "lo": 17.999,
+      "hi": 18.911
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 111,
+      "triangles": 4052560,
+      "geometries": 95,
+      "textures": 12,
+      "programs": 53,
+      "meshes": 103,
+      "instances": 50164,
+      "instancedTris": 4008736,
+      "pixelRatio": 1
+     }
+    },
+    "g8": {
+     "level": 6.164,
+     "delta": {
+      "n": 4,
+      "mean": 3.702,
+      "half": 0.372,
+      "lo": 3.33,
+      "hi": 4.074
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 97,
+      "triangles": 744528,
+      "geometries": 91,
+      "textures": 11,
+      "programs": 51,
+      "meshes": 89,
+      "instances": 8816,
+      "instancedTris": 701056,
+      "pixelRatio": 1
+     }
+    },
+    "none": {
+     "level": 2.462,
+     "delta": null,
+     "verdict": "control",
+     "pre": {
+      "calls": 74,
+      "triangles": 29598,
+      "geometries": 68,
+      "textures": 9,
+      "programs": 43,
+      "meshes": 66,
+      "instances": 88,
+      "instancedTris": 2816,
+      "pixelRatio": 1
+     }
+    },
+    "sand": {
+     "level": 3.123,
+     "delta": {
+      "n": 4,
+      "mean": 0.661,
+      "half": 0.406,
+      "lo": 0.255,
+      "hi": 1.067
+     },
+     "verdict": "resolved",
+     "pre": {
+      "calls": 77,
+      "triangles": 46640,
+      "geometries": 71,
+      "textures": 10,
+      "programs": 47,
+      "meshes": 69,
+      "instances": 88,
+      "instancedTris": 2816,
+      "pixelRatio": 1
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "stage": "a",
+ "steps": [
+  {
+   "name": "quiet-watch",
+   "exit": 0,
+   "sec": 4818,
+   "tail": ""
+  },
+  {
+   "name": "build",
+   "exit": 0,
+   "sec": 6,
+   "tail": " To find their cost, profile the build with `node --cpu-prof`:\n  - plugin vite:asset load (26 calls)\n  - plugin vite:build-html transform (2 calls)\n  - plugin vite:worker-import-meta-url transform (2 calls)\nSee https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.\n\u001b[39m\n"
+  },
+  {
+   "name": "t3",
+   "exit": 0,
+   "sec": 302,
+   "tail": "tures\":173,\"programs\":68,\"activeGeometries\":433,\"activeMaterialTextures\":66,\"activeGeometryBytes\":94624806,\"drawCalls\":724,\"triangles\":3814481,\"worker\":{\"queued\":0,\"busy\":false,\"inFlight\":[],\"worker\":false,\"uploads\":0},\"history\":0}\nReport: research/programs/perf-campaign/data/w2/t3-retention-b.json\n"
+  },
+  {
+   "name": "p5-arc",
+   "exit": 0,
+   "sec": 4904,
+   "tail": "2026-12-19T06:49:48.075Z start p5 cdec6cc18 reps 4\n2026-12-19T08:10:59.083Z p5 done exit 0\n"
+  },
+  {
+   "name": "p5-arc-analyze",
+   "exit": 0,
+   "sec": 0,
+   "tail": "4 | 3.702 [3.33, 4.074] | resolved | 3.35 | 155.373 | 6.857 |\n| none | 29598 | 88 | 74 | 2.462 |  | control | 3.025 | 256.935 | 2.799 |\n| sand | 46640 | 88 | 77 | 3.123 | 0.661 [0.255, 1.067] | resolved | 3.65 | 208.775 | 3.625 |\n\nA/A GPU p50 delta 0.145 [-0.121, 0.41] (resolution +-0.265 ms, n=4)\n\n"
+  }
+ ],
+ "start": "2026-12-19T05:23:35.655Z",
+ "sha": "cdec6cc18414ece1dbd5463e0bdff9b0b7384b42",
+ "end": "2026-12-19T08:11:02.235Z",
+ "result": "DONE"
+}
