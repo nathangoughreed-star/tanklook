@@ -2046,16 +2046,16 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-19T01:19:55Z",
+      "verified": "2026-12-19T01:38:51Z",
       "decision": "optional",
-      "action": "Failed queue entry failed/worktree-agent-a68442647c410f1f5-1cc3aecc8 SUPERSEDED, replaced by ready/worktree-agent-a68442647c410f1f5-34e66d448 (compatrisk test fixed: pair named established, no bound loosened). After it is live: verify, then acceptance ticket with the 5 pictures and the asks listed before. Ticket R413 (accept table as basis) stays open on Nathan's board.",
+      "action": "Failed entries failed/...1cc3aecc8 and failed/...34e66d448 SUPERSEDED, replaced by ready/worktree-agent-a68442647c410f1f5-bf710625b (compatrisk typing fixed; survey v4 table retabled for B07, moved by R413). After it is live: verify, then acceptance ticket with the 5 pictures and earlier asks. Ticket R413 stays open.",
       "evidence": [
         "research/decisions.md 12-17",
         "research/programs/sex-differentiation-audit-2026-12-17.md",
         "research/programs/R413-dimorphism-research.md"
       ],
       "waitsFor": [
-        "landed:ready/worktree-agent-a68442647c410f1f5-34e66d448",
+        "landed:ready/worktree-agent-a68442647c410f1f5-bf710625b",
         "ticket:R413"
       ]
     },
