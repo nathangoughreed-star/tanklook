@@ -345,19 +345,21 @@
     },
     "R145": {
       "stage": "approved",
-      "next": "none",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-19T04:03:23Z",
+      "verified": "2026-12-19T04:11:47Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
+      "note": "Proposed as session card task_63e02ab0 (2026-12-19); app refuses session starts from automated notices",
       "action": "R145 lane (Opus, 12-18): research roster species added since 11-24, surface trip for clingers (pleco/oto) and herps (ADF/axolotl/newt) behind ?bhgulp",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R145-start"
       ],
-      "priority": 7
+      "priority": 7,
+      "decision": "blocking",
+      "question": "Start the R145 chat card (ticket R145-start)"
     },
     "R148": {
       "stage": "live",
