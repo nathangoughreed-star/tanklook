@@ -201,19 +201,23 @@
     },
     "R142": {
       "stage": "approved",
-      "next": "none",
-      "state": "executing",
-      "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-19T03:30:43Z",
+      "next": "nathan",
+      "state": "nathan-decision",
+      "blocker": null,
+      "verified": "2026-12-19T04:06:37Z",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "research/r142-onboarding-backfill.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "R142 lane (Opus, 12-18): backfilling older-species onboarding gaps in batches",
+      "action": "3 queue entries (r142-backfill-464ac8-42ca43b8a, -756dcf770, -12f995fbf; the last carries batch 2 with the matrix baseline): needs 74->0, substrate 18->0, social 3->0, climate 4->1, group-length 23->3; conflicts 65 checked, 2 changed, 63 kept; left: footprint 17, behaviour 40, space-factor 31, art rows",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
-      "priority": 6
+      "priority": 6,
+      "decision": "optional",
+      "question": "R142-Q2: keep the 4 judgement calls from the conflict check (adf ok 3 overrides his 10-20 bands; schooling counts below SF; clown loach juvenile size; oscar note 75 vs 143 gal)?",
+      "recommendation": "keep all four"
     },
     "R7": {
       "stage": "closed",
@@ -341,19 +345,21 @@
     },
     "R145": {
       "stage": "approved",
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-18T18:19:22Z",
+      "verified": "2026-12-19T04:19:46Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
-      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it",
+      "note": "Proposed as session card task_63e02ab0 (2026-12-19); app refuses session starts from automated notices",
+      "action": "Round 2 queued (ready/infallible-proskuriakova-521368-c6d7d403c): clinger air-gulp trip (pleco/bristlenose/oto) + paradise fish behind ?bhgulp; research/r145-air-gulping.md; board ticket R145: approve as default or iterate",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R145-start"
       ],
-      "priority": 7
+      "priority": 7,
+      "decision": "blocking",
+      "question": "Start the R145 chat card (ticket R145-start)"
     },
     "R148": {
       "stage": "live",
@@ -1242,19 +1248,22 @@
       "blocker": null
     },
     "R210": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "approved",
       "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
       "blocker": "priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:19:54Z",
+      "verified": "2026-12-19T04:26:08Z",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R210-start"
       ],
-      "priority": 8
+      "priority": 8,
+      "decision": "blocking",
+      "question": "Start the R210 chat card (ticket R210-start)",
+      "note": "Proposed as a session card 2026-12-19; app refuses session starts from automated notices"
     },
     "R180": {
       "next": "nathan",
@@ -1273,14 +1282,14 @@
     },
     "R273": {
       "next": "none",
-      "state": "executing",
+      "state": "dependency",
       "stage": "approved",
-      "action": "Lane R273 (Opus): port 65a661d85 contact diagnostic, add minimum-contact-area rule for rocks",
+      "action": "queued ready/r273-rocks-9a70d7-ee54dbd62 (65a661d85 port + minimum-contact nest rule); waits for the merge train, then verify live",
       "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-19T03:30:39Z",
+      "verified": "2026-12-19T03:41:34Z",
       "waitsFor": [
         "capacity:lanes:yourarium",
         "after:2026-12-19T04:00Z"
@@ -1592,14 +1601,14 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
-      "verified": "2026-12-18T18:23:52Z",
+      "verified": "2026-12-19T04:21:59Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
-      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption). GAP from R145 (2026-12-18): kuhli has no air drive in src/behavior/species.json (no mind.airPerHour), so under ?bh it never goes up for air, while the default swim sim gulps it (GULP kuhli 1.5/h, night x1.5). When kuhli is folded or goes live on the behavior system, add airPerHour 1.5 (research/air-gulping.md). The R145 clinger trip (render/clingGulp.ts) already covers bristlenose and oto under ?bh.",
       "blocker": "capacity: one lane at a time; weekly allowance 80% used",
       "waitsFor": [
         "capacity:lanes:yourarium",
@@ -1978,12 +1987,12 @@
       "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
-      "next": "none",
-      "state": "executing",
+      "next": "claude",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
       "blocker": "quiet bench window; weekly allowance 80% used",
-      "verified": "2026-12-19T03:33:01Z",
+      "verified": "2026-12-19T03:41:41Z",
       "action": "Lane R407: preparing S2 (instance vs resolution) plan and S3 owner GPU-hint probe, harness only",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance",
@@ -2104,6 +2113,16 @@
       "verified": "2026-12-17T19:55:00Z",
       "objective": "OBJ-behavior",
       "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
+    },
+    "R416": {
+      "next": "nathan",
+      "action": "Nathan's choice between passes (ticket R416); pass 3 queued",
+      "state": "nathan-decision",
+      "stage": "proposed",
+      "blocker": null,
+      "verified": "2026-12-19T04:38:47Z",
+      "decision": "blocking",
+      "question": "Default: pass 3, pass 2, or iterate? Dashboard ticket R416 (sheets before | pass 2 | pass 3 | photos)"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
