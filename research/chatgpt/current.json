@@ -2107,12 +2107,14 @@
       "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
     },
     "R416": {
-      "next": "claude",
-      "action": "Saltwater rock/coral realism: diagnose toy look (before shots + photos), flagged improvements, picture set for Nathan",
-      "state": "executing",
+      "next": "nathan",
+      "action": "Nathan's verdict on the ?reef1=1 reef look",
+      "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "verified": "2026-12-19T03:43:27Z"
+      "verified": "2026-12-19T03:56:22Z",
+      "decision": "blocking",
+      "question": "Approve the ?reef1=1 reef look as default, iterate (per-pixel coralline shader; salt-tank exposure), or reject? Pictures: research/screens/R416/sheet-tank.jpg, sheet-items.jpg"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
