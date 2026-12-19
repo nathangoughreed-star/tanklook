@@ -1598,14 +1598,14 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
-      "verified": "2026-12-18T18:23:52Z",
+      "verified": "2026-12-19T04:21:59Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
-      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption). GAP from R145 (2026-12-18): kuhli has no air drive in src/behavior/species.json (no mind.airPerHour), so under ?bh it never goes up for air, while the default swim sim gulps it (GULP kuhli 1.5/h, night x1.5). When kuhli is folded or goes live on the behavior system, add airPerHour 1.5 (research/air-gulping.md). The R145 clinger trip (render/clingGulp.ts) already covers bristlenose and oto under ?bh.",
       "blocker": "capacity: one lane at a time; weekly allowance 80% used",
       "waitsFor": [
         "capacity:lanes:yourarium",
