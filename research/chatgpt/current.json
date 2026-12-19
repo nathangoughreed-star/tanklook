@@ -2045,13 +2045,17 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-17T17:00:00Z",
+      "verified": "2026-12-19T01:19:55Z",
       "decision": "optional",
-      "action": "Research table done (R413-dimorphism-research.md). Nathan rule decided 12-17; implementation lane finished and queued ready/worktree-agent-a68442647c410f1f5-1cc3aecc8 (not live at 12-17 17:00Z; full suite first run by the queue). After it is live: verify, then acceptance ticket with the 5 pictures (animals panel, CPD female with Sex buttons, convict stored female, angel, guppy) and these asks: sold-by-sex calls for neonrainbow, clownkilli, chacogoldenknee and 9 herps; greenanolebrown female gap (R397); saved-female look shift for peacockgudgeon, yellowlab, convict, peapuffer (convict female 3.9 to 5.9 in). Ticket R413 (accept table as basis) stays open.",
+      "action": "Failed queue entry failed/worktree-agent-a68442647c410f1f5-1cc3aecc8 SUPERSEDED, replaced by ready/worktree-agent-a68442647c410f1f5-34e66d448 (compatrisk test fixed: pair named established, no bound loosened). After it is live: verify, then acceptance ticket with the 5 pictures and the asks listed before. Ticket R413 (accept table as basis) stays open on Nathan's board.",
       "evidence": [
         "research/decisions.md 12-17",
         "research/programs/sex-differentiation-audit-2026-12-17.md",
         "research/programs/R413-dimorphism-research.md"
+      ],
+      "waitsFor": [
+        "landed:ready/worktree-agent-a68442647c410f1f5-34e66d448",
+        "ticket:R413"
       ]
     },
     "R412": {
