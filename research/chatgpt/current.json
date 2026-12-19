@@ -201,15 +201,15 @@
     },
     "R142": {
       "stage": "approved",
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-18T18:18:22Z",
+      "verified": "2026-12-19T03:30:43Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)",
+      "action": "R142 lane (Opus, 12-18): backfilling older-species onboarding gaps in batches",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
