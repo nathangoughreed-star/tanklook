@@ -1,0 +1,40 @@
+{
+ "q": "",
+ "size": [
+  1280,
+  800
+ ],
+ "seed": 7,
+ "cost": {
+  "liverock": {
+   "tris": 41916,
+   "calls": 106,
+   "itemVerts": 4500,
+   "itemMeshes": 1
+  },
+  "acropora": {
+   "tris": 57076,
+   "calls": 108,
+   "itemVerts": 14299,
+   "itemMeshes": 1
+  },
+  "montipora": {
+   "tris": 41492,
+   "calls": 102,
+   "itemVerts": 2240,
+   "itemMeshes": 1
+  },
+  "mushroom": {
+   "tris": 48104,
+   "calls": 102,
+   "itemVerts": 33012,
+   "itemMeshes": 1
+  },
+  "leather": {
+   "tris": 38540,
+   "calls": 102,
+   "itemVerts": 746,
+   "itemMeshes": 1
+  }
+ }
+}
