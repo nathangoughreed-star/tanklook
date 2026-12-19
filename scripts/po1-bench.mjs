@@ -7,6 +7,8 @@
 //   CPU submit ms per draw, and (--gpu) GPU ms per draw by timer query (diagnostic only, never summed with CPU).
 // Plan = JSON array of configs: { id, dist, q (query string, e.g. "?fx=-caustics"), scene (path), mode, w, h, dpr, pre (JS run
 //   before warm-up), adaptive (false = governor off: the FIXED-quality comparison) }.
+//   Optional init (JS run once in the seeding step, after localStorage is cleared and before the measured navigation; e.g. the
+//   saved quality level `localStorage.setItem('tanklook.perf', ...)`, read by src/render/perf.ts at load; R407 S2). Absent = unchanged.
 // modes: orbit  camera az moves every rAF (real camera motion through the store, as perf-baseline --orbit)
 //        swim   no camera input: fish swim + plants sway + caustic steps, the loop's own throttled redraws (settled-but-alive)
 //        still  nothing moves, draws are counted for a window (what the loop does when idle)
@@ -105,7 +107,7 @@ async function run(cfg, runIdx, tag) {
     const ev = async (expression, timeout = 600_000) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, timeout }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
     const sceneText = readFileSync(cfg.scene, 'utf8');
     await s('Page.navigate', { url: base });
-    await ev(`localStorage.clear(); localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneText)}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); 1`);
+    await ev(`localStorage.clear(); localStorage.setItem('tanklook.scene', ${JSON.stringify(sceneText)}); localStorage.setItem('tanklook.swim','1'); localStorage.setItem('tanklook.sway','1'); ${cfg.init ? `(${cfg.init});` : ''} 1`);
     for (let attempt = 0; attempt < 5; attempt++) {
       await s('Page.navigate', { url: base + (cfg.q ?? '') });
       for (let i = 0; i < 300; i++) { if (await ev('!!window.__gb && __gb.viewer.renderer.info.render.calls > 0')) break; await sleep(200); }
