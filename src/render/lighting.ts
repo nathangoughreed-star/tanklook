@@ -93,7 +93,7 @@ export const RR_LIGHT = { room: 0.5, spill: 1.4, adapt: 0.45, reach: 1.25, from:
 /** Shared uniforms; set per viewport before each render because Tank A and Tank B have different fixtures. */
 export const LU = {
   uEm: { value: new Float32Array(AQ_MAX * 4) }, uEmN: { value: 0 }, uMode: { value: 0 },
-  uAmb: { value: 0.25 }, uBright: { value: 1 }, uReefK: { value: 1 }, uNorm: { value: 1 }, uBeamM: { value: 1 },
+  uAmb: { value: 0.25 }, uBright: { value: 1 }, uReefK: { value: 1 }, uReefWB: { value: new THREE.Vector3(1, 1, 1) }, uNorm: { value: 1 }, uBeamM: { value: 1 },
   uRef: { value: REF }, uLCol: { value: new THREE.Color(1, 1, 1) },
   uRoomK: { value: 1 }, uSpill: { value: new THREE.Color(1, 1, 1) }, uSpillR: { value: 500 },
   uTankMin: { value: new THREE.Vector3() }, uTankMax: { value: new THREE.Vector3() }, uTankRound: { value: 0 },
@@ -291,9 +291,13 @@ function warmSoon(S: LightScene) {
  * Off by default: the visual-realism default lighting is untouched. Applied to the lit colour of everything in the tank after the light (an earlier exposure is undone by the light's own
  * normalising, so uBright could not do it); the room and the spill are unchanged.
  */
-export const REEFLIGHT = { k: 1 };
+export const REEFLIGHT = { k: 1, wb: [1, 1, 1] as [number, number, number] };
+/** R416 pass 3 white-balance trial, ?reefwb=1 (camera-neutral: the blue cast partly taken back, as hobby photos are
+ *  white-balanced) or ?reefwb=2 (more actinic). Luminance kept; salt tank under 10 000 K and up only; in-tank only. */
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reefwb'); const wb = q === '1' ? [1.1, 1.0, 0.84] : q === '2' ? [0.9, 0.97, 1.22] : null; if (wb) { const y = 0.2126 * wb[0] + 0.7152 * wb[1] + 0.0722 * wb[2]; REEFLIGHT.wb = wb.map(x => x / y) as [number, number, number]; } }
 if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reeflight'); if (q) REEFLIGHT.k = q === '1' ? 0.7 : clamp(+q || 1, 0.4, 1); }
-const reefK = (l: LightSettings, S?: LightScene) => REEFLIGHT.k !== 1 && S?.water.salt && l.kelvin >= 10000 ? REEFLIGHT.k : 1;
+const reefOn = (l: LightSettings, S?: LightScene) => !!S?.water.salt && l.kelvin >= 10000;
+const reefK = (l: LightSettings, S?: LightScene) => REEFLIGHT.k !== 1 && reefOn(l, S) ? REEFLIGHT.k : 1;
 export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams = false, S?: LightScene) {
   // no fixture (Nathan 2026-10-15): mode 2, the tank is lit by the room light alone (a dark room = a dark tank); mode 0
   // (the flat reference key) is only for the fish preview and the review sheet
@@ -317,6 +321,7 @@ export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams 
   const spill = (rr ? RR_LIGHT.spill * (1 - RR_LIGHT.adapt * roomLevel(roomOf(l))) : 0.9 * (1 - 0.75 * roomLevel(roomOf(l)))) * (1 + 0.8 * clamp((up - LAMP_Y) / 400, 0, 1));
   if (on) LU.uSpill.value.setRGB(...lightRGB(l.kelvin, !!S?.water.salt)).multiplyScalar(spill * bright); else LU.uSpill.value.setRGB(0, 0, 0); // no fixture: no light leaves the tank
   LU.uReefK.value = on ? reefK(l, S) : 1;
+  if (on && reefOn(l, S)) LU.uReefWB.value.set(...REEFLIGHT.wb); else LU.uReefWB.value.set(1, 1, 1);
   if (!on) return;
   const E = emitters(T, l, hgt), m = beamExp(l), gain = beamGain(l), ref: LightSettings = { ...l, spacing: 0, cone: 52 };
   E.forEach((e, i) => setVec4(LU.uEm.value, i, e)); LU.uEmN.value = E.length;
@@ -348,7 +353,7 @@ function setLoUniforms(env: LightEnv, scale: number, unit: 'par' | 'lux') {
 
 const AQ_VERT = 'varying vec3 vAqP; varying vec3 vAqN;';
 const AQ_FRAG = `
-uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform float uReefK, uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
+uniform vec4 uEm[${AQ_MAX}]; uniform int uEmN; uniform vec3 uReefWB; uniform float uReefK, uMode, uAmb, uBright, uNorm, uBeamM, uRef, uCard, uSub, uFish, uPane; uniform vec3 uLCol;
 float aqSpec = 0.0;
 uniform float uFxTone, uFxCaus, uFxTime, uFxDepth, uFxLine, uFxHue, uFxRelief, uFxAbs; uniform sampler2D uCausTex; uniform vec4 uCausK; uniform float uCausOff;
 uniform float uKeyDir, uKeyAtt, uKeyComp, uKeySat; uniform vec4 uKeyK;
@@ -647,7 +652,7 @@ function aqPatch(this: THREE.Material, shader: THREE.WebGLProgramParametersWithU
       'if (max(uFish, uFishCard) > 0.5 && uFishCap > 0.5) aqLt /= max(dot(aqLt, vec3(0.2126, 0.7152, 0.0722)), 1.0);\n' +
       '  outgoingLight *= aqLt;\n' + ALGAE_STEP +
       // R416 ?reeflight: in-tank exposure for a salt tank under a cool reef light (1 = off); the room keeps its light
-      'if (uRoomMat < 0.5) outgoingLight *= uReefK;\n' +
+      'if (uRoomMat < 0.5) outgoingLight *= uReefK * uReefWB;\n' +
       'if (uCard > 0.5) { float aqL = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)); outgoingLight = max(mix(vec3(aqL), outgoingLight, 1.35 * (1.0 + uKeySat * (1.0 - uFishCard)) + 0.35 * uPop * uFishCard), 0.0) * (1.0 + 0.2 * uPop * uFishCard); }\n' +
       'float aqM = max(max(outgoingLight.r, outgoingLight.g), outgoingLight.b);\n' +
       // 3D fish body: the card's saturation, then a shoulder instead of the hard clamp (which flattens the form shading

@@ -81,6 +81,28 @@ Pass 2 cost: the same geometry as pass 1. The reef tank is 266,180 triangles and
 (before: 266,536 and 233). One extra branch in the hardscape fragment shader, one uniform in the lit shader. No new
 programs or textures.
 
+## Pass 3 (`?reef1=3`, includes passes 1 and 2), 2026-12-19
+- **Rock forms** (render/coral3d.ts `rockGeo3`): each live-rock piece keeps its footprint (length, height and width, as
+  `test/reef.test.ts` checks), so the scape generator's placement and stored seating still hold. By seed it becomes an arch
+  on two legs (open underneath), a ledge over a base with a cave under the overhang, a branching piece with 2-3 arms, or the
+  pass-2 boulder (and every piece under about 2 in). Photo 2 (Branching_live_rock_Aquarium_of_the_Pacific.jpg) is the
+  reference. The lumps overlap enough to stay one piece even when the broken faces shave them to half.
+- **Seating**: the generator is unchanged (R273's minimum-contact rule lives there, on its own branch; contact, coral-seat
+  and settle tests are green). The app's first-sight drop (keepHardscapeSeated) already drops pieces that now have nothing
+  under them. Under the flag, corals are also re-seated the first time a tank is seen (seatHook.firstSight), because the
+  rock they were seated on changed shape.
+- **Tone step after the light** (render/items.ts `REEFTONE`, only compiled in under the flag): corals get saturation x1.3
+  with a knee at 0.82 (keeps 45 % of the excess), exposure 0.95; live rock exposure 0.92; both darken to 0.68 toward the
+  substrate. This mirrors the plants' PLANT_TONE.
+- **White-balance trial** `?reefwb=1` (camera-neutral: some of the blue cast taken back, as hobby photos are white-balanced)
+  and `?reefwb=2` (more actinic): luminance kept, salt tank under 10,000 K and up, in-tank only. The sheets show `reefwb=1`.
+  The effect is mild.
+- Cost: reef tank 270,600 triangles and 233 draw calls (pass 2: 266,180 / 233; before: 266,536 / 233). Live-rock pieces are
+  6,300-11,000 vertices against 7,500 for the pass-2 boulder (the test caps them under 12,000). No new materials or textures.
+  The tone block runs only for reef pieces' pixels.
+- Sheets: `research/screens/R416/sheet3-*.jpg` (links). With photos: `C:/Users/nreed/Control Center/shots/R416/sheet3-*.jpg`
+  and dashboard ticket R416.
+
 ## Not done / next
 - Still not the plants' level. The rock silhouettes are lumps stacked as islands. Real rockwork is branching and arched
   (photo 2), and that needs new shapes and placement, not surface work. The corals have no tone block of their own yet.
