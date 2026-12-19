@@ -1,0 +1,46 @@
+{
+ "q": "reef1=2&reeflight=0.6",
+ "size": [
+  1280,
+  800
+ ],
+ "seed": 7,
+ "cost": {
+  "tank-reef": {
+   "tris": 266180,
+   "calls": 233,
+   "itemVerts": 294800,
+   "itemMeshes": 35
+  },
+  "liverock": {
+   "tris": 42856,
+   "calls": 106,
+   "itemVerts": 7500,
+   "itemMeshes": 1
+  },
+  "acropora": {
+   "tris": 53040,
+   "calls": 105,
+   "itemVerts": 10591,
+   "itemMeshes": 1
+  },
+  "montipora": {
+   "tris": 42548,
+   "calls": 102,
+   "itemVerts": 2770,
+   "itemMeshes": 1
+  },
+  "mushroom": {
+   "tris": 50160,
+   "calls": 102,
+   "itemVerts": 39180,
+   "itemMeshes": 1
+  },
+  "leather": {
+   "tris": 38540,
+   "calls": 102,
+   "itemVerts": 746,
+   "itemMeshes": 1
+  }
+ }
+}

@@ -586,8 +586,8 @@ float gritK() {
   if (t == 15) { p = vec3(p.x, atan(p.z, p.y), length(p.yz)); t = 6; }  // solid wood (woodsdf.ts): (along, u, v) round the limb
   // stones 1-5 share ONE gStone call (roughness and cracks picked first): the D3D compiler inlines each call site, and
   // five copies of its crack search made this program take 10-22 s to link on a first visit (lane E1 / EF1)
-  if ((t >= 1 && t <= 5) || t == 13 || t == 14) {
-    float rough = t == 1 ? 0.25 : t == 2 ? 0.6 : t == 3 ? 1.1 : t == 4 ? 1.4 : t == 13 ? 1.3 : t == 14 ? 1.6 : 0.4, cracks = t == 1 ? 0.3 : t == 2 ? 1.0 : t == 3 ? 0.6 : t == 4 ? 0.35 : t == 13 ? 0.15 : t == 14 ? 0.2 : 0.5;
+  if ((t >= 1 && t <= 5) || t == 13 || t == 14 || t == 16) {
+    float rough = t == 1 ? 0.25 : t == 2 ? 0.6 : t == 3 ? 1.1 : t == 4 ? 1.4 : t == 13 ? 1.3 : t == 14 ? 1.6 : t == 16 ? 1.7 : 0.4, cracks = t == 1 ? 0.3 : t == 2 ? 1.0 : t == 3 ? 0.6 : t == 4 ? 0.35 : t == 13 ? 0.15 : t == 14 ? 0.2 : t == 16 ? 0.04 : 0.5;
     k = gStone(q, px, rough * (1.0 + 2.2 * tx), cracks * (1.0 + 1.5 * tx));
     if (t == 5) {  // slate: fissures along the layers over the fine grain
       float e = abs(gN(vec3(p.x * 0.02, p.y * 0.35, p.z * 0.02)) * 2.0 - 1.0), m = smoothstep(0.4, 0.6, gN(p * 0.03 + 4.0));
@@ -613,10 +613,28 @@ float gritK() {
   else if (t == 12) k = 1.0 + (gF(q * 0.06) - 0.5) * 0.18 + 0.22 * smoothstep(0.55, 0.7, gN(q * 0.6 + 5.0)) * gFade(0.6, px); // soft: pale polyp fuzz
   // relief (lane HS): the same detail as a height field in mm, darker = deeper (pits, cracks, bark furrows, grain);
   // gritN bends the lighting normal by its slope, so the key light picks the detail out instead of it being paint only
-  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14;  // stones and wood set gHt themselves
+  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14 || t == 16;  // stones and wood set gHt themselves
   if (!own) gHt = t == 9 ? 0.0 : (k - 1.0) * (t == 7 ? 0.6 : t >= 11 ? 0.8 : 1.0);
   gHt *= 1.0 + 1.5 * tx;
   return k;
+}
+// R416 pass 2 (?reef1=2): live rock (kind 16) recoloured per pixel. The vertex colours carry the coralline patches
+// (render/coral3d.ts rockGeo1: red-magenta over green-tan, so red/green picks them out) at ~5 mm vertex spacing, which
+// read as soft blobs; here their edges break into crust spots and satellite dots ~1-4 mm across, the crust gets its
+// grain, and bare rock a mottled green-olive biofilm (photos: research/screens/R416/README.md). Every other kind: c unchanged.
+vec3 gritC(vec3 c) {
+  if (int(vGrit.w + 0.5) != 16) return c;
+  vec3 p = gR * vGrit.xyz; float px = length(fwidth(vGrit.xyz));
+  float lum = dot(c, vec3(0.299, 0.587, 0.114)) + 1e-4, w = smoothstep(1.2, 1.9, c.r / max(c.g, 1e-3));
+  float fd = gFade(0.3, px), n = 0.65 * (gN(p * 0.3) - 0.5) + 0.35 * (gN(p * 0.75 + 2.0) - 0.5);  // spots ~1.5-3 mm
+  float crust = smoothstep(0.45, 0.55, 0.7 * w + 2.0 * n * fd + 0.08);                                      // patch edges in spots, bare holes inside
+  float dots = smoothstep(0.7, 0.75, gN(p * 0.8 + 7.0)) * smoothstep(0.02, 0.3, w) * (1.0 - w) * gFade(0.8, px); // satellite dots
+  vec3 bare = lum * vec3(1.1, 1.0, 0.8), cor = lum * vec3(1.75, 0.62, 0.95);
+  vec3 o = mix(c, bare, clamp(w - crust, 0.0, 1.0));
+  o = mix(o, cor, dots * 0.85);
+  o *= 1.0 + crust * (gN(p * 0.6 + 3.0) - 0.5) * 0.4 * gFade(0.6, px);                                       // crust grain
+  float film = smoothstep(0.42, 0.6, gF(p * 0.09 + 11.0)) * (1.0 - max(crust, dots));
+  return mix(o, lum * vec3(0.78, 1.0, 0.6), 0.55 * film);                                                     // biofilm
 }
 // the normal n bent by the slope of gHt across the screen (Mikkelsen's bump mapping from derivatives, no tangents
 // needed); P = the world position in mm. Slopes are capped so sub-pixel noise cannot flip a facet.
@@ -676,7 +694,7 @@ const solidLook = (k: number) => (sh: THREE.WebGLProgramParametersWithUniforms) 
   sh.vertexShader = 'attribute vec4 aGrit;\nvarying vec4 vGrit;\nattribute float aNoAlg;\nvarying float vNoAlg;\n' + sh.vertexShader.replace('vGlassW = ', 'vGrit = aGrit; vNoAlg = aNoAlg; vGlassW = ');
   // condition view (lane AL, render/algae.ts): algae keyed to the piece's seeded local position, none on corals
   sh.fragmentShader = 'varying float vNoAlg;\n#define ALG_MASK (1.0 - vNoAlg)\n#define ALG_POS vGrit.xyz\n' + GRIT + sh.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb *= gritK();')
+    .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = gritC(diffuseColor.rgb) * gritK();')
     .replace('#include <dithering_fragment>', `#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb *= ${k.toFixed(2)};`);
 };
 /** The solid material's glass clip planes and pre-lighting patch, for a material of its own (the textured 3D backdrop, render/backdrop.ts). */
