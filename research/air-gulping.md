@@ -22,6 +22,8 @@ is `GULP` in `src/scene/fishBehavior.ts`; the trip itself is `startGulp` / `gulp
 | axolotl | 3 | 1 | dart | published 1.2-1.6 breaths / 30 min normoxic |
 | firenewt | 2 | 1 | dart | estimate 1-4/h; only acts if the newt is in the swim sim |
 
+Round 2 (2026-12-18, species added since, clinger trip behind ?bhgulp): research/r145-air-gulping.md.
+
 Not in the sim although they breathe air: mystery snail and ramshorn (snails are not driven by the swim sim). In GULP but not acting yet: pleco, bristlenose, oto (sucker-mouth clingers, render/cling.ts) and adf, axolotl, firenewt (herps, render/crawl.ts) never enter the swim sim, so their rows wait for a surface trip in those movers (follow-up).
 
 Seen on screen 2026-11-24 (dev server, forced trips, frames in research/screens/R145/): bronze cory (dart, about 0.3 s up, pitch 72), dwarf gourami (slow rise, about 1.8 s, pitch 44), kuhli (dart, pitch 72); each back at its spot afterwards, the other corys stayed on the floor. Day / night:

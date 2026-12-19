@@ -13,7 +13,7 @@ type G = THREE.BufferGeometry;
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const C = (hex: string) => new THREE.Color(hex);
 /** Grit kinds (see GRIT in render/items.ts): 3 pitted rock, 11 hard coral (corallite dots), 12 soft tissue (polyp fuzz). */
-const ROCK = 3, HARD = 11, SOFT = 12;
+const ROCK = 3, HARD = 11, SOFT = 12, HOLEY = 13, LIVEROCK = 16;
 /** Live rock: edges sharper than this stay sharp, the rest is shaded smooth. */
 const ROCK_CREASE = 55 * Math.PI / 180;
 
@@ -39,7 +39,7 @@ function stand(parts: G[]) {
  * rounded (Nathan 2026-10-14): each lump broken by a few flat faces with sharp edges,
  * and pitted with round holes of many sizes that go dark inside, besides the channels.
  */
-function rockGeo(r: R, l: number, h: number, w: number) {
+function rockGeo0(r: R, l: number, h: number, w: number) {
   const nz = waves(r), fine = waves(r, 8), hole = waves(r, 7), v = new THREE.Vector3(), u = new THREE.Vector3(), cut = -0.45, lumps: G[] = [];
   for (let m = 0, n = 3 + Math.floor(r() * 3); m < n; m++) {
     const c = m ? V((r() - 0.5) * 1.2, r() * 0.35, (r() - 0.5) * 0.7) : V(0, 0.1, 0), rad = m ? 0.35 + r() * 0.3 : 0.6, off = V(r() * 9, r() * 9, r() * 9);
@@ -92,6 +92,149 @@ function rockGeo(r: R, l: number, h: number, w: number) {
   return g;
 }
 
+// ---------- R416 (Nathan 2026-12-19): photo-matched reef look, behind ?reef1=1 ----------
+/** ?reef1=1: live rock and the four reef-example corals drawn to the reference photos (research/screens/R416/README.md).
+ *  Off (the default) = exactly the shapes above, so nothing changes until Nathan approves the look. */
+export const REEF1 = { on: false, v2: false, v3: false };
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); REEF1.on = q === '1' || q === '2' || q === '3'; REEF1.v2 = q === '2' || q === '3'; REEF1.v3 = q === '3'; }
+/** Pass 1: the holey-limestone grit (pores, few cracks) instead of dragon stone's cracks; pass 2 (?reef1=2): grit kind 16,
+ *  rougher still and with the coralline and biofilm drawn per pixel (render/items.ts gritC). */
+const rockKind = () => REEF1.v2 ? LIVEROCK : REEF1.on ? HOLEY : ROCK;
+const rockGeo = (r: R, l: number, h: number, w: number) => REEF1.on ? rockGeo1(r, l, h, w) : rockGeo0(r, l, h, w);
+
+/** 3D value noise 0..1 (a proper lattice noise: the plane-wave `waves` made the old crust read as smooth wavy blotches). */
+function noise3(seed: number) {
+  const hsh = (x: number, y: number, z: number) => {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440670441) + Math.imul(seed, 144665) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  };
+  const sm = (t: number) => t * t * (3 - 2 * t), L = (a: number, b: number, t: number) => a + (b - a) * t;
+  const n = (x: number, y: number, z: number) => {
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), u = sm(x - X), v = sm(y - Y), w = sm(z - Z);
+    return L(L(L(hsh(X, Y, Z), hsh(X + 1, Y, Z), u), L(hsh(X, Y + 1, Z), hsh(X + 1, Y + 1, Z), u), v),
+      L(L(hsh(X, Y, Z + 1), hsh(X + 1, Y, Z + 1), u), L(hsh(X, Y + 1, Z + 1), hsh(X + 1, Y + 1, Z + 1), u), v), w);
+  };
+  /** fbm of `o` octaves at p * f, 0..1 */
+  return (p: THREE.Vector3, f: number, o = 1, off = 0) => {
+    let a = 0, wt = 0.5, sum = 0, x = p.x * f + off, y = p.y * f + off * 1.7, z = p.z * f + off * 2.3;
+    for (let k = 0; k < o; k++) { a += wt * n(x, y, z); sum += wt; x = x * 2.03 + 17.1; y = y * 2.03 + 3.3; z = z * 2.03 + 9.7; wt *= 0.5; }
+    return a / sum;
+  };
+}
+
+/**
+ * Live rock, R416. Photos (README): aquacultured and dry reef rock is a pale, porous, knobbly limestone built from old
+ * coral, irregular and lumpy with ledges and holes, never a smooth boulder; coralline algae grow on it as a thin crust
+ * of tight round spots that merge into patches, densest on the faces that see the light and absent underneath, in
+ * pink, mauve, purple and lavender with paler new growth at the patch rims; bare rock is cream-tan to greige with a
+ * brown-green film, dark in pores and under ledges.
+ * Shape: more, smaller, stretched lumps with knobbly fbm relief (no single smooth swell), more shaved faces for the
+ * broken look, deep channels and pores. Same vertex budget as the old rock (detail 4 per lump, 3-6 lumps).
+ */
+/** A lump of a planned rock (pass 3): centre, radius, stretch, icosahedron detail (unit space, fitted to the piece after). */
+type Lump = { c: THREE.Vector3; rad: number; st?: THREE.Vector3; det?: number };
+function rockGeo1(r: R, l: number, h: number, w: number, plan?: Lump[], cut = -0.5) {
+  const N = noise3(Math.floor(r() * 1e6)), v = new THREE.Vector3(), u = new THREE.Vector3(), q = new THREE.Vector3(), lumps: G[] = [];
+  for (let m = 0, n = plan ? plan.length : 3 + Math.floor(r() * 4); m < n; m++) {
+    const P = plan?.[m], c = P ? P.c : m ? V((r() - 0.5) * 1.4, r() * 0.3, (r() - 0.5) * 0.8) : V(0, 0.08, 0), rad = P ? P.rad : m ? 0.32 + r() * 0.3 : 0.58, off = r() * 50;
+    const st0 = V(0.8 + r() * 0.5, 0.65 + r() * 0.35, 0.8 + r() * 0.4), st = P?.st ?? st0; // stretched: not a sphere
+    const faces = Array.from({ length: 7 + Math.floor(r() * 6) }, () => ({ n: V(r() - 0.5, r() * 1.1 - 0.35, r() - 0.5).normalize(), o: 0.5 + r() * 0.3 }));
+    const pits = Array.from({ length: 30 + Math.floor(r() * 16) }, (_, i) => ({ d: V(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), w: i < 6 ? 0.16 + r() * 0.12 : 0.05 + r() * 0.08, k: 0.18 + r() * 0.26 }));
+    const g: G = new THREE.IcosahedronGeometry(1, P?.det ?? 4);
+    g.deleteAttribute('normal'); g.deleteAttribute('uv');
+    const p = g.attributes.position, dent = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      u.fromBufferAttribute(p, i).normalize();
+      q.copy(u).addScalar(off);
+      const warp = N(q, 1.1, 2, 5) - 0.5;
+      let k = 1 + 0.5 * (N(q, 1.3 + warp, 3) - 0.5)            // big irregular lobes
+        + 0.22 * (0.5 - Math.abs(N(q, 3.6, 2, 9) - 0.5)) - 0.05  // knobs (ridged)
+        + 0.07 * (N(q, 9, 1, 13) - 0.5);                        // grain
+      const ch = Math.max(0, N(q, 2.4, 2, 21) - 0.56) * 1.4;    // channels between the knobs
+      k -= ch;
+      v.copy(u).multiply(st).multiplyScalar(k);
+      for (const f of faces) { const e = v.dot(f.n) - f.o; if (e > 0) v.addScaledVector(f.n, -e * 0.88); } // broken faces
+      let pit = 0;
+      for (const P of pits) { const a = u.angleTo(P.d); if (a < P.w) pit = Math.max(pit, P.k * Math.sqrt(1 - (a / P.w) ** 2)); }
+      v.multiplyScalar(1 - pit);
+      dent[i] = 1 - pit * 2.4 - 2.2 * ch - 0.5 * Math.max(0, 0.95 - k);
+      v.multiplyScalar(rad).add(c);
+      p.setXYZ(i, v.x, Math.max(v.y, cut), v.z);
+    }
+    g.setAttribute('dent', new THREE.BufferAttribute(dent, 1));
+    lumps.push(g);
+  }
+  const g = mergeGeometries(lumps)!, p = g.attributes.position, dent = g.attributes.dent;
+  g.computeBoundingBox();
+  const bb = g.boundingBox!, cx = (bb.max.x + bb.min.x) / 2, cz = (bb.max.z + bb.min.z) / 2;
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, (p.getX(i) - cx) * l / (bb.max.x - bb.min.x), (p.getY(i) - bb.min.y) * h / (bb.max.y - bb.min.y), (p.getZ(i) - cz) * w / (bb.max.z - bb.min.z));
+  const out = toCreasedNormals(g, ROCK_CREASE), nrm = out.attributes.normal;
+  // colours in mm (the piece's own size): bare rock, film, coralline crust
+  const bare = [C('#a09070'), C('#968a70'), C('#a8946e')][Math.floor(r() * 3)], tan = C('#b09a70'), film = C('#62784a'), deep = C('#2c2a22');
+  const CORAL = [C('#b03c5a'), C('#c0507a'), C('#8e3a62'), C('#a85a86'), C('#c44a52')], rim = C('#e0a8bc');
+  const cover = 0.38 + r() * 0.22; // how much of the lit faces the crust covers
+  const nv = new THREE.Vector3(), pp = new THREE.Vector3();
+  paint(out, (pos, i) => {
+    pp.copy(pos); nv.fromBufferAttribute(nrm, i);
+    const d = Math.min(1, Math.max(0, (dent.getX(i) - 0.2) / 0.7)), dd = d * d * (3 - 2 * d);
+    const c = bare.clone().lerp(tan, N(pp, 1 / 45, 2, 3)).multiplyScalar(0.85 + 0.3 * N(pp, 1 / 4, 1, 4));
+    c.lerp(film, Math.min(0.75, 2 * Math.max(0, N(pp, 1 / 14, 3, 6) - 0.42))); // green-olive film and turf in mottled patches (photo)
+    // coralline: spots that merge into patches, on the faces that see the light
+    const up = nv.y, lit = Math.max(0, up) * 0.9 + 0.1 - Math.max(0, -up) * 0.9;
+    const f = N(pp, 1 / 16, 3, 11), thr = 1.05 - cover * (0.55 + 0.6 * lit), crust = Math.min(1, Math.max(0, (f - thr) / 0.035));
+    const spot = Math.min(1, Math.max(0, (N(pp, 1 / 3.2, 1, 15) - 0.8) / 0.05)) * Math.min(1, Math.max(0, (f - thr + 0.12) / 0.06)) * (lit > 0 ? 1 : 0);
+    const a = Math.max(crust, spot);
+    if (a > 0) {
+      const hv = N(pp, 1 / 70, 2, 19) * (CORAL.length - 1), j = Math.min(CORAL.length - 2, Math.floor(hv));
+      const cc = CORAL[j].clone().lerp(CORAL[j + 1], hv - j).multiplyScalar(0.75 + 0.5 * N(pp, 1 / 2.5, 2, 23));
+      cc.lerp(rim, 0.45 * Math.max(0, 1 - Math.abs(f - thr - 0.02) / 0.03) * (crust > 0 ? 1 : 0)); // pale new growth at the rim
+      c.lerp(cc, a * 0.92);
+    }
+    c.multiplyScalar(0.14 + 0.86 * dd);                   // pores, channels
+    if (up < -0.2) c.lerp(deep, Math.min(0.5, (-up - 0.2) * 0.8)); // under the ledges
+    return c;
+  });
+  return out;
+}
+
+/**
+ * Live rock, R416 pass 3 (?reef1=3): open reef rockwork instead of lumps. Photos (README): aquarium rock is branching,
+ * arched and shelved, with holes through it and caves under ledges (Branching_live_rock_Aquarium_of_the_Pacific.jpg: arms
+ * and an arch). Each piece keeps its footprint (length, height, width, so stored seating and the scape generator's
+ * placement still hold) and picks a form by seed: an arch on two legs, a shelf overhanging a cave, a branching piece with
+ * arms, or the pass-2 boulder. Built from the same knobbly lumps (pass 1/2 surface and colour); smaller lumps at detail 3
+ * keep the vertex count near the boulder's.
+ */
+function rockGeo3(r: R, l: number, h: number, w: number) {
+  const f = r(), J = (k: number) => (r() - 0.5) * k;
+  if (Math.min(l, w) < 55 || f < 0.15) return rockGeo1(r, l, h, w); // pebbles and some boulders stay boulders
+  const plan: Lump[] = [];
+  if (f < 0.45) { // arch: two feet and a bridge, open underneath
+    const n = 8, span = 0.62, top = 0.7 + r() * 0.2, bow = J(0.5);
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, end = Math.abs(t - 0.5) * 2;
+      plan.push({ c: V(-span + 2 * span * t, top * Math.sin(Math.PI * t) ** 0.8 + 0.05, bow * Math.sin(Math.PI * t) + J(0.12)), rad: 0.2 + 0.12 * end ** 2 + J(0.04), det: end > 0.8 ? 4 : 3 });
+    }
+    return rockGeo1(r, l, h, w, plan, -0.18);
+  }
+  if (f < 0.75) { // shelf: a flat ledge over a smaller base, overhanging a cave on one side
+    const side = r() < 0.5 ? 1 : -1;
+    // base and neck overlap the ledge (lumps shrink up to ~40 % under the relief and broken faces, so they overlap generously)
+    plan.push({ c: V(-0.3 * side, 0.05, 0), rad: 0.38, st: V(1, 1.2, 1), det: 4 }, { c: V(-0.22 * side, 0.36, J(0.2)), rad: 0.3, det: 3 });
+    for (let i = 0; i < 4; i++) plan.push({ c: V((-0.3 + 0.26 * i) * side, 0.56 - 0.04 * i + J(0.05), J(0.3)), rad: 0.32 + J(0.04), st: V(1.2, 0.55, 1.15), det: 3 });
+    return rockGeo1(r, l, h, w, plan, -0.32);
+  }
+  // branching: a base with two or three arms reaching out and up
+  plan.push({ c: V(0, 0.05, 0), rad: 0.4, st: V(1, 0.8, 1), det: 4 });
+  const arms = 2 + (r() < 0.5 ? 1 : 0), a0 = r() * 6.28;
+  for (let k = 0; k < arms; k++) {
+    const a = a0 + k * 6.28 / arms + J(0.6), el = 0.35 + r() * 0.45, d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el) * 0.6);
+    // lumps every 0.13 at radius 0.21 down to 0.15: they overlap even shaved to half (broken faces), so the arm stays whole
+    for (let j = 1; j <= 5; j++) plan.push({ c: d.clone().multiplyScalar(0.13 * j + 0.12).add(V(J(0.04), J(0.03) + 0.05, J(0.04))), rad: 0.225 - 0.015 * j, det: 2 + (j < 2 ? 1 : 0) });
+  }
+  return rockGeo1(r, l, h, w, plan, -0.3);
+}
+
 // ---------- Branching (Acropora) ----------
 /** A tapered tube along a gentle curve; colour per ring from `col(t)`, t = 0 base .. 1 end. */
 function tube(pts: THREE.Vector3[], r0: number, r1: number, col: (t: number) => THREE.Color, cap = false) {
@@ -108,9 +251,15 @@ function tube(pts: THREE.Vector3[], r0: number, r1: number, col: (t: number) => 
   return out;
 }
 const ACRO: [string, string][] = [['#b48d68', '#7fb2ea'], ['#8a6aa8', '#e6cdf2'], ['#6f9a5c', '#d9f0a2'], ['#c88a66', '#f7d4b4'], ['#5f8faa', '#bdf2ff']];
+/** R416 [body, tip]: one colour over the whole colony (photos: not a tan stalk under blue tips), a little paler and
+ *  brighter only at the growing tips; deeper bodies so the reef light does not wash them to pastel. */
+const ACRO1: [string, string][] = [['#2f5f92', '#8cc8f0'], ['#4f3f86', '#b9a4e8'], ['#4a7434', '#b6e07c'], ['#7c6446', '#7fc4ee'], ['#8a4a66', '#e8a4c4']];
 function branching(r: R, s: number) {
-  const [b0, b1] = ACRO[Math.floor(r() * ACRO.length)].map(C), parts: G[] = [], DEPTH = 3;
-  const col = (gen: number) => (t: number) => { const f = (gen + Math.min(t, 1)) / (DEPTH + 1); return b0.clone().lerp(b1, Math.max(0, (f - 0.45) / 0.55) ** 1.4 + (t > 1 ? 0.25 : 0)); };
+  const [b0, b1] = (REEF1.on ? ACRO1[Math.floor(r() * ACRO1.length)] : ACRO[Math.floor(r() * ACRO.length)]).map(C), parts: G[] = [], DEPTH = 3;
+  const tone = REEF1.on ? () => 0.85 + r() * 0.3 : () => 1; // R416: each branch its own shade
+  const col0 = (gen: number) => (t: number) => { const f = (gen + Math.min(t, 1)) / (DEPTH + 1); return b0.clone().lerp(b1, Math.max(0, (f - 0.45) / 0.55) ** 1.4 + (t > 1 ? 0.25 : 0)); };
+  const col1 = (gen: number) => { const k = tone(); return (t: number) => gen < DEPTH ? b0.clone().multiplyScalar(k * (0.8 + 0.07 * gen)) : b0.clone().multiplyScalar(k).lerp(b1, Math.max(0, (t - 0.55) / 0.45) ** 1.5 * 0.9 + (t > 1 ? 0.1 : 0)); };
+  const col = REEF1.on ? col1 : col0;
   const turn = (d: THREE.Vector3, ang: number) => {
     const side = V(r() - 0.5, r() - 0.5, r() - 0.5).cross(d).normalize();
     return d.clone().applyAxisAngle(side, ang).add(V(0, 0.22, 0)).normalize();
@@ -118,7 +267,7 @@ function branching(r: R, s: number) {
   const grow = (p: THREE.Vector3, d: THREE.Vector3, len: number, rad: number, gen: number) => {
     const end = p.clone().addScaledVector(d, len), mid = p.clone().lerp(end, 0.5).add(V(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(len * 0.12));
     const last = gen === DEPTH;
-    parts.push(...tube([p, mid, end], rad, rad * 0.8, col(gen), last));
+    parts.push(...tube([p, mid, end], rad, rad * (REEF1.on && last ? 0.55 : 0.8), col(gen), last && !REEF1.on)); // R416: tips taper to a point (photos), no ball caps
     if (last) return;
     const kids = 2 + (r() < 0.4 ? 1 : 0);
     for (let k = 0; k < kids; k++) grow(end, turn(d, k === 0 ? (5 + r() * 12) * Math.PI / 180 : (24 + r() * 22) * Math.PI / 180), len * (0.72 + r() * 0.18), rad * 0.8, gen + 1);
@@ -128,8 +277,9 @@ function branching(r: R, s: number) {
     const a = a0 + (i / n) * 6.28 + (r() - 0.5) * 0.6, el = (40 + r() * 35) * Math.PI / 180;
     grow(V(Math.cos(a) * 0.04 * s, 0, Math.sin(a) * 0.04 * s), V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)), 0.16 * s, 0.032 * s, 0);
   }
-  const foot = new THREE.SphereGeometry(0.12 * s, 12, 6).scale(1, 0.4, 1);
-  parts.push(paint(foot, () => b0.clone().multiplyScalar(0.85)));
+  // R416: an encrusting base spread over the rock (a low skirt), not a ball under a bouquet
+  const foot = REEF1.on ? new THREE.SphereGeometry(0.2 * s, 16, 6).scale(1, 0.22, 1) : new THREE.SphereGeometry(0.12 * s, 12, 6).scale(1, 0.4, 1);
+  parts.push(paint(foot, () => b0.clone().multiplyScalar(REEF1.on ? 0.7 : 0.85)));
   const g = stand(parts.map(q => part(q, HARD, Math.round(s))));
   // fit the spread to the size: width = size
   const bb = g.boundingBox!, wide = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) || 1;
@@ -158,12 +308,17 @@ function disc(R: number, th: number, f: (a: number, rr: number) => { r: number; 
 const PLATE: [string, string][] = [['#7a5338', '#d2aa78'], ['#5c8a4c', '#c4e48e'], ['#93506c', '#eaa6c6'], ['#a8743c', '#f2c466']];
 /** Montipora-style plate coral: a spiral whorl of thin cupped plates, each a shelf tipped up at its outer edge, rising
  *  from a small encrusting base; paler at the growing rim. */
+/** R416 [body, rim]: photos show a saturated body and a narrow bright growing rim (green, orange, purple, red rim). */
+const PLATE1: [string, string][] = [['#a8543a', '#e8b49a'], ['#3f6a2c', '#a8dc5c'], ['#9a4a1c', '#f09040'], ['#5a2f66', '#c07ad0'], ['#6a4a34', '#e0484a'], ['#7a5a1e', '#d8b040']];
 function plate(r: R, s: number) {
-  const [c0, c1] = PLATE[Math.floor(r() * PLATE.length)].map(C), parts: G[] = [], n = 3 + Math.floor(r() * 3), a0 = r() * 6.28, dir = r() < 0.5 ? 1 : -1;
-  const col = (_: number, rr: number, top: boolean) => c0.clone().lerp(c1, rr ** 3).multiplyScalar(top ? 1 : 0.78);
+  const on = REEF1.on, [c0, c1] = (on ? PLATE1[Math.floor(r() * PLATE1.length)] : PLATE[Math.floor(r() * PLATE.length)]).map(C), parts: G[] = [], n = (on ? 4 : 3) + Math.floor(r() * 3), a0 = r() * 6.28, dir = r() < 0.5 ? 1 : -1;
+  const col = on ? (a: number, rr: number, top: boolean) => c0.clone().multiplyScalar(0.8 + 0.25 * rr + 0.06 * Math.sin(a * 23)).lerp(c1, Math.max(0, (rr - 0.86) / 0.14) * 0.85).multiplyScalar(top ? 1 : 0.6)
+    : (_: number, rr: number, top: boolean) => c0.clone().lerp(c1, rr ** 3).multiplyScalar(top ? 1 : 0.78);
   for (let i = 0; i < n; i++) {
-    const R = s * (0.34 - 0.03 * i) * (0.9 + r() * 0.2), th = Math.max(1.2, 0.022 * s), ph = r() * 6.28, ph2 = r() * 6.28, cup = 0.08 + r() * 0.1, wav = 0.02 + r() * 0.03;
-    const g = disc(R, th, (a, rr) => ({ r: 1 + 0.12 * Math.sin(3 * a + ph) + 0.05 * Math.sin(7 * a + ph2), y: R * (cup * rr * rr + wav * rr * Math.sin(4 * a + ph2)) }), col);
+    // R416: thin plates (about 1/8 in), lobed and wavier outline
+    const R = s * (0.34 - 0.03 * i) * (0.9 + r() * 0.2), th = on ? Math.max(0.9, 0.011 * s) : Math.max(1.2, 0.022 * s), ph = r() * 6.28, ph2 = r() * 6.28, cup = 0.08 + r() * 0.1, wav = (0.02 + r() * 0.03) * (on ? 1.8 : 1);
+    const lob = on ? 0.1 : 0;
+    const g = disc(R, th, (a, rr) => ({ r: 1 + 0.12 * Math.sin(3 * a + ph) + (0.05 + lob) * Math.sin(7 * a + ph2) * (on ? Math.abs(Math.sin(2 * a + ph)) : 1), y: R * (cup * rr * rr + wav * rr * Math.sin(4 * a + ph2)) }), col);
     part(g, HARD, Math.round(s) + i * 31);
     // round the spiral: centre pushed out from the axis, outer edge tipped up, each plate higher than the last
     const a = a0 + dir * i * 2.1, off = R * 0.7, up = 0.08 + r() * 0.17;
@@ -175,17 +330,25 @@ function plate(r: R, s: number) {
   return stand(parts.map(g => clean(g, true)));
 }
 
+/** R416 [body, streak]: Discosoma in tanks are muted, velvety, mottled (photos), not candy colours or pastel. */
+const MUSH1: [string, string][] = [['#3e5a6e', '#7a9aaa'], ['#6a2a34', '#a8606a'], ['#3a5a3a', '#7a9a6a'], ['#4a3058', '#8a6a9a'], ['#2c3e78', '#6a80c0']];
 const MUSH: [string, string][] = [['#9c2f45', '#e27c8e'], ['#2f8a5a', '#8ee2aa'], ['#38509c', '#8eaaf2'], ['#6e3a8c', '#c69ce2'], ['#b0582f', '#f2a472']];
 /** Discosoma-style mushroom corals: a cluster of flat discs with a mouth and radial lines, on a small live rock. */
 function mushroom(r: R, s: number) {
-  const rl = s * 0.62, rh = s * 0.2, rock = rockGeo(r, rl, rh, rl * 0.8), parts: G[] = [part(rock, ROCK, Math.round(s))], rp = rock.attributes.position;
+  const rl = s * 0.62, rh = s * 0.2, rock = rockGeo(r, rl, rh, rl * 0.8), parts: G[] = [part(rock, rockKind(), Math.round(s))], rp = rock.attributes.position;
   /** The rock's top near (x, z). */
   const topAt = (x: number, z: number, rad: number) => { let y = 0; for (let i = 0; i < rp.count; i++) if (Math.hypot(rp.getX(i) - x, rp.getZ(i) - z) < rad) y = Math.max(y, rp.getY(i)); return y; };
-  const [c0, c1] = MUSH[Math.floor(r() * MUSH.length)].map(C), n = 6 + Math.floor(r() * 5);
+  const on = REEF1.on, [c0, c1] = (on ? MUSH1[Math.floor(r() * MUSH1.length)] : MUSH[Math.floor(r() * MUSH.length)]).map(C), n = (on ? 9 : 6) + Math.floor(r() * 5);
   for (let i = 0; i < n; i++) {
-    const R = s * (0.13 + r() * 0.09), th = R * 0.12, ph = r() * 6.28, rib = 10 + Math.floor(r() * 8), spot = r() < 0.5;
-    const g = disc(R, th, (a, rr) => ({ r: 1 + 0.06 * Math.sin(5 * a + ph), y: R * (0.18 * (1 - rr * rr) - 0.12 * Math.exp(-rr * rr * 40) + 0.05 * rr * Math.sin(3 * a + ph)) }),
-      (a, rr, top) => {
+    // R416: more, smaller discs of mixed sizes (a cluster, not a few big chips), finer streaks, ruffled rims
+    const R = on ? s * (0.07 + r() * 0.09) : s * (0.13 + r() * 0.09), th = R * 0.12, ph = r() * 6.28, rib = (on ? 22 : 10) + Math.floor(r() * 8), spot = r() < 0.5, k = on ? 0.85 + r() * 0.3 : 1;
+    const g = disc(R, th, (a, rr) => ({ r: 1 + 0.06 * Math.sin(5 * a + ph) + (on ? 0.03 * Math.sin(13 * a + ph) : 0), y: R * (0.18 * (1 - rr * rr) - 0.12 * Math.exp(-rr * rr * 40) + 0.05 * rr * Math.sin(3 * a + ph) + (on ? 0.06 * rr ** 3 * Math.sin(9 * a) : 0)) }),
+      on ? (a, rr, top) => {
+        if (!top) return c0.clone().multiplyScalar(0.55 * k);
+        const c = c0.clone().multiplyScalar(k).lerp(c1, 0.15 + 0.3 * Math.max(0, Math.sin(a * rib)) * rr + (rr > 0.88 ? 0.2 : 0));
+        if (spot && Math.sin(a * rib * 0.5 + 1) * Math.sin(rr * 26) > 0.8) c.lerp(c1, 0.5);
+        return rr < 0.1 ? c0.clone().lerp(c1, 0.7) : c; // the mouth a slightly paler raised slit
+      } : (a, rr, top) => {
         if (!top) return c0.clone().multiplyScalar(0.7);
         const c = c0.clone().lerp(c1, 0.35 + 0.25 * Math.sin(a * rib) * rr + (rr > 0.8 ? 0.3 : 0));
         if (spot && Math.sin(a * rib * 0.5) * Math.sin(rr * 18) > 0.75) c.lerp(c1, 0.6);
@@ -203,15 +366,22 @@ function mushroom(r: R, s: number) {
 
 const LEATHER: [string, string][] = [['#b9a874', '#ece0b4'], ['#9ba46c', '#dae2aa'], ['#c4a37c', '#f2dec4']];
 /** Sarcophyton toadstool leather coral: a smooth pale stalk under a broad folded cap furred with polyps. */
+/** R416 [cap, cap rim]: tan, olive and brown-cream (photos); the old pale creams read white under the reef light. */
+const LEATHER1: [string, string][] = [['#a8843c', '#d0b060'], ['#8a6a30', '#b89a58'], ['#6e6a2c', '#9a9a50'], ['#946638', '#c09060']];
 function leather(r: R, s: number) {
-  const [c0, c1] = LEATHER[Math.floor(r() * LEATHER.length)].map(C), stalkC = C('#ded4b6'), hgt = s * (0.38 + r() * 0.12), lean = (r() - 0.5) * 0.3;
+  const on = REEF1.on, [c0, c1] = (on ? LEATHER1[Math.floor(r() * LEATHER1.length)] : LEATHER[Math.floor(r() * LEATHER.length)]).map(C), stalkC = C(on ? '#b0a07a' : '#ded4b6'), hgt = s * (0.38 + r() * 0.12), lean = (r() - 0.5) * 0.3;
   const prof: THREE.Vector2[] = [];
   for (let i = 0; i <= 8; i++) { const t = i / 8; prof.push(new THREE.Vector2(s * (0.2 - 0.09 * Math.sin(t * Math.PI * 0.9) + 0.06 * t ** 4), t * hgt)); }
   const stalk = smooth(new THREE.LatheGeometry(prof, 24));
   paint(stalk, q => stalkC.clone().multiplyScalar(0.9 + 0.1 * q.y / hgt));
   const R = s * 0.5, folds = 5 + Math.floor(r() * 5), ph = r() * 6.28, amp = 0.08 + r() * 0.07;
-  const cap = disc(R, Math.max(2, 0.06 * s), (a, rr) => ({ r: 1 + 0.07 * Math.sin(folds * a + ph) + 0.04 * Math.sin(3 * a), y: R * (0.12 * (1 - rr * rr) + amp * rr ** 2 * Math.sin(folds * a + ph) - 0.04 * rr ** 4) }),
-    (_, rr, top) => top ? c0.clone().lerp(c1, 0.25 + 0.35 * rr ** 2) : stalkC.clone().multiplyScalar(0.85));
+  // R416: rounded folds (sin^3 lobes, not zig-zag points), a second smaller ripple, the rim rolled down
+  const ph2 = r() * 6.28, f2 = folds * 2 + 1;
+  const bend = on ? (a: number, rr: number) => { const w = Math.sin(folds * a + ph); return { r: 1 + 0.025 * w + 0.015 * Math.sin(f2 * a + ph2), y: R * (0.14 * (1 - rr * rr) + amp * rr ** 3 * w + 0.02 * rr ** 2 * Math.sin(f2 * a + ph2) - 0.1 * rr ** 6) }; }
+    : (a: number, rr: number) => ({ r: 1 + 0.07 * Math.sin(folds * a + ph) + 0.04 * Math.sin(3 * a), y: R * (0.12 * (1 - rr * rr) + amp * rr ** 2 * Math.sin(folds * a + ph) - 0.04 * rr ** 4) });
+  const cap = disc(R, Math.max(2, 0.06 * s), bend,
+    on ? (a, rr, top) => top ? c0.clone().lerp(c1, 0.2 + 0.5 * rr ** 2).multiplyScalar(0.9 + 0.1 * Math.sin(folds * a + ph)) : stalkC.clone().multiplyScalar(0.75)
+      : (_, rr, top) => top ? c0.clone().lerp(c1, 0.25 + 0.35 * rr ** 2) : stalkC.clone().multiplyScalar(0.85));
   return stand([
     part(stalk, SOFT, Math.round(s) + 3),
     part(cap, SOFT, Math.round(s)).rotateZ(lean).translate(-Math.sin(lean) * hgt * 0.5, hgt, 0),
@@ -243,7 +413,7 @@ const ZOA: [string, string, string][] = [['#2fa860', '#f07a28', '#3ac0d8'], ['#d
 /** Zoanthid colony: a low mat of short polyps packed over the crown of a small rock, each a column under a round oral
  *  disc ringed by a short-tentacle skirt, the mouth a contrasting dot (roadmap: dense, low polyp mats). */
 function zoanthid(r: R, s: number) {
-  const rl = s * 0.9, rh = s * 0.2, rock = rockGeo(r, rl, rh, rl * 0.75), parts: G[] = [clean(part(rock, ROCK, Math.round(s)), false)], top = topGrid(rock);
+  const rl = s * 0.9, rh = s * 0.2, rock = rockGeo(r, rl, rh, rl * 0.75), parts: G[] = [clean(part(rock, rockKind(), Math.round(s)), false)], top = topGrid(rock);
   const [k0, k1, k2] = ZOA[Math.floor(r() * ZOA.length)].map(C), stem = k0.clone().lerp(C('#6a5a3a'), 0.55), rp = Math.max(3, s * 0.04);
   // hex grid over the rock's footprint, jittered; only where the rock top is high enough (the mat stays on the crown)
   const step = rp * 1.85;
@@ -319,7 +489,7 @@ function zoaPolyp(r: R, m: ZoaMorph, rd: number, hp: number) {
 }
 /** Zoanthid colony, build C: a domed rock covered all over with packed polyps facing out from its surface. */
 function zoanthidC(r: R, s: number, morph = 'dragoneye') {
-  const rl = s * 0.7, rh = s * 0.5, rock = rockGeo(r, rl, rh, rl * 0.85), parts: G[] = [clean(part(rock, ROCK, Math.round(s)), false)];
+  const rl = s * 0.7, rh = s * 0.5, rock = rockGeo(r, rl, rh, rl * 0.85), parts: G[] = [clean(part(rock, rockKind(), Math.round(s)), false)];
   const m = ZOA_C[morph], rd = Math.max(2.5, s * 0.05), gap = rd * (m.gap ?? 1.7), [h0, h1] = m.hp ?? [0.25, 0.5];
   // polyps on the rock's own surface: area-weighted random points on its triangles, kept where they face out (not
   // down) and at least `gap` from every polyp already placed (dart throwing), so the discs pack nearly touching
@@ -541,7 +711,7 @@ function fit(g: G, s: number) {
 /** The shape of a reef piece (unlit colours + aGrit), base on y = 0. */
 export function reefShape(variant: string, seed: number, size: number): G {
   const r = rng(seed * 23 + 9);
-  if (variant === 'liverock') { const [l, h, w] = stoneDims(variant, seed, size); return part(rockGeo(r, l, h, w), ROCK, seed); }
+  if (variant === 'liverock') { const [l, h, w] = stoneDims(variant, seed, size); return part(REEF1.v3 ? rockGeo3(r, l, h, w) : rockGeo(r, l, h, w), rockKind(), seed); }
   if (variant === 'acropora') return branching(r, size);
   if (variant === 'montipora') return plate(r, size);
   if (variant === 'mushroom') return mushroom(r, size);

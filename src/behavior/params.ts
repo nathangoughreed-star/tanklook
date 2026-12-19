@@ -91,3 +91,9 @@ export const airOn = (): boolean => airOverride ?? (typeof location !== 'undefin
 export const airRate = (): number | null => airRateForced ?? ((): number | null => { if (typeof location === 'undefined') return null; const v = new URLSearchParams(location.search).get('bhair'); const n = v === null || v === '' ? NaN : Number(v); return Number.isFinite(n) && n > 0 ? Math.min(60, n) : null; })();
 export const setAirOn = (on: boolean | null, perHour: number | null = null) => { airOverride = on; airRateForced = perHour; };
 if (typeof window !== 'undefined') (window as unknown as { __bhAir?: (on: boolean | null, perHour?: number | null) => void }).__bhAir = (on, perHour = null) => setAirOn(on, perHour);
+/** R145 (2026-12-18): `?bhgulp` (or `__bhGulp(true)`) turns on the air-gulp trips still waiting for Nathan's look: the clingers' surface trip
+ *  (render/clingGulp.ts: pleco, bristlenose, oto) and the GULP rows marked `trial` (paradise fish). OFF by default; the corys, gouramis, betta,
+ *  kuhli, clown knife and bichir already gulp for every visitor (R145 first round, merged 11-30). */
+let gulpOverride: boolean | null = null;
+export const gulpOn = (): boolean => gulpOverride ?? (typeof window !== 'undefined' && (window as unknown as { __bhGulp?: boolean }).__bhGulp === true || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('bhgulp')));
+export const setGulpOn = (on: boolean | null) => { gulpOverride = on; };

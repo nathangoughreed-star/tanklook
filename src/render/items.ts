@@ -21,7 +21,7 @@ import { ownAtlas, plantAtlas } from './plantAtlas';
 import { AQ_MAX } from '../scene/lightout';
 import { pl1Gate, pl1Tier } from '../art/plantPL1';
 import { artificialGeometry, bendPlant, carpetOnGround, clumpOnGround, dropPlant, growShader, grownView, plant3d, plantGeometry, plantRaycast, revealPlant, unpackGeometry, uploadPlant, type JobOut, type PlantJob } from './plant3d';
-import { reefShape } from './coral3d';
+import { REEF1, reefShape } from './coral3d';
 import { ornamentShape } from './ornament3d';
 import { CELL_N, NOISE_N, gritUniforms } from './gritTex';
 import { stoneCap } from './stonecap';
@@ -586,8 +586,8 @@ float gritK() {
   if (t == 15) { p = vec3(p.x, atan(p.z, p.y), length(p.yz)); t = 6; }  // solid wood (woodsdf.ts): (along, u, v) round the limb
   // stones 1-5 share ONE gStone call (roughness and cracks picked first): the D3D compiler inlines each call site, and
   // five copies of its crack search made this program take 10-22 s to link on a first visit (lane E1 / EF1)
-  if ((t >= 1 && t <= 5) || t == 13 || t == 14) {
-    float rough = t == 1 ? 0.25 : t == 2 ? 0.6 : t == 3 ? 1.1 : t == 4 ? 1.4 : t == 13 ? 1.3 : t == 14 ? 1.6 : 0.4, cracks = t == 1 ? 0.3 : t == 2 ? 1.0 : t == 3 ? 0.6 : t == 4 ? 0.35 : t == 13 ? 0.15 : t == 14 ? 0.2 : 0.5;
+  if ((t >= 1 && t <= 5) || t == 13 || t == 14 || t == 16) {
+    float rough = t == 1 ? 0.25 : t == 2 ? 0.6 : t == 3 ? 1.1 : t == 4 ? 1.4 : t == 13 ? 1.3 : t == 14 ? 1.6 : t == 16 ? 1.7 : 0.4, cracks = t == 1 ? 0.3 : t == 2 ? 1.0 : t == 3 ? 0.6 : t == 4 ? 0.35 : t == 13 ? 0.15 : t == 14 ? 0.2 : t == 16 ? 0.04 : 0.5;
     k = gStone(q, px, rough * (1.0 + 2.2 * tx), cracks * (1.0 + 1.5 * tx));
     if (t == 5) {  // slate: fissures along the layers over the fine grain
       float e = abs(gN(vec3(p.x * 0.02, p.y * 0.35, p.z * 0.02)) * 2.0 - 1.0), m = smoothstep(0.4, 0.6, gN(p * 0.03 + 4.0));
@@ -613,10 +613,28 @@ float gritK() {
   else if (t == 12) k = 1.0 + (gF(q * 0.06) - 0.5) * 0.18 + 0.22 * smoothstep(0.55, 0.7, gN(q * 0.6 + 5.0)) * gFade(0.6, px); // soft: pale polyp fuzz
   // relief (lane HS): the same detail as a height field in mm, darker = deeper (pits, cracks, bark furrows, grain);
   // gritN bends the lighting normal by its slope, so the key light picks the detail out instead of it being paint only
-  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14;  // stones and wood set gHt themselves
+  bool own = (t >= 1 && t <= 6) || t == 13 || t == 14 || t == 16;  // stones and wood set gHt themselves
   if (!own) gHt = t == 9 ? 0.0 : (k - 1.0) * (t == 7 ? 0.6 : t >= 11 ? 0.8 : 1.0);
   gHt *= 1.0 + 1.5 * tx;
   return k;
+}
+// R416 pass 2 (?reef1=2): live rock (kind 16) recoloured per pixel. The vertex colours carry the coralline patches
+// (render/coral3d.ts rockGeo1: red-magenta over green-tan, so red/green picks them out) at ~5 mm vertex spacing, which
+// read as soft blobs; here their edges break into crust spots and satellite dots ~1-4 mm across, the crust gets its
+// grain, and bare rock a mottled green-olive biofilm (photos: research/screens/R416/README.md). Every other kind: c unchanged.
+vec3 gritC(vec3 c) {
+  if (int(vGrit.w + 0.5) != 16) return c;
+  vec3 p = gR * vGrit.xyz; float px = length(fwidth(vGrit.xyz));
+  float lum = dot(c, vec3(0.299, 0.587, 0.114)) + 1e-4, w = smoothstep(1.2, 1.9, c.r / max(c.g, 1e-3));
+  float fd = gFade(0.3, px), n = 0.65 * (gN(p * 0.3) - 0.5) + 0.35 * (gN(p * 0.75 + 2.0) - 0.5);  // spots ~1.5-3 mm
+  float crust = smoothstep(0.45, 0.55, 0.7 * w + 2.0 * n * fd + 0.08);                                      // patch edges in spots, bare holes inside
+  float dots = smoothstep(0.7, 0.75, gN(p * 0.8 + 7.0)) * smoothstep(0.02, 0.3, w) * (1.0 - w) * gFade(0.8, px); // satellite dots
+  vec3 bare = lum * vec3(1.1, 1.0, 0.8), cor = lum * vec3(1.75, 0.62, 0.95);
+  vec3 o = mix(c, bare, clamp(w - crust, 0.0, 1.0));
+  o = mix(o, cor, dots * 0.85);
+  o *= 1.0 + crust * (gN(p * 0.6 + 3.0) - 0.5) * 0.4 * gFade(0.6, px);                                       // crust grain
+  float film = smoothstep(0.42, 0.6, gF(p * 0.09 + 11.0)) * (1.0 - max(crust, dots));
+  return mix(o, lum * vec3(0.78, 1.0, 0.6), 0.55 * film);                                                     // biofilm
 }
 // the normal n bent by the slope of gHt across the screen (Mikkelsen's bump mapping from derivatives, no tangents
 // needed); P = the world position in mm. Slopes are capped so sub-pixel noise cannot flip a facet.
@@ -676,7 +694,7 @@ const solidLook = (k: number) => (sh: THREE.WebGLProgramParametersWithUniforms) 
   sh.vertexShader = 'attribute vec4 aGrit;\nvarying vec4 vGrit;\nattribute float aNoAlg;\nvarying float vNoAlg;\n' + sh.vertexShader.replace('vGlassW = ', 'vGrit = aGrit; vNoAlg = aNoAlg; vGlassW = ');
   // condition view (lane AL, render/algae.ts): algae keyed to the piece's seeded local position, none on corals
   sh.fragmentShader = 'varying float vNoAlg;\n#define ALG_MASK (1.0 - vNoAlg)\n#define ALG_POS vGrit.xyz\n' + GRIT + sh.fragmentShader
-    .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb *= gritK();')
+    .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = gritC(diffuseColor.rgb) * gritK();')
     .replace('#include <dithering_fragment>', `#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb *= ${k.toFixed(2)};`);
 };
 /** The solid material's glass clip planes and pre-lighting patch, for a material of its own (the textured 3D backdrop, render/backdrop.ts). */
@@ -684,6 +702,25 @@ export function solidParts(T: Tank) {
   const { planes, patch } = glassClip(T), look = solidLook(0.55);
   return { planes, pre: (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); } };
 }
+/**
+ * R416 pass 3 (?reef1=3): a tone step for reef pieces after the light, as the plants have (PLANT_TONE): corals (grit 11,
+ * 12) get a saturation lift (under a reef light their pigments and fluorescence read rich in the photos, not pastel) with
+ * a knee that tames only the most saturated pixels, and an exposure; live rock (16) an exposure only; both darker toward
+ * the substrate (the rockwork shades its own base). Values as uniforms of one shared object; `?reeftone=sat:1.3;low:0.7`
+ * tries others on a dev page. Off (no flag): the block is not compiled in, the solid shader is the old one.
+ */
+export const REEFTONE = { sat: 1.3, ks: 0.82, rs: 0.45, coral: 0.95, rock: 0.92, low: 0.68 };
+if (import.meta.env?.DEV && typeof location !== 'undefined') for (const kv of (new URLSearchParams(location.search).get('reeftone') ?? '').split(';').filter(Boolean)) { const [k, x] = kv.split(':'); if (k in REEFTONE) (REEFTONE as Record<string, number>)[k] = +x; }
+const reefTonePost = (sh: THREE.WebGLProgramParametersWithUniforms) => {
+  const f = (x: number) => x.toFixed(3), R = REEFTONE;
+  sh.fragmentShader = sh.fragmentShader.replace('if (uMapOn > 0.5 && uSub > 0.5)', `{ int rtK = int(vGrit.w + 0.5);
+  if (rtK == 11 || rtK == 12 || rtK == 16) { vec3 rtW = vec3(0.2126, 0.7152, 0.0722); bool rtC = rtK != 16;
+    vec3 rtX = rtC ? max(mix(vec3(dot(outgoingLight, rtW)), outgoingLight, ${f(R.sat)}), 0.0) : outgoingLight;
+    float rtM = max(rtX.r, max(rtX.g, rtX.b)), rtS = rtM > 1e-4 ? (rtM - min(rtX.r, min(rtX.g, rtX.b))) / rtM : 0.0;
+    if (rtS > ${f(R.ks)}) rtX = mix(vec3(dot(rtX, rtW)), rtX, (${f(R.ks)} + (rtS - ${f(R.ks)}) * ${f(R.rs)}) / rtS);
+    outgoingLight = rtX * (rtC ? ${f(R.coral)} : ${f(R.rock)}) * mix(${f(R.low)}, 1.0, smoothstep(0.0, 0.55, vAqP.y / max(uWater.y, 1.0))); } }
+  if (uMapOn > 0.5 && uSub > 0.5)`);
+};
 export function solidMaterial(T: Tank) {
   const k = glassKey(T);
   let m = glassMats.get(k);
@@ -695,8 +732,8 @@ export function solidMaterial(T: Tank) {
   // the lighting pass (render/lighting.ts aqPatch) takes over onBeforeCompile and runs userData.pre first
   const pre = (sh: THREE.WebGLProgramParametersWithUniforms) => { patch(sh); look(sh); };
   m.onBeforeCompile = pre;
-  m.customProgramCacheKey = () => 'glass-clip';
-  Object.assign(m.userData, { keep: true, solid: true, pre });
+  m.customProgramCacheKey = () => REEF1.v3 ? 'glass-clip-rt' : 'glass-clip';
+  Object.assign(m.userData, { keep: true, solid: true, pre }, REEF1.v3 ? { post: reefTonePost } : {});
   return remember(glassMats, k, m, 16, x => x.dispose());
 }
 
@@ -1594,14 +1631,17 @@ function seatCoralsOn(S: TankSetup) {
   }
 }
 seatHook.corals = seatCorals;
+seatHook.firstSight = () => REEF1.v3; // R416 pass 3: the flag's rock shapes differ from the ones a saved scene's corals were seated on
 
 /**
  * HS-DROP (Nathan 2026-11-28): every raised piece of hardscape (not in `hold`) falls straight down until some point of
  * its underside meets another piece or the ground. Its underside and what is under it are sampled on a 5 x 5 grid over
- * its footprint; one touching point is enough to hold it (no tipping). Lowest pieces first, so a stack comes down together.
+ * its footprint; one touching point stops the fall (no tipping). Lowest pieces first, so a stack comes down together.
+ * R273: a piece that comes to rest on other pieces then nests up to 1 in further until it is held under its middle
+ * (nestForContact); `nest` = false skips that (tests compare against plain HS-DROP).
  */
-export function seatHardscape(S: TankSetup, hold = new Set<number>()) { return coarsePlacement(() => seatHardscapeOn(S, hold)); }
-function seatHardscapeOn(S: TankSetup, hold: Set<number>) {
+export function seatHardscape(S: TankSetup, hold = new Set<number>(), nest = true) { return coarsePlacement(() => seatHardscapeOn(S, hold, nest)); }
+function seatHardscapeOn(S: TankSetup, hold: Set<number>, nest: boolean) {
   const T = S.tank, solid = S.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial');
   const meshes = new Map<number, THREE.Mesh>();
   for (const it of solid) { const m = itemMesh(S, T, it); if (m) { m.updateMatrixWorld(true); meshes.set(it.id, m); } }
@@ -1619,10 +1659,56 @@ function seatHardscapeOn(S: TankSetup, hold: Set<number>) {
       const g = groundHeight(S, T, x, -z), rock = restingTop(others, x, -z, under + 1) ?? -Infinity, top = Math.max(g, rock);
       if (under - top < drop) { drop = under - top; onGround = g >= rock; }
     }
-    if (!(drop > 2) || !Number.isFinite(drop)) continue;
-    const d = onGround ? it.lift : Math.min(drop, it.lift); // on the floor: lift 0, sunk into the bed like any floor piece
+    if (!Number.isFinite(drop)) continue;
+    let d = drop > 2 ? (onGround ? it.lift : Math.min(drop, it.lift)) : 0; // on the floor: lift 0, sunk into the bed like any floor piece
+    if (nest && it.lift - d > 2) d += nestForContact(S, b, self, others, d); // R273: still raised, so it rests on rock: settle until it is held
+    if (d <= 0) continue;
     it.lift = Math.round(it.lift - d) <= 2 ? 0 : Math.round(it.lift - d);
     self.matrixWorld.premultiply(new THREE.Matrix4().makeTranslation(0, -d, 0));
   }
+}
+
+/** R273: a touching underside point is within this of what is under it (0.25 in, as in render/contactScore.ts). */
+const TOUCH_GAP = 6.4;
+/** R273: the touching points must span at least this share of the underside's plan hull. */
+export const MIN_CONTACT_SPREAD = 0.25;
+/** R273: the deepest a piece may nest into the pieces under it to get there: a fifth of its height, at most 1 in. */
+const MAX_NEST = (h: number) => Math.min(0.2 * h, 25.4);
+const hull2 = (p: [number, number][]): [number, number][] => {
+  const a = p.slice().sort((u, v) => u[0] - v[0] || u[1] - v[1]); if (a.length < 3) return a;
+  const cr = (o: number[], q: number[], r: number[]) => (q[0] - o[0]) * (r[1] - o[1]) - (q[1] - o[1]) * (r[0] - o[0]);
+  const lo: [number, number][] = [], up: [number, number][] = [];
+  for (const q of a) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = a.length - 1; i >= 0; i--) { const q = a[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const hullArea = (h: [number, number][]) => { let s = 0; for (let i = 0; i < h.length; i++) { const [x0, y0] = h[i], [x1, y1] = h[(i + 1) % h.length]; s += x0 * y1 - x1 * y0; } return Math.abs(s) / 2; };
+const inHull = (h: [number, number][], x: number, y: number) => { if (h.length < 3) return false; let pos = 0, neg = 0; for (let i = 0; i < h.length; i++) { const [x0, y0] = h[i], [x1, y1] = h[(i + 1) % h.length], c = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0); if (c > 1e-6) pos++; else if (c < -1e-6) neg++; } return !(pos && neg); };
+
+/**
+ * R273 (VH, widening R211's HS-DROP): one touching point holds a falling piece, but a rock that rests on a single point or an
+ * edge with its middle out over nothing reads as floating (VR0 scoring 12-02: the stacked rocks were the pieces whose
+ * centre fell outside their support). So a raised piece that has landed on others settles a little further, nesting into
+ * them (rocks are rounded, they sit in each other) until the points that touch surround its middle and span at least
+ * MIN_CONTACT_SPREAD of its underside. If that takes more than MAX_NEST it stays where it landed: an arch or a bridge
+ * across two rocks is allowed to rest on its ends. Returns the extra drop (mm, 0 = none), after `d0` already dropped.
+ * Samples: a 9 x 9 grid over the piece's plan box. Idempotent: once held, the next seat finds nothing more to do.
+ */
+export function nestForContact(S: TankSetup, b: THREE.Box3, self: THREE.Object3D, others: THREE.Object3D[], d0: number): number {
+  const N = 9, up = new THREE.Raycaster(), pts: { x: number; z: number; gap: number }[] = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = b.min.x + (b.max.x - b.min.x) * (0.05 + 0.9 * i / (N - 1)), z = b.min.z + (b.max.z - b.min.z) * (0.05 + 0.9 * j / (N - 1));
+    up.set(V(x, -1e5, z), V(0, 1, 0));
+    const u = up.intersectObject(self, false)[0]?.point.y; if (u == null) continue;
+    const under = u - d0, g = groundHeight(S, S.tank, x, -z), rock = restingTop(others, x, -z, under + 1) ?? -Infinity;
+    pts.push({ x, z, gap: under - Math.max(g, rock) });
+  }
+  if (pts.length < 3) return 0;
+  const all = hullArea(hull2(pts.map(p => [p.x, p.z]))), cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+  const held = (e: number) => { const t = hull2(pts.filter(p => p.gap - e < TOUCH_GAP).map(p => [p.x, p.z])); return inHull(t, cx, cz) && hullArea(t) >= MIN_CONTACT_SPREAD * all; };
+  if (held(0)) return 0;
+  const cap = MAX_NEST(b.max.y - b.min.y);
+  for (const e of [...new Set(pts.map(p => p.gap - TOUCH_GAP + 0.5).filter(e => e > 0 && e <= cap))].sort((p, q) => p - q)) if (held(e)) return Math.ceil(e);
+  return 0;
 }
 seatHook.hardscape = seatHardscape;

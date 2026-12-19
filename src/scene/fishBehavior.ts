@@ -3,6 +3,7 @@
 // is not, and a species in neither swims as before. Judgement from the care sheets and field notes (research/substrate-depth-2026-11-12.md
 // for the burrowers); no number here is a measured share, they set how OFTEN and how HARD, not what is true.
 import type { Grain } from './types';
+import { gulpOn } from '../behavior/params';
 
 /** Hovering: the body nearly still, the pectorals fanning, small drifts, then on again (labyrinth fish, dwarf cichlids, hatchets, pea puffers). */
 export interface HoverSpec {
@@ -238,7 +239,7 @@ export const HABIT: Record<string, HabitSpec> = {
  * C. aeneus "1 to 45 times per hour"; each row's range and basis is in research/air-gulping.md. Nathan accepted estimates here (2026-11-27)
  * because the rate only paces an animation: it feeds no verdict, cost or advice, and the app must never show it as a fact.
  */
-export interface GulpSpec { perHour: number; night?: number; dart?: boolean }
+export interface GulpSpec { perHour: number; night?: number; dart?: boolean; /** R145 round 2: acts only with ?bhgulp until Nathan approves it */ trial?: boolean }
 const CORY: GulpSpec = { perHour: 4, night: 1.3 };
 export const GULP: Record<string, GulpSpec> = {
   // labyrinth fish: obligate air-breathers, a slow rise from mid-water, a gulp, a slow sink back
@@ -247,15 +248,19 @@ export const GULP: Record<string, GulpSpec> = {
   // corydoras: intestinal air-breathing, a dash straight up from the floor and back down
   bronzecory: CORY, pepperedcory: CORY, pandacory: CORY, pygmycory: CORY, sterbai: CORY, saltpepper: CORY, falsejulii: CORY,
   // armoured suckermouths: air held in the stomach / an esophageal pouch, mostly when the water is short of oxygen.
-  // NOT SEEN YET: they cling (render/cling.ts) and the herps below crawl (render/crawl.ts), so the swim sim never runs them; these rows wait for a trip there
-  pleco: { perHour: 1, night: 1.5 }, bristlenose: { perHour: 1, night: 1.5 }, oto: { perHour: 2 },
+  // They cling (render/cling.ts), so the swim sim never runs them: their trip is render/clingGulp.ts, behind ?bhgulp (R145 round 2, 2026-12-18).
+  // Pleco: da Cruz et al. 2013 (Pterygoplichthys anisitsi, PMID 22825808, abstract opened) 2-5 air breaths an hour in normoxia, high activity at night (night factor: judgement).
+  pleco: { perHour: 2, night: 1.5 }, bristlenose: { perHour: 1.5, night: 1.5 }, oto: { perHour: 2 },
   // others
   kuhli: { perHour: 1.5, night: 1.5 }, clownknife: { perHour: 8, dart: false }, bichir: { perHour: 4, night: 1.5 },
+  // herps: the dwarf frog's trip is its own (crawlPace tripS, render/crawl.ts); the axolotl and the newt do not move in the sim yet, so these rows are reference only
   adf: { perHour: 4 }, axolotl: { perHour: 3 }, firenewt: { perHour: 2 },
+  // R145 round 2 (2026-12-18), behind ?bhgulp: FishBase "Obligate air-breathing (Ref. 126274)"; a labyrinth fish like the gouramis (Burggren 1979: three-spot 12 breaths/h at 81 F)
+  paradisefish: { perHour: 12, trial: true },
 };
 /** The GULP entry for this tank, or undefined: `dark` = no tank light (the night rate applies). */
 export const gulpFor = (id: string, bottom: boolean, dark: boolean): { perHour: number; dart: boolean } | undefined => {
-  const g = GULP[id]; if (!g || !(g.perHour > 0)) return undefined;
+  const g = GULP[id]; if (!g || !(g.perHour > 0) || (g.trial && !gulpOn())) return undefined;
   return { perHour: g.perHour * (dark ? g.night ?? 1 : 1), dart: g.dart ?? bottom };
 };
 
