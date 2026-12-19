@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { hardFor } from './hardSurface';
 import { makeSwimSim } from '../scene/swimSim';
-import { bhOnFor, liveSimFlags, hiddenLayers, levelsOn } from '../behavior/params';
+import { bhOnFor, liveSimFlags, hiddenLayers, levelsOn, gulpOn } from '../behavior/params';
 import { bhLib, lvLib } from '../behavior/lazy';
 import { STRIKE } from './strikeDrive';
 import { FINART } from './finArt';
@@ -99,6 +99,7 @@ export class Roam {
       if (bhAny && !L) return; // the behavior code is still loading (a separate chunk): the fish stay where they are for a moment
       this.sim = L ? L.makeMixedSim(specs, field, this.seed, world, bhOnFor) : makeSwimSim(specs, field, this.seed, liveSimFlags()); this.key = key;
       if (bhAny) (window as unknown as { __bhSim?: unknown }).__bhSim = this.sim; // dev: the mixed sim, for minds and startle tests in the console
+      if (gulpOn()) (window as unknown as { __swimSim?: unknown }).__swimSim = this.sim; // R145 dev (?bhgulp only): __swimSim.gulp(id) sends a fish up for air now, for screenshots
       if (!this.eventsOn) this.sim.setEvents(false);
       this.zMid = (wf.field.min[2] + wf.field.max[2]) / 2; this.xr = [wf.field.min[0], wf.field.max[0]]; this.yr = [wf.field.min[1], wf.field.waterTop];
       this.ms = performance.now() - t0;
