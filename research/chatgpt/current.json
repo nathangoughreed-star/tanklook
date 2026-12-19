@@ -1272,15 +1272,15 @@
       "priority": 4
     },
     "R273": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
+      "action": "Lane R273 (Opus): port 65a661d85 contact diagnostic, add minimum-contact-area rule for rocks",
       "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-19T01:20:20Z",
+      "verified": "2026-12-19T03:30:39Z",
       "waitsFor": [
         "capacity:lanes:yourarium",
         "after:2026-12-19T04:00Z"
