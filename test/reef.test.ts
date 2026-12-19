@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reefShape } from '../src/render/coral3d';
+import { REEF1, reefShape } from '../src/render/coral3d';
 import { defaultScene } from '../src/scene/defaults';
 import { LIBRARY, itemDims, makeItem, starterItems } from '../src/scene/items';
 import { defaultSetup } from '../src/scene/defaults';
@@ -55,5 +55,24 @@ describe('Reef starter set (lane I, 2026-10-14)', () => {
       for (const i of items.filter(i => i.kind === 'coral')) expect(i.lift + itemDims(i)[1]).toBeLessThanOrEqual(s.tank.H); // under the top
     }
     expect(new Set(sets.map(a => JSON.stringify(a))).size).toBe(4);
+  });
+});
+
+describe('R416 photo-matched reef look (?reef1=1)', () => {
+  const sig = (v: string) => { const g = reefShape(v, 7, 150), p = g.attributes.position.array, c = g.attributes.color.array; let a = 0; for (let i = 0; i < p.length; i += 97) a += p[i]; for (let i = 0; i < c.length; i += 89) a += c[i]; return [p.length, Math.round(a * 1000)]; };
+  const R1 = ['liverock', 'acropora', 'montipora', 'mushroom', 'leather', 'zoanthid'];
+  it('builds every piece with finite positions and colours in 0..1, and differs from the default look', () => {
+    const off = R1.map(sig);
+    REEF1.on = true;
+    try {
+      for (const v of R1) {
+        const g = reefShape(v, 7, 150), p = g.attributes.position.array, c = g.attributes.color.array;
+        expect(p.every(Number.isFinite), v).toBe(true);
+        expect(c.every(x => x >= 0 && x <= 1.0001), v).toBe(true);
+        g.computeBoundingBox(); expect(g.boundingBox!.min.y, v).toBeCloseTo(0, 3);
+      }
+      expect(R1.map(sig)).not.toEqual(off);
+    } finally { REEF1.on = false; }
+    expect(R1.map(sig)).toEqual(off); // flag off again: exactly the default shapes
   });
 });
