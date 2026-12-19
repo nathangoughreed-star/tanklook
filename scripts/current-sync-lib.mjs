@@ -82,3 +82,27 @@ export function suffixSha(name) { return (String(name || '').match(/-([0-9a-f]{7
 
 /** Honest source status for a fetch (F3): `ok` only when the fetch itself succeeded; an old remote-tracking ref that merely EXISTS is `cached`, never fresh. */
 export function fetchStatus({ fetched, haveRef }) { return fetched ? (haveRef ? 'ok' : 'failed') : haveRef ? 'cached' : 'failed'; }
+
+/** Names an entry's text points at (`ready/<name>` or `failed/<name>`): a name ends where the token ends. A trailing dot is sentence punctuation, not part of the name. (review 2026-12-17, F1) */
+export function queueNamesIn(text) {
+  return [...new Set([...String(text || '').matchAll(/(?:ready|failed)\/([\w.-]+)/g)].map(m => m[1].replace(/\.+$/, '')).filter(Boolean))];
+}
+
+/** Bind each REQUIRED queue entry name to the commit its suffix names (review 2026-12-17, F1). cat-file only proves a prefix is some commit; the entry is proved by
+ *  (a) a ready/ or failed/ ref of exactly that name whose tip is, or contains, that commit, or (b) main's own merge record for exactly that name ("merge ready/<name>")
+ *  that contains it. An entry that cannot be bound is UNVERIFIED, and one unverified required entry means NO stage may be derived from the rest.
+ *  io = { canon(sha)->full id|null (ambiguous or unknown => null), tipOf(name)->full id|null, isAnc(a, b)->bool, mergeOf(name)->full id|null }.
+ *  Returns { shas: [full ids] (only when every entry is bound), unverified: [{ name, why }] }. */
+export function bindQueueEntries(names, io) {
+  const bound = [], unverified = [];
+  for (const name of names) {
+    const raw = suffixSha(name), c = raw ? io.canon(raw) : null;
+    if (!raw) { unverified.push({ name, why: 'the name carries no 7-40 digit commit suffix' }); continue; }
+    if (!c) { unverified.push({ name, why: 'the suffix is not one unambiguous commit' }); continue; }
+    const tip = io.tipOf(name), merge = io.mergeOf(name);
+    if (tip && (tip === c || io.isAnc(c, tip))) { bound.push(c); continue; }
+    if (merge && io.isAnc(c, merge)) { bound.push(c); continue; }
+    unverified.push({ name, why: tip || merge ? 'the entry on record does not contain that commit' : 'no queue ref and no merge record of this name' });
+  }
+  return unverified.length ? { shas: [], unverified } : { shas: [...new Set(bound)], unverified };
+}

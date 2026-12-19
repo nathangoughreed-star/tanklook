@@ -16,6 +16,7 @@ import { fromUnit, toUnit, volume, IN } from '../scene/physics';
 import { setLid, lidLocked, takeStandNote, clearStandNote, setDoors, doorLocked, type DoorKind } from '../scene/tankEdit';
 import { lockNote } from '../scene/integrated';
 import { lockObject, unlockObject, isLocked } from '../scene/locks';
+import { keepTreeOn } from '../scene/keepFlag';
 import { placementOf, putOnFloor, putOnStand, putOnMyFurniture, putOnFurniture, minTop, setStandProduct, type Placement } from '../scene/placement';
 import { standsFor, standOf, standMatch, standProduct, standRatingLine, standCheck, GENERIC_STAND_NOTE, type StandProduct } from '../data/stands';
 import { tankKind, type SetupKind } from '../scene/pickerKind';
@@ -118,8 +119,10 @@ export function TankSection({ store, onPicker, onMaker, libN }: { store: Store; 
         <div class="hint">{card.note}</div>
         <div class="acts-row">
           {card.kind === 'commercial' ? <button type="button" class="btn sm" onClick={() => onMaker({ how: 'copy' })}>Make a custom tank from this…</button> : null}
-          <button type="button" class={`btn sm${card.locked ? ' on' : ''}`} aria-pressed={card.locked} title="Use this one for sure: Discover and Suggest keep this tank"
-            onClick={() => store.edit(s => { s.locks = isLocked(s, 'tank') ? unlockObject(s, 'tank') : lockObject(s, 'tank'); })}><Icon name="lock" /> {card.locked ? 'Used for sure' : 'Use this one for sure'}</button>
+          {keepTreeOn()   // R386 C4: the Keep card (Discover > Keep, Tank row) is the one place to keep or release the tank
+            ? <span class="hint" data-keephint="tank"><Icon name="lock" /> {card.locked ? 'Kept everywhere. Release it in Discover > Keep.' : 'To keep this tank, use Discover > Keep.'}</span>
+            : <button type="button" class={`btn sm${card.locked ? ' on' : ''}`} aria-pressed={card.locked} title="Use this one for sure: Discover and Suggest keep this tank"
+              onClick={() => store.edit(s => { s.locks = isLocked(s, 'tank') ? unlockObject(s, 'tank') : lockObject(s, 'tank'); })}><Icon name="lock" /> {card.locked ? 'Used for sure' : 'Use this one for sure'}</button>}
         </div>
       </Group>
 
@@ -433,9 +436,10 @@ export function TankPicker({ store, preview, onClose, onChosen, onMaker, libN }:
         {r.inUse || r.owned ? <div class="pills">{r.inUse ? <Pill tone="accent">In use</Pill> : null}{r.owned ? <Pill tone="ok">Owned</Pill> : null}</div> : null}</span>
       <span class="acts">
         {r.custom ? <><button type="button" class="btn sm ghost" onClick={e => { e.stopPropagation(); onMaker({ how: 'lib', id: r.custom!.id }); }}>Edit</button></> : null}
-        <button type="button" class={`btn icon sm ghost lockbtn${r.locked ? ' on' : ''}`} aria-pressed={r.locked} disabled={!r.inUse}
-          title={r.inUse ? (r.locked ? 'Used for sure: Discover and Suggest keep this tank. Click to release.' : 'Use this one for sure') : 'Choose this tank first, then lock it'}
-          onClick={e => { e.stopPropagation(); store.edit(s => { s.locks = isLocked(s, 'tank') ? unlockObject(s, 'tank') : lockObject(s, 'tank'); }); }}><Icon name="lock" /></button>
+        {keepTreeOn() ? (r.locked ? <span class="lockbtn on static" title="Kept. Release it in Discover > Keep."><Icon name="lock" /></span> : null)   // R386 C4: kept or released in the Keep card
+          : <button type="button" class={`btn icon sm ghost lockbtn${r.locked ? ' on' : ''}`} aria-pressed={r.locked} disabled={!r.inUse}
+            title={r.inUse ? (r.locked ? 'Used for sure: Discover and Suggest keep this tank. Click to release.' : 'Use this one for sure') : 'Choose this tank first, then lock it'}
+            onClick={e => { e.stopPropagation(); store.edit(s => { s.locks = isLocked(s, 'tank') ? unlockObject(s, 'tank') : lockObject(s, 'tank'); }); }}><Icon name="lock" /></button>}
       </span>
     </div>
   );

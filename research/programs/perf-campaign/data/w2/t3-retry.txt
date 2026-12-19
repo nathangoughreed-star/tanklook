@@ -1,0 +1,6 @@
+exit 1
+Report: research/programs/perf-campaign/data/w2/t3-retention.json
+
+--stderr--
+Error: Browser exited 0
+    at file:///C:/Users/nreed/Glass%20Box/.claude/worktrees/perf-campaign-12-17-ed5d40/scripts/perf-retention.mjs:34:113

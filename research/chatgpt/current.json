@@ -204,12 +204,16 @@
       "next": "claude",
       "state": "capacity",
       "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:18:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)"
+      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 6
     },
     "R7": {
       "stage": "closed",
@@ -340,12 +344,16 @@
       "next": "claude",
       "state": "capacity",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:19:22Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
-      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it"
+      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 7
     },
     "R148": {
       "stage": "live",
@@ -834,21 +842,22 @@
     },
     "R300": {
       "stage": "implementing",
-      "next": "claude",
-      "action": "gov20 code landed (ready/po1-gov20-f828fe9b0, ancestor of origin/main; opt-in ?po1=gov20, defaults unchanged). Request not finished: P2-P4 landed as docs; P5, P6, P7 and the remaining P3 retests continue; Nathan dogfoods gov20 via R296 once he runs it",
-      "state": "background",
-      "blocker": null,
-      "verified": "2026-12-17T16:00:00Z",
+      "next": "nathan",
+      "action": "One-button Chrome trace command prepared 12-18 (scripts/trace-orbit.ps1, queued) and posted as do-ticket R406-trace. Next: Nathan runs it once; then a matched heavy-scene-load test. No default change authorized.",
+      "state": "nathan-decision",
+      "blocker": "Nathan runs the one-button trace (do-ticket R406-trace)",
+      "verified": "2026-12-18T17:20:20Z",
       "evidence": [
         "gh#5",
         "decisions.md 12-04 row"
       ],
       "note": "Decision: gov20 only (Nathan 12-06). 12-04 14:35: review 1 done (watcher exit 0 resumed me in ~1 min). Variants (flags, default off, branch claude/nostalgic-cohen-b5c59e d7485dec, NOT queued as code): unicache (skips redundant uniform re-uploads; 99.9% of 146k calls skipped, pixels identical within A/A) and grain8 (8-tri grains: -24% tris, 1.4% pixels differ, visible tradeoff); C = existing ?fx=-shadows (~2-3 ms) plus governor policy. JOB: node scripts/po1-bench.mjs --plan research/perf/po1/plan-variants.json --dir research/perf/po1/variants --reps 3 --pin under lowprio, log research/perf/po1/variants.log, expected finish ~15:15 local. 12-17 reconcile: gov20 code landed; the rest of the PO1 plan is open. Next check owner: Coordinator 45; no registered mechanism resumes P5-P7 automatically ('No confirmed way to continue' is the honest status)",
-      "question": "Which large-tank speed-ups may you try on your own laggy tank: softer image only while orbiting (gov20, +19-23 % in motion), faceted gravel up close (grain8, about +11-24 % planted), shadows off as a setting, smoother settled swimming at more GPU (cad)?",
-      "recommendation": "Try gov20 first on your own tank; hold grain8 and cad; shadows-off only as an opt-in setting later. unicache is demoted (frame-time spikes).",
-      "reason": "PO1 owner package research/chatgpt/PO1-owner-package-2026-12-05.md, rerun data research/chatgpt/data/PO1-pareto/; ChatGPT reviews 7419480214, 7447568976",
+      "question": "Will you run the one-button trace command once (do-ticket R406-trace) and orbit your big tank for a minute?",
+      "recommendation": "Yes, once, when convenient; it changes no default.",
+      "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself.",
       "tier": "1",
-      "objective": "OBJ-po1-pareto"
+      "objective": "OBJ-po1-pareto",
+      "decision": "blocking"
     },
     "R301": {
       "next": "none",
@@ -1027,11 +1036,11 @@
     },
     "R320": {
       "next": "claude",
-      "action": "PR1: B-18 flag-off build + before/after report after B-17",
-      "state": "dependency",
+      "action": "B-18 landed (5888afa86; NR3 live nitrate shots eb6697d88). R319/B-17 landed earlier, so the dependency is met. Acceptance and a live look are not recorded; owed: bring to Nathan with the shots when he next reviews water/stocking.",
+      "state": "unverified",
       "stage": "implementing",
-      "blocker": "R319 first",
-      "verified": "2026-12-06T06:48:58Z"
+      "blocker": null,
+      "verified": "2026-12-17T19:00:00Z"
     },
     "R321": {
       "next": "none",
@@ -1046,15 +1055,20 @@
     },
     "R322": {
       "next": "claude",
-      "action": "School patch is on by default (his D1 yes, 12-06). Speed-coupled tail beat: he asked 12-14 to tone it down; tuned by RV3, check it live",
+      "action": "School patch default-on (his D1 yes). Tail-beat tone-down tuned by RV3; the R379 live check is DONE (Nathan 12-17 accepted the new movement), so nothing waits on it. Remaining: fold into species.json with the R379 parity test, then a headless live check that the tail beat reads calmer; no question for Nathan unless it fails.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-18T18:24:42Z",
       "objective": "OBJ-r302-backlog",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 15
     },
     "R323": {
       "next": "none",
@@ -1085,41 +1099,56 @@
     },
     "R326": {
       "next": "claude",
-      "action": "Panda cory: \"scoot is good, but they are a bit too active in general\" (12-14). Tuned by RV3; check live, then bring one default yes or no",
+      "action": "Panda cory calm tuning ACCEPTED by Nathan 12-17 (D-20261217182341-dwy34d). Remaining: the species.json fold with parity test (this is the R379 fold); then closed. No further question needed.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-18T18:25:20Z",
       "evidence": [
         "research/programs/behavior.md: R326 prep section (cost, post-LO1 trace)",
         "research/requests.md R379 (his review notes, 12-14)",
         "research/screens/BV1/pandacory-off-vs-on-postlo1-strip.jpg"
       ],
-      "objective": "OBJ-behavior"
+      "objective": "OBJ-behavior",
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 16
     },
     "R327": {
       "next": "claude",
-      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). Bring the defaults as one question after the R379 live check",
+      "action": "Glide, levels, stress spacing: \"looks right\" (12-14). R379 check done; remaining: one default yes/no question for Nathan, prepared with a live-look do-ticket when a lane has capacity (not prepared yet).",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-18T18:25:58Z",
       "objective": "OBJ-locomotion",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 17
     },
     "R328": {
       "next": "claude",
-      "action": "Oscar strike: he watched and \"He just didnt do it\"; mouth breathing to tone down. Tuned by RV3; confirm live that the strike shows, then ask again",
+      "action": "Oscar strike: tuned by RV3. R379 check done (that was panda cory, not the oscar). Remaining: a headless check that the strike shows live, then a do-ticket for Nathan if it does; not started.",
       "state": "capacity",
       "stage": "merged",
-      "blocker": "batched with the R379 live check",
-      "verified": "2026-12-15T21:20:22Z",
+      "blocker": "capacity: one lane at a time (weekly allowance 80% used); the R379 prerequisite is met",
+      "verified": "2026-12-18T18:26:37Z",
       "objective": "OBJ-articulation",
       "evidence": [
         "research/requests.md R379 (his review notes, 12-14)"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 18
     },
     "R329": {
       "next": "unknown",
@@ -1138,11 +1167,11 @@
     },
     "R330": {
       "next": "chatgpt",
-      "action": "Research request files research/programs/requests/RR-*.md; answers as GitHub issues (template Research answer, label research)",
+      "action": "12-17 reconciliation against GitHub issues finished; no Claude step open. ChatGPT continues the backlog (RR-AX-2 gh#12 draft, RR-CN-1 via the exchange). Claude integration of gh#9 and gh#13-15 into research/bio is capacity-gated with the locomotion lane.",
       "state": "background",
       "stage": "implementing",
       "blocker": null,
-      "verified": "2026-12-06T11:26:09Z",
+      "verified": "2026-12-18T17:15:32Z",
       "objective": "OBJ-research"
     },
     "R387": {
@@ -1160,18 +1189,19 @@
       "note": "Nathan 12-16: ship with the soft door gap (decisions.md)"
     },
     "R386": {
-      "next": "claude",
-      "state": "executing",
-      "stage": "approved",
-      "action": "Keep tree in three stages (lane r386-keep-tree): stage A on main (no UI change); stage B (guard) next, then C (card); switch off until result review",
-      "verified": "2026-12-16T17:26:22Z",
+      "next": "none",
+      "state": "finished",
+      "stage": "closed",
+      "action": "Stages A to C4 accepted by Nathan 12-17 (D-20261217182341-omgmr1); stays behind ?keeptree, not a default. Default-on is a separate decision, not yet asked.",
+      "verified": "2026-12-17T18:40:00Z",
       "tier": 1,
       "evidence": [
         "research/design/R386-keep-tree.md",
         "research/design/R386-plan-1-review-2026-12-15.md",
         "research/decisions.md 12-16 row: Nathan \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0, 2026-12-16T12:37:30Z, answering C43 question 2: build the Keep tree as corrected and pictured)"
       ],
-      "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)"
+      "note": "Nathan 12-16 \"Yes to all recommended\" (uuid df97f20a-bfbf-43d9-8c00-dfe138e409b0)",
+      "blocker": null
     },
     "R268": {
       "next": "none",
@@ -1220,18 +1250,26 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-18T18:19:54Z",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 8
     },
     "R180": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Hang-on-back filter on polygon tanks: reproduce the snap-back, then fix",
-      "blocker": "priority 1 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "action": "R180 built and queued; verify polygon-tank HOB drag on live after it lands",
+      "blocker": "queued ready/c46-r180-909296943; lands when the merge train is green",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-18T20:31:39Z",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 4
     },
     "R273": {
       "next": "claude",
@@ -1242,7 +1280,11 @@
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-15T21:03:51Z"
+      "verified": "2026-12-18T18:17:56Z",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 5
     },
     "R389": {
       "next": "none",
@@ -1386,12 +1428,16 @@
       "stage": "proposed",
       "action": "Fin motion and ray shading: authorized 12-01 (\"i would like to try all of what you said\"). Check what later fin work covered, then do the rest",
       "tier": 1,
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-18T18:22:33Z",
       "blocker": "owed-work order 12-15: Nathan \"Do not restart all neglected work simultaneously\"",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/requests.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 12
     },
     "R275": {
       "next": "claude",
@@ -1412,12 +1458,16 @@
       "stage": "approved",
       "action": "Correct the QA1 writeup: the other-tab recovery copy goes after a retry; no data is lost",
       "tier": 3,
-      "verified": "2026-12-15T22:14:00Z",
+      "verified": "2026-12-18T18:27:02Z",
       "blocker": "priority after the owed-work order: a one-line document correction, batched with the next docs change",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes"
+      "note": "Coordinator decision 12-15: the code already does this and no data is lost, so only the document changes",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 19
     },
     "R279": {
       "next": "nathan",
@@ -1452,10 +1502,14 @@
       "stage": "approved",
       "action": "Apply the six onboarding rules to the older species together with R142; multi-angle photos missing for the 8 marine fish",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:20:38Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 9
     },
     "R190": {
       "next": "claude",
@@ -1463,10 +1517,14 @@
       "stage": "implementing",
       "action": "Remaining Behind Glass cues: moss on rock and wood, denser planting, small-fish school at the back (depth haze needs his side-by-side yes)",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:21:10Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 10
     },
     "R272": {
       "next": "claude",
@@ -1474,11 +1532,15 @@
       "stage": "implementing",
       "action": "Water depth colour (V18): APPROVED on by default, Nathan 12-03 \"i approved it\". Check in moving water and on a blackwater tank, then turn it on",
       "blocker": "first water item after the room look lands (same files)",
-      "verified": "2026-12-15T21:14:40Z",
+      "verified": "2026-12-18T18:21:51Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/decisions.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 11
     },
     "R348": {
       "next": "claude",
@@ -1486,22 +1548,31 @@
       "stage": "approved",
       "action": "Discover preview header shows the old cost without saying so: label it",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:16:31Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 2
     },
     "R215": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "implementing",
-      "action": "Room realism continues as R387 (ER1 room form study); RR4 to RR6 are folded into it",
+      "action": "Room realism continues as R387 (ER1 room form study) and the ER2 environment-realism program; next unit E2 instrumentation (Opus steps need Nathan guard-override file). No lane running; started when capacity allows.",
       "objective": "OBJ-visual-realism",
-      "verified": "2026-12-15T21:03:51Z",
-      "blocker": null,
+      "verified": "2026-12-18T18:23:15Z",
+      "blocker": "capacity; weekly allowance 80% used",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 13
     },
     "R373": {
       "next": "claude",
@@ -1516,19 +1587,24 @@
       "note": "Nathan 12-16 answers recorded in decisions.md. Next check owner: Coordinator 45 / lane QA40 when the eel source page can be read; nothing resumes this automatically"
     },
     "R379": {
-      "next": "nathan",
-      "state": "nathan-decision",
-      "stage": "merged",
-      "action": "RV3 calm tuning landed flag-off (?bhsp=pandacory; no default changed). Headless measurement 12-17: rest 56.4% vs 68.6% old, still busier than hoped. Remaining acceptance: Nathan looks at https://tanklook.com/?scene=bh1&bhsp=pandacory against ?bhsp=none (ticket R379-LOOK on his board). Afterwards the calm tuning must be folded into species data with a parity test",
-      "verified": "2026-12-17T16:00:00Z",
+      "next": "claude",
+      "state": "capacity",
+      "stage": "approved",
+      "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
+      "verified": "2026-12-18T18:23:52Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "decision": "optional",
       "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
-      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption)."
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
+      "blocker": "capacity: one lane at a time; weekly allowance 80% used",
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 14
     },
     "R380": {
       "next": "claude",
@@ -1536,10 +1612,14 @@
       "stage": "merged",
       "action": "Live check of the RV3 movement tuning and tap marker on tanklook.com",
       "blocker": "one scripted browser check, batched with the next live checks",
-      "verified": "2026-12-15T21:03:51Z",
+      "verified": "2026-12-18T18:27:43Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
-      ]
+      ],
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 20
     },
     "R353": {
       "next": "unknown",
@@ -1735,17 +1815,18 @@
     },
     "R391": {
       "next": "claude",
-      "state": "executing",
+      "state": "background",
       "stage": "verifying",
-      "action": "Both halves deployed 12-16 14:18Z (rule 96d0d8523, dashboard bd1bb9d); the review is processed; one bounded correction round authorized by Nathan; verify the combined result before bringing it forward for his acceptance",
+      "action": "Conditionally accepted (OR-53). Our correction landed (98b613cc0, rule 96d0d8523). Remaining and owned by the SWP/QA coordinator: verify merged content equals the tested revision and the combined checks still hold, then bring forward for Nathan acceptance.",
       "tier": 1,
-      "verified": "2026-12-16T17:26:22Z",
+      "verified": "2026-12-17T19:00:00Z",
       "evidence": [
         "research/audits/R391-plan-2-review-2026-12-15.md",
         "research/audits/accounting-rule-plan-2026-12-15.md",
         "research/decisions.md"
       ],
-      "note": "Nathan 12-16 12:38Z (uuid fe81aaa3-4aa3-4cf4-bc6e-374654e2baf8): one bounded correction round"
+      "note": "Nathan 12-16 12:38Z (uuid fe81aaa3-4aa3-4cf4-bc6e-374654e2baf8): one bounded correction round",
+      "blocker": "SWP/QA coordinator verification (local_43ad1b63-3c4f-4cde-b117-af213dd0704c)"
     },
     "R392": {
       "next": "none",
@@ -1761,23 +1842,24 @@
       "note": "The choice and price now survive save and load (lost on reload in build 5857)"
     },
     "R393": {
-      "next": "claude",
+      "next": "none",
       "state": "finished",
-      "stage": "live",
-      "action": "Offline mode live (build 5978); lane checks 2+2 files missing from the live cache and writes real-phone steps",
+      "stage": "closed",
+      "action": "Phone offline check: Nathan 12-17 \"it works.\" (D-20261217182341-5di5ps)",
       "tier": 1,
-      "verified": "2026-12-16T17:26:22Z",
+      "verified": "2026-12-17T18:40:00Z",
       "evidence": [
         "HANDOFF-archive.md"
       ],
-      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep current approach, first-visit prompt, Settings fallback"
+      "note": "Nathan 12-16 13:49Z (uuid 8f80d098-6d3e-4308-9d0a-32d49ba1fe67): keep current approach, first-visit prompt, Settings fallback",
+      "blocker": null
     },
     "R395": {
       "next": "claude",
-      "action": "R391 correction round (our half queued as c43-232c5d939, SWP4 half done); research pace via QA40 (RR-CN-2 after Water live); decision list answered 12-16",
-      "state": "executing",
+      "action": "Our R391 correction half LANDED on main (c43-232c5d939 is an ancestor of origin/main). Remaining: care-needs research one family at a time via the exchange after Water is live and QA40 has used it; decision list answered 12-16.",
+      "state": "background",
       "stage": "approved",
-      "verified": "2026-12-16T13:54:42Z"
+      "verified": "2026-12-18T17:14:42Z"
     },
     "R398": {
       "next": "claude",
@@ -1880,26 +1962,35 @@
       ]
     },
     "R406": {
-      "next": "claude",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 investigating DF01/DF02 freezes and startup against the held trace; extends R300 and campaign P6",
+      "blocker": "Nathan runs the one-button trace (do-ticket R406-trace)",
+      "verified": "2026-12-18T17:19:56Z",
+      "action": "One-button Chrome trace command prepared 12-18 (scripts/trace-orbit.ps1, queued) and posted as do-ticket R406-trace. Next: Nathan runs it once; then a matched heavy-scene-load test. No default change authorized.",
       "note": "Dogfooding DF01, DF02 (12-16); trace held privately",
-      "objective": "OBJ-performance"
+      "objective": "OBJ-performance",
+      "decision": "blocking",
+      "question": "Will you run the one-button trace command once (do-ticket R406-trace) and orbit your big tank for a minute?",
+      "recommendation": "Yes, once, when convenient; it changes no default.",
+      "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 investigating DF03/DF08 substrate cost, quality scaling and GPU-selection hint (P5/P7)",
+      "blocker": "quiet bench window; weekly allowance 80% used",
+      "verified": "2026-12-18T18:15:43Z",
+      "action": "C46 owner. Recon done (substrate/GPU-hint). S1/S2 substrate scaling and the powerPreference test wait for a quiet window with decision value; not started.",
       "note": "Dogfooding DF03, DF08 (12-16)",
-      "objective": "OBJ-performance"
+      "objective": "OBJ-performance",
+      "waitsFor": [
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
+      ],
+      "priority": 1
     },
     "R408": {
       "next": "claude",
@@ -1915,23 +2006,27 @@
     "R409": {
       "next": "claude",
       "state": "executing",
-      "stage": "proposed",
+      "stage": "approved",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 starting the marine behavior pilot and home-base design on existing affordances (DF05, DF12)",
+      "verified": "2026-12-18T20:33:12Z",
+      "action": "Royal gramma LIVE: landed as 15e4c82d4 on main (royalgramma in src/data/behaviorLive.json, approved 2026-12-17); off switch is ?bhsp=none. Owner answer D-20261217194031-t1pn7x applied. Next: watchman goby pilot (capacity-gated, no shrimp-dug mound).",
       "note": "Dogfooding DF05, DF12; extends R208, R210, R322, R379, R279",
       "objective": "OBJ-behavior"
     },
     "R410": {
       "next": "claude",
-      "state": "executing",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
-      "blocker": null,
-      "verified": "2026-12-17T13:05:09Z",
-      "action": "C45 reproducing the 33% marine stocking reading and building a marine calibration set (DF06)",
-      "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed"
+      "blocker": "mockup not made; capacity",
+      "verified": "2026-12-18T18:17:01Z",
+      "action": "C46 owner. Stocking doc done (30% vs his 33% at 40 gal breeder: bounded, not closed). Recommendation: no marine score change; make a named-limit headline mockup behind a flag, then ask him with the picture. Mockup not made yet; no question until it exists.",
+      "note": "Dogfooding DF06; exact tank volume and cardinalfish species unconfirmed",
+      "waitsFor": [
+        "capacity:lanes:yourarium"
+      ],
+      "priority": 3
     },
     "R411": {
       "next": "claude",
@@ -1950,9 +2045,9 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": null,
-      "verified": "2026-12-17T18:00:00Z",
+      "verified": "2026-12-17T17:00:00Z",
       "decision": "optional",
-      "action": "Dimorphism research done (research/programs/R413-dimorphism-research.md: 37 unsexed-sold species, 11 significant, 17 modest, 6 none-known, 3 unclear; 9 gaps led by pearl gourami, cherry shrimp, CPD, golden mbuna). Nathan decides, table in front of him, whether the Male/Female rows, Sex buttons and 2M/4F start go for unsexed-sold species without significant dimorphism (ticket R413-Q2); no implementation authorized",
+      "action": "Research table done (R413-dimorphism-research.md). Nathan rule decided 12-17; implementation lane finished and queued ready/worktree-agent-a68442647c410f1f5-1cc3aecc8 (not live at 12-17 17:00Z; full suite first run by the queue). After it is live: verify, then acceptance ticket with the 5 pictures (animals panel, CPD female with Sex buttons, convict stored female, angel, guppy) and these asks: sold-by-sex calls for neonrainbow, clownkilli, chacogoldenknee and 9 herps; greenanolebrown female gap (R397); saved-female look shift for peacockgudgeon, yellowlab, convict, peapuffer (convict female 3.9 to 5.9 in). Ticket R413 (accept table as basis) stays open.",
       "evidence": [
         "research/decisions.md 12-17",
         "research/programs/sex-differentiation-audit-2026-12-17.md",
@@ -1982,6 +2077,28 @@
         "research/decisions.md 12-17",
         "research/requests.md R414"
       ]
+    },
+    "R251": {
+      "next": "chatgpt",
+      "state": "chatgpt-review",
+      "stage": "verifying",
+      "blocker": "merge train, then live; then Nathan look",
+      "verified": "2026-12-18T23:22:42Z",
+      "objective": "OBJ-behavior",
+      "action": "R251-2 landed behind ?bhrest (off by default, fa33bb4b3); fish still vibrate by default. Result review pending, then Nathan's look; making it the default needs golden re-records",
+      "evidence": [
+        "research/requests.md R251"
+      ],
+      "note": "supersedes failed ready/c46-r251-redo-4ad7cdf3a; landed via ready/c46-r251-redo2-3fa6d8287 as fa33bb4b3"
+    },
+    "R415": {
+      "next": "claude",
+      "state": "backlog",
+      "stage": "proposed",
+      "blocker": null,
+      "verified": "2026-12-17T19:55:00Z",
+      "objective": "OBJ-behavior",
+      "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
@@ -2055,5 +2172,15 @@
       "criteria": "research/programs/env-realism-2/strategy.md; research/pending-records-c44-2026-12-16.md D2, D3, D7, D9, D10; research/decisions.md 12-16 rows",
       "accountable": "local_1d3ae9d0-7b85-4a4c-a227-1fe6ce3e7802"
     }
-  ]
+  ],
+  "concurrency": {
+    "limit": 3,
+    "source": "Nathan 2026-12-18 QA38-LANE-LIMITS (Control Center owner-requirements 01abd8e)",
+    "override": {
+      "limit": 1,
+      "until": "2026-12-19T04:00Z",
+      "reason": "temporary one-lane rationing until weekly reset",
+      "source": "Nathan 2026-12-18 QA38-LANE-LIMITS (same)"
+    }
+  }
 }

@@ -1,0 +1,146 @@
+[
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-ctrl",
+  "q": "?pl1=all&pl1g=0&pl1d=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-var",
+  "q": "?pl1=all&pl1g=0",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-var2",
+  "q": "?pl1=all",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/er1/scenes/fig1.json",
+  "id": "fig1-aa",
+  "q": "?pl1=all&pl1g=0&pl1d=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-ctrl",
+  "q": "?pl1=all&pl1g=0&pl1d=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-var",
+  "q": "?pl1=all&pl1g=0",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-var2",
+  "q": "?pl1=all",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/betta-bowl.json",
+  "id": "betta-bowl-aa",
+  "q": "?pl1=all&pl1g=0&pl1d=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-ctrl",
+  "q": "?pl1=all&pl1g=0&pl1d=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-var",
+  "q": "?pl1=all&pl1g=0",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-var2",
+  "q": "?pl1=all",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "research/visual/vf0/scenes/photo-60t.json",
+  "id": "photo-60t-aa",
+  "q": "?pl1=all&pl1g=0&pl1d=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-ctrl",
+  "q": "?pl1=all&pl1g=0&pl1d=1",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-var",
+  "q": "?pl1=all&pl1g=0",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-var2",
+  "q": "?pl1=all",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ },
+ {
+  "dist": "dist-perf2",
+  "scene": "src/examples/bench-stress.json",
+  "id": "bench-stress-aa",
+  "q": "?pl1=all&pl1g=0&pl1d=1&x=2",
+  "mode": "swim",
+  "adaptive": false,
+  "pre": "(() => { let t = 0, m = 0; for (const vp of __gb.viewer.active ?? []) vp.scene.traverse(o => { const g = o.geometry; if (o.isMesh && g?.attributes?.aGrow) { m++; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { plantMeshes: m, plantTris: Math.round(t) }; })()"
+ }
+]

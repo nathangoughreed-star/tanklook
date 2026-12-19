@@ -86,7 +86,7 @@ async function run(cfg, runIdx, tag) {
     if (BUSY) loads = Array.from({ length: BUSY }, () => spawn(process.execPath, ['-e', 'for(;;){}'], { stdio: 'ignore', windowsHide: true }));
     if (BUSY) await sleep(2000);
     const before = await cpuBusy(800), W = cfg.w ?? 1050, H = cfg.h ?? 850, DPR = cfg.dpr ?? 1, base = serve(cfg.dist), t0 = Date.now();
-    const args = ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', ...(flag('vsync') ? [] : ['--disable-gpu-vsync', '--disable-frame-rate-limit']), '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
+    const args = ['--headless=new', '--use-angle=d3d11', ...(flag('force-nvidia') ? ['--force_high_performance_gpu'] : []), '--ignore-gpu-blocklist', '--enable-gpu-rasterization', ...(flag('vsync') ? [] : ['--disable-gpu-vsync', '--disable-frame-rate-limit']), '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-extensions', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'];
     if (PIN) { // same method as perf-harness.mjs: cmd start /affinity MASK /HIGH, so the browser and all its children inherit the mask
       const mask = CORES.reduce((m, c) => m | (1n << BigInt(c)), 0n).toString(16), q = x => (/[ ()]/.test(x) ? `"${x}"` : x);
       proc = spawn('cmd.exe', ['/d', '/s', '/c', `"start "" /affinity ${mask} /HIGH /B ${q(exe)} ${args.map(q).join(' ')}"`], { windowsVerbatimArguments: true, stdio: 'ignore', windowsHide: true });
@@ -116,11 +116,11 @@ async function run(cfg, runIdx, tag) {
     }
     if (PIN) ps(`Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { try { (Get-Process -Id $_.ProcessId).PriorityClass = 'High' } catch {} }`);
     const pinInfo = PIN ? JSON.parse(ps(`$p = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${profile}*' } | ForEach-Object { $q = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue; if ($q) { [pscustomobject]@{ id = $_.ProcessId; affinity = [string]$q.ProcessorAffinity.ToInt64(); priority = [string]$q.PriorityClass } } }; ConvertTo-Json -InputObject @($p) -Compress`) || '[]') : null;
-    if (cfg.pre) await ev(cfg.pre);
+    const preResult = cfg.pre ? await ev(cfg.pre) : null;
     const hw = await ev('(() => { const g = __gb.viewer.renderer.getContext(), d = g.getExtension("WEBGL_debug_renderer_info"); return { renderer: d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : "?", timerQuery: !!g.getExtension("EXT_disjoint_timer_query_webgl2") }; })()');
     const r = await ev(PAGE(cfg.mode ?? 'orbit', DUR, WARM, GPU, cfg.adaptive !== false));
     const after = await cpuBusy(500);
-    return { tag, runIdx, cfg, at: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), cpuBusyBeforePct: before, cpuBusyAfterPct: after, hardware: hw, pinned: PIN ? { cores: CORES, procs: pinInfo } : null, canvas: r.canvas, fish: r.fish, govScale: r.govScale, adaptive: r.adaptive, stats: stats(r, cfg.mode), raw: r };
+    return { preResult, tag, runIdx, cfg, at: new Date().toISOString(), seconds: +((Date.now() - t0) / 1000).toFixed(1), cpuBusyBeforePct: before, cpuBusyAfterPct: after, hardware: hw, pinned: PIN ? { cores: CORES, procs: pinInfo } : null, canvas: r.canvas, fish: r.fish, govScale: r.govScale, adaptive: r.adaptive, stats: stats(r, cfg.mode), raw: r };
   } finally {
     try { ws?.send(JSON.stringify({ id: 999999, method: 'Browser.close' })); await sleep(500); ws?.close(); } catch { /* gone */ }
     for (const l of loads) try { l.kill(); } catch { /* gone */ }
