@@ -53,6 +53,7 @@ export async function bootShell() {
   if (bh.scene === 'lo2') store.replace((await import('../behavior/lo2Scene')).lo2Scene());   // LO2 (R327): ?beatpolicy review tank, never saved
   if (bh.scene === 'rg1') store.replace((await import('../behavior/rg1Scene')).rg1Scene());   // R409: royal gramma pilot review tank, never saved
   if (bh.scene === 'gz1') store.replace((await import('../behavior/gz1Scene')).gz1Scene());
+  if (bh.scene === 'gulp1') store.replace((await import('../behavior/gulp1Scene')).gulp1Scene());   // R145 round 2: air-gulp review tank (with &bhgulp), never saved
   if (benchId) { const [{ parseScene: ps }, { exampleScenes: es }] = await Promise.all([import('../scene/validate'), import('../examples')]); const text = benchId === 'stress' ? (await import('../examples/bench-stress.json?raw')).default : (await es())[benchId]; if (text) store.replace(ps(text).scene); }
   store.subscribe(kind => { if (kind === 'scene') landing.untouched = false; });   // the first edit makes the tank the visitor's: no result card, no silent swap
 

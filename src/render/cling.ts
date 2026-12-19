@@ -4,7 +4,10 @@
 import * as THREE from 'three';
 import { swimFieldFor, type SwimWorld } from './swimWorld';
 import { makeClingSim, type ClingSim, type ClingSpec } from '../scene/clingSim';
-import { bhOnFor } from '../behavior/params';
+import { bhOnFor, gulpOn } from '../behavior/params';
+import { GulpTrips } from './clingGulp';
+import { gulpFor } from '../scene/fishBehavior';
+import { hasTankLight } from '../scene/roomlight';
 import { bhLib } from '../behavior/lazy';
 import type { CrawlSim } from '../behavior/crawlSim';
 import { hookCalm } from './swim';
@@ -21,7 +24,8 @@ export class Cling {
   private homes = new WeakMap<THREE.Object3D, Home>();
   private moved = new Set<THREE.Object3D>();
   private seed = 777;
-  reset() { this.sim?.reset(); this.seed++; this.key = ''; }
+  private gulps = new GulpTrips(); // R145: surface trips, behind ?bhgulp
+  reset() { this.sim?.reset(); this.seed++; this.key = ''; this.gulps.reset(); }
   /** R208 S4: an alarm at a point (mm) clamps the crawler down. */
   startle(x: number, y: number, z: number, r?: number) { this.crawl?.startle(x, y, z, r); }
   update(meshes: THREE.Object3D[], dt: number, on: boolean, paused: boolean) {
@@ -36,8 +40,12 @@ export class Cling {
     const ckey = mine.map(m => { const s = (m.userData.cling as ClingData).spec, h = s.home; return `${s.id}|${s.len}|${s.off}|${h.x},${h.y},${h.z}`; }).join(';') + '#' + wf.key;
     if (ckey !== this.ckey || (mine.length && !this.crawl)) { this.crawl = mine.length ? L!.makeCrawlerSim(mine.map(m => (m.userData.cling as ClingData).spec), L!.buildAffordance(world.S, world.T), this.seed, L!.sharedColony(world.S)) : null; this.ckey = ckey; }
     if (!paused && dt > 0) { this.sim?.step(Math.min(dt, 0.2)); this.crawl?.step(Math.min(dt, 0.2)); }
+    const gulp = gulpOn(), W = typeof window !== 'undefined' ? window as unknown as { __clingGulpNow?: boolean } : null, force = gulp && !!W?.__clingGulpNow; // dev / screenshots: send every clinger up now
+    if (force) W!.__clingGulpNow = false;
     for (const m of meshes) {
-      const d = m.userData.cling as ClingData, crawler = mine.includes(m), p = crawler ? this.crawl?.pose(d.spec.id) : this.sim?.pose(d.spec.id); if (!p) continue;
+      const d = m.userData.cling as ClingData, crawler = mine.includes(m), p0 = crawler ? this.crawl?.pose(d.spec.id) : this.sim?.pose(d.spec.id); if (!p0) continue;
+      const p = { ...p0 };
+      if (gulp) { const g = gulpFor(d.spec.kind ?? '', true, !hasTankLight(d.world.S.light)); if (g && force) this.gulps.force(d.spec.id, p, d.spec.len, wf.field); if (g) this.gulps.step(d.spec.id, p, d.spec.len, g.perHour, wf.field, paused ? 0 : Math.min(dt, 0.2)); }
       let h = this.homes.get(m); if (!h) { h = { p: m.position.clone(), q: m.quaternion.clone(), sp: (m.userData.shadow as THREE.Object3D | undefined)?.position.clone() }; this.homes.set(m, h); }
       m.position.set(p.x, p.y, p.z); m.quaternion.set(p.qx, p.qy, p.qz, p.qw);
       if (crawler) { if (!m.userData.crawlHooked) { hookCalm(m); m.userData.crawlHooked = true; } m.userData.calm = 0; m.userData.breath = (p as { breath?: number }).breath ?? 0; m.userData.flare = (p as { flare?: number }).flare ?? 0; m.userData.fanned = false; } // no tail wag while attached; the mouth works
