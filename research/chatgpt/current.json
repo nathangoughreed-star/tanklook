@@ -1248,19 +1248,22 @@
       "blocker": null
     },
     "R210": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "approved",
       "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
       "blocker": "priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:19:54Z",
+      "verified": "2026-12-19T04:26:08Z",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R210-start"
       ],
-      "priority": 8
+      "priority": 8,
+      "decision": "blocking",
+      "question": "Start the R210 chat card (ticket R210-start)",
+      "note": "Proposed as a session card 2026-12-19; app refuses session starts from automated notices"
     },
     "R180": {
       "next": "nathan",
