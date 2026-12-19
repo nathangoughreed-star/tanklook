@@ -2104,6 +2104,14 @@
       "verified": "2026-12-17T19:55:00Z",
       "objective": "OBJ-behavior",
       "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
+    },
+    "R416": {
+      "next": "claude",
+      "action": "Saltwater rock/coral realism: diagnose toy look (before shots + photos), flagged improvements, picture set for Nathan",
+      "state": "executing",
+      "stage": "proposed",
+      "blocker": null,
+      "verified": "2026-12-19T03:43:27Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
