@@ -49,7 +49,8 @@ export interface GroupCare {
   zone?: 'bottom' | 'middle' | 'top' | 'all';
   /** P1's shortest tank length, mm. SUPERSEDED by the tank-minimum lines (tankmin.json red / green, lane MM): the engine does not read
    *  it; kept for the species review sheet and the comparison in scripts/tank-min-sources.mjs. R142 (2026-12-18): where it was shorter than the
-   *  tankmin.json red length (the onboarding check), it was raised to that length, so the two no longer disagree. */
+   *  tankmin.json red length (the onboarding check), it was raised to that length, so the two no longer disagree; not firefish and coral
+   *  beauty, whose 600 / 900 mm are Nathan's 10-21 kept estimates (research/sourcing/R4.json) and need two sources to move (C46, 2026-12-18). */
   minLengthMm?: number;
   /** P1's shortest front-to-back, mm. Superseded like minLengthMm (not read by the engine). */
   minWidthMm?: number;
@@ -260,13 +261,13 @@ export const GROUPS: Record<string, GroupCare> = {
   tailspotblenny: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'Keep one; it chases other blennies of a similar shape' }, max: 1, flow: 'medium', zone: 'bottom', minLengthMm: 600, appeal: ['personality', 'easy', 'cleanup'] },
   yellowtang: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'Keep one; groups only in very large tanks, added together' }, max: 1, flow: 'high', zone: 'all', minLengthMm: 1216, appeal: ['colour', 'showpiece', 'size', 'personality'] },
   bluetang: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'Keep one; very large tank and long footprint needed' }, max: 1, flow: 'high', zone: 'all', minLengthMm: 1809, appeal: ['colour', 'showpiece', 'size', 'personality'] },
-  firefish: { bands: { ok: 1, good: 2, great: 2 }, msg: { good: 'A pair bought together; unrelated adults often fight' }, max: 2, flow: 'medium', zone: 'middle', minLengthMm: 765, appeal: ['colour', 'personality', 'easy'] },
+  firefish: { bands: { ok: 1, good: 2, great: 2 }, msg: { good: 'A pair bought together; unrelated adults often fight' }, max: 2, flow: 'medium', zone: 'middle', minLengthMm: 600, appeal: ['colour', 'personality', 'easy'] },
   banggai: { bands: { ok: 2, good: 2, great: 2 }, msg: { avoid: 'A lone Banggai may be stressed; keep a bonded pair', great: 'A bonded pair is best; a bigger group is no better for them and fights unless the tank is large' },
     // lane CW 2026-10-22 (Coordinator 8): one pair below 50 gal, a group above it with no stated limit; quotes in research/territory-caps.md
     territory: { at: [[10, 2], [50, Infinity]], note: 'below 50 gal keep one pair; a group in a small tank fights' }, flow: 'low', zone: 'middle', minLengthMm: 600, appeal: ['colour', 'easy', 'personality'] },
   sixline: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'One per tank; a second is usually harassed' }, max: 1, flow: 'medium', zone: 'middle', minLengthMm: 902, appeal: ['personality', 'colour', 'cleanup'] },
   chromis: { bands: { ok: 6, good: 7, great: 9 }, msg: { avoid: 'Usually kept in groups of 6 or more (Microcosm: 5+, Animal-World: 6+); fewer may let the dominant fish bully the rest', great: '9+ makes a true school; needs 400 L+' }, flow: 'high', zone: 'top', minLengthMm: 902, appeal: ['shoal', 'colour', 'easy'] },
-  coralbeauty: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'One per tank; a second angel fights unless the tank is very large' }, max: 1, territory: { at: [[70, 1], [180, 2]] }, flow: 'medium', zone: 'bottom', minLengthMm: 1220, appeal: ['colour', 'personality', 'showpiece'] },
+  coralbeauty: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'One per tank; a second angel fights unless the tank is very large' }, max: 1, territory: { at: [[70, 1], [180, 2]] }, flow: 'medium', zone: 'bottom', minLengthMm: 900, appeal: ['colour', 'personality', 'showpiece'] },
   watchman: { bands: { ok: 1, good: 2, great: 2 }, msg: { ok: 'A single is fine; a pair needs 55 gal+', good: 'A bonded pair shares one burrow' }, max: 2, flow: 'medium', zone: 'bottom', minLengthMm: 900, appeal: ['personality', 'hands-on', 'oddball'] },
   mandarin: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'One male per tank; males fight' }, max: 2, flow: 'low', zone: 'bottom', minLengthMm: 1000, appeal: ['colour', 'oddball', 'hands-on', 'showpiece'] },
   cleanershrimp: { bands: { ok: 1, good: 2, great: 3 }, msg: { ok: 'Fine alone, happier in a pair', great: 'Groups of 3+ in larger tanks' }, flow: 'medium', zone: 'bottom', minLengthMm: 600, appeal: ['cleanup', 'personality', 'hands-on'] },
@@ -277,8 +278,8 @@ export const GROUPS: Record<string, GroupCare> = {
   treefrog: { bands: { ok: 1, good: 2, great: 3 }, msg: { great: 'Same-size frogs only; add 10 gal per extra frog' }, zone: 'top', minLengthMm: 457, appeal: ['easy', 'hands-on', 'nocturnal', 'personality'] },
   firetoad: { bands: { ok: 2, good: 3, great: 5 }, msg: { avoid: 'Social; a lone toad does better with company', great: 'Up to ~10 possible in a large shoreline setup' }, maxDepthMm: 100, zone: 'bottom', minLengthMm: 600, appeal: ['easy', 'personality', 'colour'] },
   firenewt: { bands: { ok: 2, good: 4, great: 6 }, msg: { avoid: 'Do best in company; a pair is the minimum', great: '5-6 suits a large planted tank' }, maxDepthMm: 300, flow: 'low', zone: 'all', minLengthMm: 600, appeal: ['easy', 'personality', 'colour'] },
-  adf: { bands: { ok: 2, good: 5, great: 7 }, msg: { avoid: 'A lone dwarf frog may get lonely; 2 or more is usual' }, maxDepthMm: 450, flow: 'low', zone: 'bottom', minLengthMm: 450, appeal: ['personality', 'oddball', 'hands-on'] },
-  axolotl: { bands: { ok: 1, good: 1, great: 2 }, msg: { great: 'Pairs need 10n+10 gal and similar size; nipped limbs are common' }, max: 3, flow: 'low', zone: 'bottom', minLengthMm: 800, appeal: ['oddball', 'personality', 'hands-on', 'showpiece'] },
+  adf: { bands: { ok: 3, good: 5, great: 7 }, msg: { avoid: 'A lone dwarf frog may get lonely; a group of 3 or more is advised (Aquariadise, Fishkeeping World, Modest Fish)' }, maxDepthMm: 450, flow: 'low', zone: 'bottom', minLengthMm: 450, appeal: ['personality', 'oddball', 'hands-on'] },
+  axolotl: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'Best kept alone (Practical Fishkeeping, Fishkeeping World, Aquarium Source); a pair only of similar size, with 10n+10 gal and close watching, as bitten limbs and gills are common' }, max: 2, flow: 'low', zone: 'bottom', minLengthMm: 800, appeal: ['oddball', 'personality', 'hands-on', 'showpiece'] },
   crestedgecko: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'A single adult is the safest; 1 male + 1-2 females works in a big tall enclosure' }, max: 1, zone: 'top', minLengthMm: 457, appeal: ['easy', 'hands-on', 'nocturnal', 'colour'] },
   crestedharlequin: { bands: { ok: 1, good: 1, great: 1 }, msg: { ok: 'A single adult is the safest; 1 male + 1-2 females works in a big tall enclosure' }, max: 1, zone: 'top', minLengthMm: 457, appeal: ['easy', 'hands-on', 'nocturnal', 'colour'] },
   greenanole: { bands: { ok: 1, good: 3, great: 4 }, msg: { ok: 'Fine alone or as a pair; one male only' }, max: 4, sexed: { ratio: [1, 3], note: 'One male with up to three females; males fight' }, zone: 'top', minLengthMm: 600, appeal: ['personality', 'colour', 'easy'] },

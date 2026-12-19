@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "adf",
+  "field": "temp",
+  "app": "22-26 C (tol 20-29)",
+  "sources": [
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/caresheet-african-dwarf-frog-hymenochirus-genus/",
+    "states": "20-25 C (infobox also says 75-82 F = 24-28 C, inconsistent)",
+    "quote": "75-82 °F/20-25 °C"
+   },
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/african-dwarf-frog",
+    "states": "22-25 C",
+    "quote": "22-25°C"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/african-dwarf-frog",
+    "states": "24-26.7 C (74-80 F)",
+    "quote": "74–80°F (24–26.7°C)"
+   },
+   {
+    "site": "Modest Fish",
+    "url": "https://modestfish.com/african-dwarf-frog-care/",
+    "states": "20-28 C (68-82 F), advice 20-27",
+    "quote": "68°-82°F (20°-28°C)"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Fishkeeper 22-25 and Fishkeeping World 24-26.7 sit within 1 C of the app range; no two pages agree on a different range."
+ },
+ {
+  "id": "adf",
+  "field": "group",
+  "app": "ok 2 / good 5 / great 7",
+  "sources": [
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/caresheet-african-dwarf-frog-hymenochirus-genus/",
+    "states": "at least 3",
+    "quote": "kept in groups of at least 3"
+   },
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/freshwater/miscellaneous/african-dwarf-frog",
+    "states": "small groups, no number",
+    "quote": "should be kept in small groups"
+   },
+   {
+    "site": "Fishkeeping World FAQ",
+    "url": "https://www.fishkeepingworld.com/faq/how-many-african-dwarf-frogs-should-be-kept-together",
+    "states": "3-5",
+    "quote": "three to five African dwarf frogs together"
+   },
+   {
+    "site": "Modest Fish",
+    "url": "https://modestfish.com/african-dwarf-frog-care/",
+    "states": "group of 3 or 4",
+    "quote": "a group of three or four frogs"
+   },
+   {
+    "site": "Fishkeeping World care page",
+    "url": "https://www.fishkeepingworld.com/african-dwarf-frog",
+    "states": "no number",
+    "quote": "keeping them with other dwarf frogs"
+   }
+  ],
+  "agreeNew": "3 (3-5 frogs)",
+  "appSupported": false,
+  "note": "Three pages give 3 as the minimum group; none states 2 (a lone frog avoided matches, but ok band 2 is below sources)."
+ },
+ {
+  "id": "afra",
+  "field": "group",
+  "app": "ratio 1:6, ok 6 / good 8 / great 12",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/cynotilapia-afra/",
+    "states": "1 male : 3-6 females",
+    "quote": "one male and 3-6 females"
+   },
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/freshwater/cichlids/red-top-afra",
+    "states": "1 male with several females, no number",
+    "quote": "best to keep one male with several females"
+   },
+   {
+    "site": "Gensou",
+    "url": "https://gensou.sg/cynotilapia-afra-care-guide/",
+    "states": "group of at least 8; 1 male : 3-4 females",
+    "quote": "groups of at least eight, with a ratio of one male to three or four females"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "SF range 3-6 females contains the app's 1:6; Gensou says 3-4 females and group of 8+ (ok band 6 is a bit below Gensou)."
+ },
+ {
+  "id": "angel",
+  "field": "group",
+  "app": "ok 1 / good 5 / great 6",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+    "states": "small groups; start with 6 juveniles to breed",
+    "quote": "best kept in small groups"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/angelfish",
+    "states": "koi/platinum types: single, mated pair or school of 6; silver 6+",
+    "quote": "individually, in a mated pair, or a school of six"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/angelfish/",
+    "states": "a pair or a small mix is fine",
+    "quote": "Even two females and one male is often fine"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Fishkeeping World and Aquarium Source state single/pair is fine; SF says small groups; not a firm 'needs a group' statement."
+ },
+ {
+  "id": "angel",
+  "field": "temp",
+  "app": "26-29 C (tol 22-30); brief cites care.ts 24-28",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/pterophyllum-scalare/",
+    "states": "24-30 C (75-86 F)",
+    "quote": "24–30°C"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/angelfish",
+    "states": "koi 76-86 F (24.4-30 C); other types 75-82 F",
+    "quote": "76–86 °F"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/angelfish/",
+    "states": "72-82 F (22-28 C)",
+    "quote": "72°F to 82°F"
+   }
+  ],
+  "agreeNew": "24-30 C",
+  "appSupported": true,
+  "note": "SF and FKW (koi) agree 24-30; app 26-29 sits inside it; other pages give 22-28."
+ },
+ {
+  "id": "asellus",
+  "field": "temp",
+  "app": "16-24 C (tol 4-28)",
+  "sources": [
+   {
+    "site": "Pond Informer",
+    "url": "https://pondinformer.com/?p=20584",
+    "states": "no range",
+    "quote": "withstand seasonal fluctuations of temperature"
+   },
+   {
+    "site": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Asellus_aquaticus",
+    "states": "no range",
+    "quote": "they do not breed under cold temperatures"
+   },
+   {
+    "site": "B-Aqua (French aquarium database)",
+    "url": "https://www.b-aqua.com/pages/fiche.aspx?id=3477",
+    "states": "environment 1-25 C; reproduction 8-20 C",
+    "quote": "1 à 25 °C"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Only B-Aqua states a numeric range (1-25 C, contains app); the other opened pages give none; Terra Mater page returned 429, UK-seller 10-24 C seen only in a search snippet."
+ },
+ {
+  "id": "axolotl",
+  "field": "group",
+  "app": "ok 1 / good 1 / great 2 / max 3",
+  "sources": [
+   {
+    "site": "Practical Fishkeeping",
+    "url": "https://www.practicalfishkeeping.co.uk/features/a-complete-guide-to-caring-for-axolotls/",
+    "states": "single recommended; groups risk biting",
+    "quote": "can be kept singly"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/axolotl",
+    "states": "don't need company; axolotl-only tank",
+    "quote": "certainly don't need much company"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/axolotl/",
+    "states": "solo; bonded pairs only with close monitoring",
+    "quote": "should not be kept with any tank mates. This includes other Axolotls"
+   }
+  ],
+  "agreeNew": "one per tank",
+  "appSupported": false,
+  "note": "All three pages favour one axolotl; only Aquarium Source allows a monitored pair; none supports a 'great' pair or max 3."
+ },
+ {
+  "id": "axolotl",
+  "field": "temp",
+  "app": "15-18 C (tol 10-22)",
+  "sources": [
+   {
+    "site": "Practical Fishkeeping",
+    "url": "https://www.practicalfishkeeping.co.uk/features/a-complete-guide-to-caring-for-axolotls/",
+    "states": "16-20 C text; fact file 16-18",
+    "quote": "16-20°C"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/axolotl/",
+    "states": "60-64 F (15.6-17.8 C)",
+    "quote": "60°F to 64°F is ideal"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/axolotl",
+    "states": "below 70 F (21 C)",
+    "quote": "stay below 70 degrees Fahrenheit"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "PF fact file and Aquarium Source match the app within 1 C."
+ },
+ {
+  "id": "banggai",
+  "field": "temp",
+  "app": "24-27 C (tol 22-28)",
+  "sources": [
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/marine/miscellaneous-fish/banggai-cardinalfish-",
+    "states": "22-28 C",
+    "quote": "Tropical: 22-28°C"
+   },
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/blogs/news/cardinalfish-care-guide-pairs-vs-groups-feeding-and-behavior",
+    "states": "78-82 F (25.6-27.8 C)",
+    "quote": "temperature between 78-82°F"
+   },
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/banggai-cardinalfish-care-guide/",
+    "states": "73-84 F (22.8-28.9 C)",
+    "quote": "Temperature: 73-84 degrees F"
+   }
+  ],
+  "agreeNew": "22-28 C",
+  "appSupported": true,
+  "note": "Fishkeeper and SWAB agree on about 22-28/29; app 24-27 sits inside, Top Shelf 25.6-27.8 overlaps it."
+ },
+ {
+  "id": "banggai",
+  "field": "group",
+  "app": "ok/good/great all 2 (bonded pair best)",
+  "sources": [
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/marine/miscellaneous-fish/banggai-cardinalfish-",
+    "states": "groups of 8+",
+    "quote": "good sized groups (8+)"
+   },
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/blogs/news/cardinalfish-care-guide-pairs-vs-groups-feeding-and-behavior",
+    "states": "singly, pair, or 6+ in large systems (cardinalfish in general)",
+    "quote": "singly, as established breeding pairs, or in groups of 6+"
+   },
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/banggai-cardinalfish-care-guide/",
+    "states": "single or pair; no shoal (buy ~5 and let pair off)",
+    "quote": "I don't recommend you try to keep a shoal"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Pages split: Fishkeeper 8+, Top Shelf and SWAB single or pair; app's pair is supported by two."
+ },
+ {
+  "id": "blackskirt",
+  "field": "group",
+  "app": "ok 6 / good 8 / great 12",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/gymnocorymbus-ternetzi/",
+    "states": "at least 12",
+    "quote": "small shoal of at least 12 specimens"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/black-skirt-tetra",
+    "states": "at least 6",
+    "quote": "keeping at least 6 Black Skirt Tetras together"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/black-skirt-tetra/",
+    "states": "at least 5",
+    "quote": "a group of 5 fish"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Fishkeeping World 6 matches app ok; SF 12 matches great; no two pages agree on a different number."
+ },
+ {
+  "id": "blackskirt",
+  "field": "temp",
+  "app": "22-26 C (tol 20-29); brief cites tol 20-28",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/gymnocorymbus-ternetzi/",
+    "states": "20-26 C",
+    "quote": "between 20 and 26°C"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/black-skirt-tetra",
+    "states": "70-85 F (21.1-29.4 C)",
+    "quote": "70°F to 85°F (21.1-29.4°C)"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/black-skirt-tetra/",
+    "states": "70-85 F (21-29 C)",
+    "quote": "70°F to 85°F"
+   }
+  ],
+  "agreeNew": "21-29 C",
+  "appSupported": true,
+  "note": "FKW and Aquarium Source agree 21-29 (wider than app); SF 20-26 contains the app range."
+ },
+ {
+  "id": "bluetang",
+  "field": "minTank",
+  "app": "681 L (180 gal)",
+  "sources": [
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/blue-hippo-tang-care-guide/",
+    "states": "at least 100 gal; some advise 180+",
+    "quote": "at least 100 gallons (378.5 liters)"
+   },
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/blue-hippo-tang",
+    "states": "180 gal",
+    "quote": "Provide at least 180 gallons"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://www.aquariadise.com/blue-hippo-tang/",
+    "states": "adults 180 gal; juveniles 75; 125 at 8 in",
+    "quote": "adults need at least 180 gallons"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Two pages state 180 gal for adults (equals app); SWAB 100 gal (180+ mentioned)."
+ },
+ {
+  "id": "bluetang",
+  "field": "other:venomous spine",
+  "app": "app does not say (brief: unstated)",
+  "sources": [
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/blue-hippo-tang-care-guide/",
+    "states": "spine not called venomous",
+    "quote": "caudal spine ... used for defense AND offense"
+   },
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/pages/saltwater-fish/blue-hippo-tang",
+    "states": "not called venomous; sharp tail structures can injure",
+    "quote": "sharp structures near the tail base can injure fish and handlers"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://www.aquariadise.com/blue-hippo-tang/",
+    "states": "venomous caudal spine",
+    "quote": "Blue Hippo tangs have a venomous caudal fin spine"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": false,
+  "note": "Only Aquariadise says venomous; the others describe a sharp spine without that word."
+ },
+ {
+  "id": "boesemani",
+  "field": "temp",
+  "app": "26-29 C (tol 24-30); brief cites care.ts 24-27",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/melanotaenia-boesemani/",
+    "states": "27-30 C",
+    "quote": "27–30 °C (81–86 °F)"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/boesemani-rainbowfish/",
+    "states": "25-30 C (77-86 F)",
+    "quote": "constant between 77-86° F (25-30° C)"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/boesemani-rainbowfish",
+    "states": "24-28 C (75-82 F)",
+    "quote": "between 75–82°F (24–28°C)"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/boesemani-rainbowfish/",
+    "states": "75-82 F (24-28 C)",
+    "quote": "75–82°F, stable"
+   }
+  ],
+  "agreeNew": "24-28 C (75-82 F)",
+  "appSupported": true,
+  "note": "Aquarium Co-Op and Aquarium Source agree 24-28; SF and Aquariadise run higher (25/27-30); app 26-29 sits inside Aquariadise's and overlaps all."
+ },
+ {
+  "id": "bolivianram",
+  "field": "group",
+  "app": "ok 2 / good 4 / great 6 / max 8",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/mikrogeophagus-altispinosus/",
+    "states": "solitary or bonded pair; or mixed group of 6-8+",
+    "quote": "solitary individual, or a bonded pair"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/bolivian-ram",
+    "states": "alone, pair or small group; 4-8 to start",
+    "quote": "good to keep together in small groups"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/bolivian-ram/",
+    "states": "pairs or groups of 4-8",
+    "quote": "pairs or larger groups of 4 to 8 fish"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "All three allow a pair and a 4-8 group; matches the app bands."
+ },
+ {
+  "id": "bolivianram",
+  "field": "temp",
+  "app": "23-26 C (tol 21-28); brief cites care.ts 22-26",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/mikrogeophagus-altispinosus/",
+    "states": "24-28 C",
+    "quote": "24–28°C (75–82°F)"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/bolivian-ram",
+    "states": "74-78 F (23.3-25.6 C)",
+    "quote": "74.0-78.0°F is good"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/bolivian-ram",
+    "states": "73-79 F (23-26 C)",
+    "quote": "73–79°F (23–26°C)"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/bolivian-ram/",
+    "states": "72-79 F (22.2-26.1 C)",
+    "quote": "72 to 79 degrees Fahrenheit"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Three pages match the app 23-26 within 1 C; SF (24-28) is the high outlier. Note: the page SF used is the A. altispinosus profile."
+ },
+ {
+  "id": "bristlenose",
+  "field": "group",
+  "app": "ok 1 / good 2",
+  "sources": [
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/bristlenose-pleco",
+    "states": "one per tank unless room for each territory",
+    "quote": "Don't house more than one bristlenose pleco in the same tank unless"
+   },
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/ancistrus-sp/",
+    "states": "80 cm tank holds a couple; group of 6 for breeding; male bickering",
+    "quote": "buy a group of at least 6 fish"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/bristlenose-pleco/",
+    "states": "one male only; more females than males",
+    "quote": "more female Bristlenose Plecos in the tank than males"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Single fish and one male plus females are both supported; the 'one per tank' advice (FKW) applies when territory is short."
+ },
+ {
+  "id": "bristlenose",
+  "field": "temp",
+  "app": "22-27 C (tol 17-30)",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/ancistrus-sp/",
+    "states": "25-30 C (77-86 F) for L255",
+    "quote": "25–30°C"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/bristlenose-pleco",
+    "states": "23-27 C (73-81 F)",
+    "quote": "73–81°F (23–27°C)"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/bristlenose-pleco/",
+    "states": "60-80 F (15.6-26.7 C)",
+    "quote": "Between 60 and 80 degrees Fahrenheit"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Fishkeeping World matches the app within 1 C; SF (25-30) and Aquarium Source (15.6-26.7) bracket it."
+ },
+ {
+  "id": "cherryshrimp",
+  "field": "temp",
+  "app": "18-25 C (tol 14-28); brief cites care.ts 18-26",
+  "sources": [
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/cherry-shrimp",
+    "states": "tolerable 65-85 F (page text says 23-29 C); breed at 82 F",
+    "quote": "65–85°F (23–29°C)"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/cherry-shrimp-care",
+    "states": "comfortable 22-24 C (72-76 F); wider tolerated",
+    "quote": "most comfortable at 72–76°F (22–24°C)"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Only two pages opened (Aquarium Source CA failed SSL; others seen in search only); app 18-25 contains AC's 22-24 and FKW's 18.3-29 F-conversion."
+ },
+ {
+  "id": "cherryshrimp",
+  "field": "group",
+  "app": "ok 10 / good 15 / great 25",
+  "sources": [
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/cherry-shrimp",
+    "states": "at least 10 (also says at least 4 elsewhere)",
+    "quote": "groups of at least 10"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/cherry-shrimp-care",
+    "states": "at least 10 for a breeding colony",
+    "quote": "get at least 10 Neocaridina shrimp"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Two opened pages say 10 (matches app ok)."
+ },
+ {
+  "id": "chromis",
+  "field": "temp",
+  "app": "24-27 C (tol 22-28); brief cites care.ts 24-27",
+  "sources": [
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/marine/damselfish/green-chromis-",
+    "states": "23-27 C",
+    "quote": "Tropical: 23-27°C"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/green-chromis",
+    "states": "72-82 F (22.2-27.8 C)",
+    "quote": "between 72.0 to 82.0°F"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://www.aquariadise.com/green-chromis/",
+    "states": "72-82 F (22.2-27.8 C)",
+    "quote": "between 72 and 82 degrees Fahrenheit"
+   }
+  ],
+  "agreeNew": "22-28 C (72-82 F)",
+  "appSupported": true,
+  "note": "FKW and Aquariadise agree 22.2-27.8 (wider); Fishkeeper 23-27 is within 1 C of the app."
+ },
+ {
+  "id": "chromis",
+  "field": "group",
+  "app": "ok 6 / good 7 / great 9",
+  "sources": [
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/marine/damselfish/green-chromis-",
+    "states": "6 or more",
+    "quote": "groups of 6 or more"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/green-chromis",
+    "states": "at least 6",
+    "quote": "you need to have at least six"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://www.aquariadise.com/green-chromis/",
+    "states": "6 or more",
+    "quote": "shoal of six or more"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Three pages agree on 6+, matching app ok."
+ },
+ {
+  "id": "chromis",
+  "field": "minTank",
+  "app": "115 L (30.4 gal)",
+  "sources": [
+   {
+    "site": "Aquariadise",
+    "url": "https://www.aquariadise.com/green-chromis/",
+    "states": "30 gal minimum; 55 gal for a school of six",
+    "quote": "minimum tank size of 30 gallons is also recommended"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/green-chromis",
+    "states": "pair 30 gal; shoal minimum 60 gal",
+    "quote": "a minimum of 60 gallons is needed"
+   },
+   {
+    "site": "Fishkeeper",
+    "url": "https://www.fishkeeper.co.uk/fish/marine/damselfish/green-chromis-",
+    "states": "not stated",
+    "quote": ""
+   }
+  ],
+  "agreeNew": "55-60 gal for a school of 6+",
+  "appSupported": true,
+  "note": "Aquariadise and FKW both put a 6-fish school at 55-60 gal; 30 gal (app) is their pair/absolute minimum."
+ },
+ {
+  "id": "cleanershrimp",
+  "field": "group",
+  "app": "ok 1 / good 2 / great 3 (3+ in larger tanks)",
+  "sources": [
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/pages/saltwater-invertebrates/skunk-cleaner-shrimp",
+    "states": "single or bonded pair; groups in larger tanks",
+    "quote": "singly or as a bonded pair"
+   },
+   {
+    "site": "Gensou",
+    "url": "https://gensou.sg/skunk-cleaner-shrimp-care-guide-marine/",
+    "states": "a pair",
+    "quote": "A pair of cleaner shrimp coexists beautifully"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/cleaner-shrimp/",
+    "states": "not more than one pair",
+    "quote": "not recommended to keep more than one pair"
+   },
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/skunk-cleaner-shrimp-reef-aquarium-care-guide/",
+    "states": "more than one is fine with enough food",
+    "quote": "you can certainly keep more than one skunk cleaner shrimp"
+   }
+  ],
+  "agreeNew": "one or a pair; no more than a pair",
+  "appSupported": true,
+  "note": "TopShelf, Gensou and Aquariadise limit to single or one pair; SWAB allows more; app 'great 3' is supported only by SWAB and TopShelf's larger-tank note."
+ },
+ {
+  "id": "cleanershrimp",
+  "field": "temp",
+  "app": "24-27 C (tol 20-29)",
+  "sources": [
+   {
+    "site": "Top Shelf Aquatics",
+    "url": "https://topshelfaquatics.com/pages/saltwater-invertebrates/skunk-cleaner-shrimp",
+    "states": "24-26 C",
+    "quote": "24–26°C (75–79°F)"
+   },
+   {
+    "site": "Gensou",
+    "url": "https://gensou.sg/skunk-cleaner-shrimp-care-guide-marine/",
+    "states": "25-27 C",
+    "quote": "between 25 and 27 °C"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/cleaner-shrimp/",
+    "states": "75-82 F (23.9-27.8 C)",
+    "quote": "75-82°F"
+   },
+   {
+    "site": "Saltwater Aquarium Blog",
+    "url": "https://www.saltwateraquariumblog.com/skunk-cleaner-shrimp-reef-aquarium-care-guide/",
+    "states": "72-78 F (22.2-25.6 C)",
+    "quote": "between 72 and 78 degrees Fahrenheit"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "TopShelf, Gensou and Aquariadise all sit within 1 C of the app."
+ },
+ {
+  "id": "clownloach",
+  "field": "minTank",
+  "app": "284 L (75 gal); minLengthMm 1500 (59 in)",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/chromobotia-macracanthus/",
+    "states": "absolute minimum base 180x60 cm (72x24 in) for a group",
+    "quote": "180 ∗ 60 cm72 ∗ 24 in or equivalent is the absolute minimum"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/clown-loach",
+    "states": "75 gal juveniles; 150 gal for five adults",
+    "quote": "at least a 150-gallon tank"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/clown-loach/",
+    "states": "75 gal juveniles; 150+ gal small adult group",
+    "quote": "150 gallons or more for a small adult group"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/clown-loach",
+    "states": "55 gal for juveniles",
+    "quote": "minimum size we recommend is a 55-gallon aquarium"
+   }
+  ],
+  "agreeNew": "150 gal for a group of adults (FKW, Aquarium Source); 72 in base (SF)",
+  "appSupported": true,
+  "note": "App 75 gal equals the juvenile-group minimum from FKW and AS; adult-group figure is 150 gal and SF base 72 in vs app 59 in."
+ },
+ {
+  "id": "clownloach",
+  "field": "group",
+  "app": "ok 5 / good 6 / great 8",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/chromobotia-macracanthus/",
+    "states": "at least 5-6, preferably 10+",
+    "quote": "groups of at least 5 or 6 specimens, preferably 10 or more"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/clown-loach",
+    "states": "5 minimum",
+    "quote": "Five is the suggested minimum"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/clown-loach/",
+    "states": "at least 5",
+    "quote": "keeping at least five fish together"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "All three give 5 as the minimum, matching app ok."
+ },
+ {
+  "id": "cockatoo",
+  "field": "temp",
+  "app": "24-27 C (tol 21-30); brief cites care.ts 22-26",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/apistogramma-cacatuoides/",
+    "states": "22-29 C",
+    "quote": "22–29°C (72–84°F)"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/cockatoo-cichlid",
+    "states": "26-29 C (79-84 F)",
+    "quote": "79 to 84°F (26 to 29°C)"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/cockatoo-cichlid/",
+    "states": "72-74 F (22.2-23.3 C) with heater",
+    "quote": "between 72-74°F"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Pages disagree widely; SF 22-29 contains the app range."
+ },
+ {
+  "id": "cockatoo",
+  "field": "other:sex ratio",
+  "app": "1 male : 2-3 females (ratio [1,3])",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/apistogramma-cacatuoides/",
+    "states": "no ratio stated",
+    "quote": "does not say"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/cockatoo-cichlid",
+    "states": "1 male : 5-6 females; breeding 1:3",
+    "quote": "one male for every three females"
+   },
+   {
+    "site": "Aquariadise",
+    "url": "https://aquariadise.com/cockatoo-cichlid/",
+    "states": "pair or one male with several females; 75 gal for harem",
+    "quote": "one male with several females"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Fishkeeping World's 1:3 breeding ratio matches the app; no two pages agree on a different number."
+ },
+ {
+  "id": "comet",
+  "field": "temp",
+  "app": "18-22 C (tol 15.6-26.7)",
+  "sources": [
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/comet-goldfish",
+    "states": "50-75 F (10-23.9 C)",
+    "quote": "between 50-75°F"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/comet-goldfish/",
+    "states": "65-70 F (18.3-21.1 C)",
+    "quote": "Water temperature: 65°F to 70°F"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/comet-goldfish",
+    "states": "page 404",
+    "quote": ""
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Aquarium Source matches the app within 1 C; FKW's 10 C low end is below the app tolerance floor of 15.6 C."
+ },
+ {
+  "id": "comet",
+  "field": "minTank",
+  "app": "300 L (79 gal) for ok 2",
+  "sources": [
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/comet-goldfish",
+    "states": "50 gal per fish minimum; 75 better; 4 would need 200 gal",
+    "quote": "at least 50 gallons per Comet Goldfish"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/comet-goldfish/",
+    "states": "40-50 gal minimum; 75 ideal for one; +50 gal per extra fish",
+    "quote": "about 50 gallons of space for each additional fish"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Single fish ~75 gal matches the app's 79; two fish would be about 100-125 gal on both pages, so the app is low for a pair."
+ },
+ {
+  "id": "cpd",
+  "field": "group",
+  "app": "ok 6 / good 8 / great 10",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/danio-margaritatus/",
+    "states": "as many as possible, ideally 20 or more",
+    "quote": "ideally 20 or more"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/celestial-pearl-danio",
+    "states": "practical minimum 8-10",
+    "quote": "at least 8 to 10 … a practical minimum"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/celestial-pearl-danio",
+    "states": "6 minimum; 10-15 recommended",
+    "quote": "we strongly suggest buying 10–15 CPDs"
+   },
+   {
+    "site": "Aquarium Source",
+    "url": "https://www.aquariumsource.com/celestial-pearl-danio/",
+    "states": "6-7",
+    "quote": "keeping 6 to 7 fish"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "FKW (8-10) and AC (10-15) support the app's good 8 / great 10; only SF says 20+."
+ },
+ {
+  "id": "dwarfgourami",
+  "field": "temp",
+  "app": "24-28 C (tol 22-30)",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+    "states": "22-27 C (72-81 F)",
+    "quote": "22–27°C (72–81°F)"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/dwarf-gourami",
+    "states": "77-78.5 F (25-25.8 C)",
+    "quote": "77–78.5°F"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/dwarf-gourami",
+    "states": "22-28 C (72-82 F)",
+    "quote": "72–82°F (22–28°C)"
+   }
+  ],
+  "agreeNew": "22-27/28 C",
+  "appSupported": true,
+  "note": "SF and AC agree 22-27/28; AC 22-28 contains app 24-28; FKW 25-25.8 sits inside it."
+ },
+ {
+  "id": "dwarfgourami",
+  "field": "group",
+  "app": "ok/good/great 1 (one male alone safest)",
+  "sources": [
+   {
+    "site": "Seriously Fish",
+    "url": "https://www.seriouslyfish.com/species/trichogaster-lalius/",
+    "states": "male and female pair best; no groups; avoid two males",
+    "quote": "Buying a male and female pair is by far the best way"
+   },
+   {
+    "site": "Fishkeeping World",
+    "url": "https://www.fishkeepingworld.com/dwarf-gourami",
+    "states": "2-3 in 10 gal; 2 females per male",
+    "quote": "Two or three gouramis can be easily kept in a 10-gallon tank"
+   },
+   {
+    "site": "Aquarium Co-Op",
+    "url": "https://aquariumcoop.com/blogs/aquarium/dwarf-gourami",
+    "states": "keep one",
+    "quote": "getting one as a centerpiece fish"
+   }
+  ],
+  "agreeNew": null,
+  "appSupported": true,
+  "note": "Aquarium Co-Op supports one; SF prefers a pair; FKW 2-3."
+ }
+]

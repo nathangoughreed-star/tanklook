@@ -14,7 +14,7 @@ describe('stocking screen logic (lane P5, 2026-10-20)', () => {
       const r = CARE[s.id]?.sexed?.ratio;
       if (r && r[0] && r[1]) expect((p.f ?? 0) * r[0], `${s.id} ratio`).toBe(p.n * r[1]);
     }
-    expect(startPick('adf').n).toBe(2); // African dwarf frog: 2 is the minimum the data calls doable
+    expect(startPick('adf').n).toBe(3); // African dwarf frog: 3 is the minimum the data calls doable (R142: was 2)
   });
   it('+ and - respect zero and the most a tank takes, per sex', () => {
     expect(bump({ id: 'betta', n: 1 }, 'n', 1).n).toBe(2); // never blocked, only warned
@@ -30,7 +30,7 @@ describe('stocking screen logic (lane P5, 2026-10-20)', () => {
   });
   it('band lines follow the count, habitat notes carry depth and flow', () => {
     expect(notesOf({ id: 'adf', n: 1 }).band).toBe('avoid');
-    expect(notesOf({ id: 'adf', n: 2 }).band).toBe('ok');
+    expect(notesOf({ id: 'adf', n: 2 }).band).toBe('avoid'); expect(notesOf({ id: 'adf', n: 3 }).band).toBe('ok'); // R142: ok 2 -> 3
     expect(notesOf({ id: 'adf', n: 7 }).band).toBe('great');
     const h = notesOf({ id: 'adf', n: 2 }).habitat.join(' | ');
     expect(h).toMatch(/45 cm deep at most \(Modest Fish: no deeper than 2 ft/); // the 450 mm limit, the sourced 24 in beside it (Nathan 2026-10-22) expect(h).toMatch(/flow/);

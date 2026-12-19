@@ -1,0 +1,167 @@
+[
+{"id":"dwarfpencil","field":"group","app":"ok 8 / good 10 / great 15","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/nannostomus-marginatus/","states":"ideally 10 or more","quote":"buy as many as possible, ideally 10 or more."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/characins/dwarf-pencilfish","states":"at least 10","quote":"best maintained in groups of at least 10, and more than this wherever possible."},
+{"site":"Aquariadise","url":"https://aquariadise.com/pencilfish/","states":"at least 6, 8+ better (pencilfish general)","quote":"keeping pencilfish in groups of at least 6, with 8+ being even better."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/pencilfish","states":"at least 6 (pencilfish general)","quote":"you should get at least six pencilfish of the same species."}],
+"agreeNew":null,"appSupported":true,"note":"Two pages say 10+, which equals the app's good band; Aquariadise/Co-Op give 6 for pencilfish generally, within ok 8 tolerance-ish."},
+{"id":"goldfish","field":"temp","app":"20-24 C per conflicts.json (brief text says care.ts 16-23 C)","sources":[
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/goldfish-care-guide","states":"50-70 F (10-21 C)","quote":"Goldfish are known as cold water fish because they can live in temperatures of 50-70°F (10-21°C)."},
+{"site":"PetMD","url":"https://www.petmd.com/fish/care/how-to-take-care-of-goldfish","states":"72-76 F (22-24 C)","quote":"Goldfish are most comfortable around room temperature (72–76 F)."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/goldfish/","states":"68-74 F (20-23 C)","quote":"The water temperature should stay between 68°F and 74°F."}],
+"agreeNew":null,"appSupported":true,"note":"No two pages agree on one differing range; Aquarium Source 20-23 C matches 20-24 and PetMD 22-24 overlaps, Co-Op is 3+ C cooler; Petco page returned 403, Hepper 403."},
+{"id":"hillstream","field":"temp","app":"20-25 C per conflicts.json (brief text says care.ts 18-24 C)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/sewellia-lineolata/","states":"20-24 C (68-75 F)","quote":"for general aquarium care a value of 20 – 24 °C 68 – 75 °F is recommended."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/hillstream-loach","states":"68-74 F (20-23 C); also 68-75 F","quote":"A water temperature of between 68° to 75°F is ideal for hillstream loaches."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/hillstream-loach/","states":"68-75 F (20-24 C)","quote":"Between 68°F and 75°F"},
+{"site":"Aquariadise","url":"https://aquariadise.com/hillstream-loach/","states":"68-72 F (20-22 C)","quote":"Hillstream loaches need a water temperature of between 68° and 72° F."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cyprinids/gold-ring-hillstream-loach","states":"22-26 C","quote":"22-26°C"}],
+"agreeNew":null,"appSupported":true,"note":"Four pages give ~20-24 C, within 1 C of the app's 20-25; if care.ts is truly 18-24 its low end is 2 C below all of them."},
+{"id":"hillstream","field":"minTank","app":"60 L (15.9 gal)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/sewellia-lineolata/","states":"base 75 x 30 cm (30 x 12 in); no volume stated","quote":"Minimum base dimensions of 75 ∗ 30 cm 30 ∗ 12 in are recommended for general care."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/hillstream-loach","states":"50-55 gal (190-208 L)","quote":"Minimum tank size: 55 gallons"},
+{"site":"Aquariadise","url":"https://aquariadise.com/hillstream-loach/","states":"50 gal (190 L)","quote":"you will need a large tank of at least 50 gallons."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/hillstream-loach/","states":"about 50 gal (190 L)","quote":"The recommended tank size for a hillstream loach is around 50 gallons."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cyprinids/gold-ring-hillstream-loach","states":"not stated","quote":"Ideally, the aquarium will be spacious."}],
+"agreeNew":"50 gal (about 190 L)","appSupported":false,"note":"Three independent pages say 50-55 gal; SF gives only a 75x30 cm base (first-source figure 68 L is outside this check's page quote)."},
+{"id":"hillstream","field":"group","app":"ok 3 / good 5 / great 6","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/sewellia-lineolata/","states":"6 or more","quote":"buy a group of 6 or more if you want to see their most interesting, natural behaviour."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/hillstream-loach","states":"six or more","quote":"a tank with enough space for six or more loaches is ideal."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/hillstream-loach/","states":"3-4","quote":"These fish do best when kept in a group of 3-4."},
+{"site":"Aquariadise","url":"https://aquariadise.com/hillstream-loach/","states":"no number","quote":"can live happily in groups"}],
+"agreeNew":null,"appSupported":true,"note":"6+ equals great band; 3-4 (Aquarium Source) supports ok 3."},
+{"id":"honeygourami","field":"temp","app":"23-27 C","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/trichogaster-chuna/","states":"22-27 C (72-81 F)","quote":"22–27°C"},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/honey-gourami/","states":"72-82 F (22-28 C)","quote":"72-82°F (22-28°C)"},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/honey-gourami","states":"74-82 F (23-28 C)","quote":"temperatures between 74–82°F (23–28°C)"},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/honey-gourami/","states":"72-82 F (22-28 C)","quote":"72°F to 82°F."}],
+"agreeNew":null,"appSupported":true,"note":"All four within 1 C of 23-27 at each end; no differing consensus."},
+{"id":"honeygourami","field":"group","app":"ok 1 / good 2 / great 4","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/trichogaster-chuna/","states":"pair, or 4-6","quote":"the purchase of no less than 4-6 specimens is recommended"},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/honey-gourami/","states":"single, pair or group","quote":"Honey gouramis can be kept as a single fish, a pair or a group."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/honey-gourami","states":"lone fish OK; group of three suggested","quote":"a group of three gouramis would do better in a 20-gallon aquarium."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/honey-gourami/","states":"four or more","quote":"safer and more enriched in a group of four or more."}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeping World and Co-Op say single is fine (ok 1); SF/Aquarium Source 4+ matches great 4."},
+{"id":"kadango","field":"minTank","app":"280 L (74 gal)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/copadichromis-borleyi/","states":"150 cm long tank (about 300 L, 80 gal)","quote":"shouldn't be kept in tanks measuring less than 150"},
+{"site":"Guidarium","url":"https://guidarium.com/fishes/red-fin-borleyi","states":"280 L, length 120 cm","quote":"a minimum volume of 280 litres and a tank length of at least 120 cm"},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cichlids/red-fin-kadango","states":"at least 5 ft long (no volume)","quote":"The aquarium should be at least 5ft long"}],
+"agreeNew":null,"appSupported":true,"note":"Guidarium states 280 L exactly; SF about 300 L is within 10%."},
+{"id":"kadango","field":"temp","app":"25-27 C","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/copadichromis-borleyi/","states":"25-29 C (77-84 F)","quote":"25–29°C 77–84°F"},
+{"site":"Guidarium","url":"https://guidarium.com/fishes/red-fin-borleyi","states":"24-28 C","quote":"Water temperature should be maintained between 24°C and 28°C"},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cichlids/red-fin-kadango","states":"24-26 C","quote":"24-26°C"}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeper 24-26 and Guidarium 24-28 are within 1-2 C of 25-27 and contain it (Guidarium); no consistent differing value."},
+{"id":"kribensis","field":"temp","app":"24-27 C per conflicts.json (brief text says care.ts 22-26 C)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/pelvicachromis-pulcher/","states":"24-27 C (75-81 F)","quote":"24–27°C 75–81°F"},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/kribensis-cichlid/","states":"75-79 F (24-26 C)","quote":"Around 75°F to 79°F"},
+{"site":"Aquariadise","url":"https://www.aquariadise.com/kribensis/","states":"72-82 F (22-28 C)","quote":"constant temperatures between 72-82° F (22.2-27.8° C)."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cichlids/kribensis-krib","states":"24-28 C","quote":"24-28°C."}],
+"agreeNew":null,"appSupported":true,"note":"All pages match 24-27 within tolerance or contain it."},
+{"id":"kuhli","field":"temp","app":"23-27 C per conflicts.json (brief text says care.ts 24-28 C)","sources":[
+{"site":"Seriously Fish (page profiles Pangio semicincta)","url":"https://www.seriouslyfish.com/species/pangio-kuhlii/","states":"21-26 C (70-79 F)","quote":"21–26°C 70–79°F"},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/kuhli-loach/","states":"73-86 F (23-30 C)","quote":"73–86°F (23–30°C)."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/kuhli-loach/","states":"73-86 F (23-30 C)","quote":"warmer temperatures between 73 and 86 degrees Fahrenheit are preferred."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/kuhli-loach","states":"74-80 F (23-27 C)","quote":"enjoy temperatures between 74–80°F (23–27°C)."}],
+"agreeNew":"23-30 C (73-86 F)","appSupported":true,"note":"Fishkeeping World and Aquarium Source agree on 23-30 C (top 3 C above app); Co-Op states 23-27 exactly, SF (different species page) 21-26."},
+{"id":"livingstonii","field":"minTank","app":"470 L (124 gal)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/nimbochromis-livingstonii/","states":"base 120 x 45 cm, about 205 L","quote":"base of 120 × 45 cm"},
+{"site":"Guidarium","url":"https://guidarium.com/fishes/livingstons-cichlid","states":"470 L, tank at least 150 cm long","quote":"A minimum aquarium volume of 470 litres and a tank length of at least 150 cm are recommended"},
+{"site":"Fish Laboratory","url":"https://www.fishlaboratory.com/?p=1965","states":"125 gal (473 L) for adults; 70 gal for smaller fish","quote":"125-gallon when adults"},
+{"site":"Aquarium Domain","url":"https://aquariumdomain.com/SpeciesProfiles/AfricanCichlids/LivingstonsCichlid.shtml","states":"75 gal (284 L); 45 gal for single/pair","quote":"Minimum Tank Size: 75 gallons"},
+{"site":"Tropical Freshwater Fish","url":"https://tropicalfreshwaterfish.com/species/Nimbochromis_livingstonii.html","states":"45-55 gal (170-209 L) for smaller fish","quote":"45-55 gallons (170-209 L) is sufficient for smaller fish."}],
+"agreeNew":null,"appSupported":true,"note":"Guidarium 470 L and Fish Laboratory 125 gal (adult) match the app; SF 205 L, Aquarium Domain 75 gal and TFF 170-209 L are smaller and do not agree on one value."},
+{"id":"livingstonii","field":"other:feeding","app":"summary feeding wording self-contradictory (per brief)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/nimbochromis-livingstonii/","states":"no live fish needed; no animal meat","quote":"there is no need to feed live fish in aquaria, as it accepts dead foods readily."}],
+"agreeNew":null,"appSupported":false,"note":"SF also says 'Do not feed animal meat of any kind' while accepting dead foods; only one page checked for this field, wording needs human check."},
+{"id":"oscar","field":"minTank","app":"540 L (143 gal) in care.ts minL; groups msg says one oscar needs 75 gal+","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/astronotus-ocellatus/","states":"base 150 x 60 cm (60 x 24 in), about 540 L, just large enough for one adult","quote":"just about large enough to house a single adult."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/oscar-fish/","states":"143 gal (60 x 24 in base) for one adult","quote":"About 143 gallons (60 x 24 inch base) for one adult."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/oscar-fish","states":"75 gal (280 L) better than 55; pair 90-100 gal (350 L)","quote":"personally believe 75 gallons (280 L) is better."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/oscar-fish/","states":"55 gal for one, 80 for two","quote":"The ideal Oscar fish tank size should be at least 55 gallons."}],
+"agreeNew":"143 gal (540 L) for a single adult","appSupported":true,"note":"SF and Fishkeeping World agree 143 gal (matches care.ts minL); Co-Op supports the 75 gal+ msg wording, Aquarium Source 55 gal; the msg's 75 gal conflicts with the 143 gal pages."},
+{"id":"oscar","field":"group","app":"ok 1 / good 1 / great 1 (max 1); msg: two that paired 90-150 gal","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/astronotus-ocellatus/","states":"best in a pair; larger tank for pair/group","quote":"best in a pair"},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/oscar-fish/","states":"inconsistent: pair preferred / alone best","quote":"Housing these fish alone is best."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/oscar-fish","states":"one, pair or many in monster tank, may be territorial","quote":"you can try to put multiple oscars in a monster tank"}],
+"agreeNew":null,"appSupported":true,"note":"Pages allow a single oscar; SF leans to a pair, so max 1 is not stated by any page."},
+{"id":"oto","field":"group","app":"ok 6 / good 8 / great 12","sources":[
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/faq/how-many-otocinclus-should-be-kept-together","states":"six or more","quote":"Six otocinclus or more should be kept together."},
+{"site":"Aquariadise","url":"https://aquariadise.com/otocinclus-catfish-care-info/","states":"4-6 for a 20 gal tank; many suggest 10-15","quote":"A group of 4-6 for this tank size should be plenty"},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/otocinclus-catfish","states":"no minimum; prefers a few healthy otos over a school of six","quote":"It is much better to have a couple of plump and healthy otos than a school of six."}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeping World supports ok 6; Aquariadise 4-6 and Co-Op (no minimum) are lower but tank-size dependent."},
+{"id":"pandacory","field":"temp","app":"21-25 C per conflicts.json (brief text says care.ts 20-24 C)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/corydoras-panda/","states":"72-77 F (22-25 C)","quote":"happy over the range 72 to 77°F (22 to 25°C)"},
+{"site":"Aquariadise","url":"https://aquariadise.com/corydoras-panda-care-info/","states":"71.5-77 F (22-25 C)","quote":"71.5-77 °F/22-25 °C."},
+{"site":"The Shrimp Farm","url":"https://www.theshrimpfarm.com/posts/panda-corydoras-care/","states":"65-68 F (18-20 C)","quote":"You can keep the temperature between 65-68 °F"}],
+"agreeNew":null,"appSupported":true,"note":"SF and Aquariadise 22-25 C are within 1 C of 21-25; if care.ts is 20-24 its top is 1 C below them (still within tolerance)."},
+{"id":"peacock","field":"group","app":"sexed ratio 1:3; note '2-4 females'","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/aulonocara-stuartgranti/","states":"1 male with 4-6 females","quote":"just a single individual alongside 4-6 females unless the aquarium is very large."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cichlids/blue-peacock","states":"one or two males with 5+ females","quote":"one or two males with a larger group (5+) of females."},
+{"site":"TFH Magazine","url":"https://www.tfhmagazine.com/articles/freshwater/pretty-peacock-cichlids-from-lake-malawi","states":"1 male to 3-4 females","quote":"the ratio of one male to three or four females seems to work well."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/peacock-cichlid","states":"1 male to 2 females; up to 4 for breeding","quote":"one male to every two females to prevent dominant behavior"}],
+"agreeNew":"4+ females per male (SF 4-6, Fishkeeper 5+)","appSupported":true,"note":"SF and Fishkeeper both say 4+/5+ females; TFH 3-4 and Fishkeeping World 2-4 support the app's 2-4."},
+{"id":"pepperedcory","field":"temp","app":"18-24 C","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/corydoras-paleatus/","states":"22-26 C (72-79 F)","quote":"22 – 26 °C 72 – 79 °F"},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/catfish/peppered-cory-peppered-cory-","states":"15-25 C","quote":"15-25°C"},
+{"site":"Practical Fishkeeping","url":"https://www.practicalfishkeeping.co.uk/features/5-best-corydoras-catfish-for-beginners/","states":"15-25 C (59-77 F)","quote":"15-25°C (59-77°F)"},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/corydoras","states":"corydoras general 72-82 F (22-28 C), peppered at cooler end","quote":"most cory catfish enjoy temperatures between 72 and 82°F."}],
+"agreeNew":"15-25 C","appSupported":true,"note":"Fishkeeper and PFK agree on 15-25 C, a range containing the app's 18-24; SF says 22-26 (warmer)."},
+{"id":"pepperedcory","field":"group","app":"ok 6 / good 8 / great 12","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/corydoras-paleatus/","states":"in groups, no number","quote":"Does best kept in groups."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/catfish/peppered-cory-peppered-cory-","states":"five or more","quote":"groups of five or more"},
+{"site":"Practical Fishkeeping","url":"https://www.practicalfishkeeping.co.uk/features/5-best-corydoras-catfish-for-beginners/","states":"6 or more","quote":"keep in a group of 6 or more alongside other peaceful fish."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/corydoras","states":"six or more","quote":"a group of six corydoras or more (all of the same species) is highly suggested."}],
+"agreeNew":null,"appSupported":true,"note":"PFK and Co-Op state 6+, matching ok 6."},
+{"id":"sae","field":"group","app":"ok 3 / good 5 / great 6","sources":[
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/siamese-algae-eater","states":"4-6 best; single or pair fine","quote":"they do well when kept singly or in pairs too."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater-care-guide","states":"at least three","quote":"make sure you get at least three or more to spread out the aggression."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/siamese-algae-eater/","states":"5 or more, or a single fish","quote":"keep 5 or more in a group"},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cyprinids/siamese-flying-fox-siamese-algae-eater-","states":"groups of 5 or more","quote":"groups of 5 or more of its own kind."}],
+"agreeNew":null,"appSupported":true,"note":"Co-Op 3+ matches ok 3; Aquarium Source and Fishkeeper 5+ match good 5."},
+{"id":"sae","field":"minTank","app":"93 L (24.6 gal)","sources":[
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/siamese-algae-eater","states":"at least 20 gal (76 L)","quote":"They will need at least a 20-gallon tank."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/siamese-algae-eater/","states":"25-30 gal (95-114 L)","quote":"minimum tank size of 25 to 30 gallons of water."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater-care-guide","states":"50-55 gal (190-208 L) for a single SAE","quote":"A single SAE can live in a 50- to 55-gallon freshwater aquarium."}],
+"agreeNew":null,"appSupported":true,"note":"Aquarium Source 25 gal is within 10% of 24.6 gal; the three pages do not agree with each other."},
+{"id":"sae","field":"other:temperament","app":"msg: singles may turn territorial; adults squabble","sources":[
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/siamese-algae-eater","states":"not territorial, rarely aggressive","quote":"They aren't territorial so there shouldn't be any squabbling over who goes where."},
+{"site":"Aquarium Co-Op","url":"https://www.aquariumcoop.com/blogs/aquarium/siamese-algae-eater-care-guide","states":"semi-aggressive toward own kind","quote":"they can be semi-aggressive towards their own kind."},
+{"site":"Aquarium Source","url":"https://www.aquariumsource.com/siamese-algae-eater/","states":"somewhat territorial toward own kind","quote":"can be somewhat territorial in nature towards their own kind."},
+{"site":"Fishkeeper","url":"https://www.fishkeeper.co.uk/fish/freshwater/cyprinids/siamese-flying-fox-siamese-algae-eater-","states":"small groups may squabble","quote":"Smaller sized groups may result in territorial squabbling."}],
+"agreeNew":null,"appSupported":true,"note":"Three pages say territorial/semi-aggressive with own kind, but none say a single fish turns territorial; Fishkeeping World says not territorial."},
+{"id":"swordtail","field":"minTank","app":"57 L (15.1 gal)","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/xiphophorus-hellerii/","states":"surface 120 x 30 cm (48 x 12 in) smallest considered (about 108 L per brief)","quote":"surface dimensions of 120 ∗ 30 cm 48 ∗ 12 in or equivalent should be the smallest considered."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/swordtail-fish","states":"at least 15 gal for a single swordtail (57 L)","quote":"At least 15 gallons for a single swordtail fish."},
+{"site":"Practical Fishkeeping","url":"https://www.practicalfishkeeping.co.uk/fishkeeping-answers/whats-best-for-swordtails/","states":"no minimum; 90 cm tank fine","quote":"The length of your tank should be fine for these active, fast-swimming fish."}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeping World 15 gal matches the app; only SF gives a larger figure. Only two pages state a size."},
+{"id":"swordtail","field":"group","app":"sexed ratio 1:3","sources":[
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/swordtail-fish","states":"1 male : 3 females","quote":"1:3 male to female ratio"},
+{"site":"Practical Fishkeeping","url":"https://www.practicalfishkeeping.co.uk/fishkeeping-answers/whats-best-for-swordtails/","states":"1 male : 5 females","quote":"the ideal is probably a single male alongside five females."},
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/xiphophorus-hellerii/","states":"no ratio stated","quote":"(no ratio on page)"}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeping World states 1:3 exactly; PFK says 1:5."},
+{"id":"syno","field":"group","app":"ok 3 / good 5 / great 6","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/synodontis-njassae/","states":"no aquarium group size","quote":"It is found in large groups at night in certain areas of the lake"},
+{"site":"Aquarium Source (Synodontis in general)","url":"https://www.aquariumsource.com/synodontis-catfish/","states":"groups of at least 4-5","quote":"best to keep them in groups of at least four or five fish."},
+{"site":"Fishi-pedia","url":"https://www.fishi-pedia.com/fishes/synodontis-njassae","states":"at least 5 for breeding; couple or group","quote":"it is recommended to keep at least 5 individuals"},
+{"site":"Malawicichlids.com","url":"https://malawicichlids.com/mw11003a.htm","states":"no group size","quote":"a good addition to an aquarium of Malawi fishes"}],
+"agreeNew":null,"appSupported":true,"note":"Two pages give 5 (general genus / breeding), matching good 5; nothing supports ok 3 directly or 'singles and pairs shy'. Planet Catfish 403, Tropical Fish Site 404."},
+{"id":"watchman","field":"minTank","app":"75 L (19.8 gal)","sources":[
+{"site":"Bulk Reef Supply","url":"https://www.bulkreefsupply.com/content/post/how-to-care-for-watchman-gobies","states":"20 gal","quote":"A minimum of 20 gallons for a Watchman Goby."},
+{"site":"Reef Builders","url":"https://reefbuilders.com/2015/12/11/the-hardy-colorful-nano-friendly-yellow-watchman-goby","states":"20 gal","quote":"I would put minimum housing at 20 gallons."},
+{"site":"Top Shelf Aquatics","url":"https://topshelfaquatics.com/pages/saltwater-fish/yellow-watchman-goby","states":"30 gal","quote":"Use at least 30 gallons for adult housing."}],
+"agreeNew":null,"appSupported":true,"note":"Two pages say 20 gal (matches app); Top Shelf says 30; LiveAquaria page returned 429."},
+{"id":"whitecloud","field":"group","app":"ok 6 / good 8 / great 12","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/tanichthys-albonubes/","states":"10 or more","quote":"ideally a group comprising 10+ specimens should be purchased."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/white-cloud-mountain-minnow/","states":"at least 6 (5-6)","quote":"These fish must be kept together in schools of at least 6."}],
+"agreeNew":null,"appSupported":true,"note":"Fishkeeping World 6 matches ok 6; SF 10+ is between good and great. Fishkeeper and Aquariadise URLs 404."},
+{"id":"whitecloud","field":"temp","app":"16-22 C","sources":[
+{"site":"Seriously Fish","url":"https://www.seriouslyfish.com/species/tanichthys-albonubes/","states":"14-22 C (57-72 F)","quote":"most comfortable between 14 – 22 °C 57 – 72 °F."},
+{"site":"Fishkeeping World","url":"https://www.fishkeepingworld.com/white-cloud-mountain-minnow/","states":"64-72 F (18-22 C)","quote":"Their ideal temperature is 64 to 72°F, but they can survive temperatures as low as 41°F."}],
+"agreeNew":null,"appSupported":true,"note":"SF 14-22 contains the app range; Fishkeeping World 18-22 has the same top."},
+{"id":"yellowtang","field":"minTank","app":"379 L (100 gal)","sources":[
+{"site":"Fish Tank Advisor","url":"https://fishtankadvisor.com/yellow-tang/","states":"100 gal","quote":"100 gallons is the minimum tank size you should keep a yellow tang in."},
+{"site":"Saltwater Aquarium Blog","url":"https://www.saltwateraquariumblog.com/yellow-tang-care-guide/","states":"90+ gal (341 L)","quote":"90 gallons + (341L)."},
+{"site":"TFH Magazine","url":"https://www.tfhmagazine.com/articles/saltwater/zebrasoma-flavescens","states":"at least 50 gal","quote":"A well-cycled and uncrowded tank of at least 50 gallons."}],
+"agreeNew":null,"appSupported":true,"note":"Fish Tank Advisor 100 gal matches and Saltwater Aquarium Blog 90 gal is within 10%; TFH 50 gal is an outlier; LiveAquaria page returned 429."}
+]

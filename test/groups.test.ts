@@ -40,14 +40,14 @@ describe('group data (lane P1, 2026-10-20)', () => {
   it('merges into CARE', () => {
     for (const s of SPECIES) expect(CARE[s.id].bands, s.id).toEqual(GROUPS[s.id].bands);
   });
-  it("Nathan's dwarf frog: 1 avoid, 2-4 doable, 5-6 good, 7+ great, shallow", () => {
+  it("dwarf frog: 1-2 avoid, 3-4 doable, 5-6 good, 7+ great, shallow (R142 2026-12-18: ok 2 -> 3, three opened pages give 3, none gives 2; Nathan's 10-20 bands were 2-4 doable)", () => {
     const g = GROUPS.adf;
-    expect(g.bands).toEqual({ ok: 2, good: 5, great: 7 });
-    expect([1, 2, 4, 5, 6, 7, 9].map(n => bandOf(g, n))).toEqual(['avoid', 'ok', 'ok', 'good', 'good', 'great', 'great']);
+    expect(g.bands).toEqual({ ok: 3, good: 5, great: 7 });
+    expect([1, 2, 3, 4, 5, 6, 7, 9].map(n => bandOf(g, n))).toEqual(['avoid', 'avoid', 'ok', 'ok', 'good', 'good', 'great', 'great']);
     expect(g.maxDepthMm).toBeGreaterThanOrEqual(300);
     expect(g.maxDepthMm).toBeLessThanOrEqual(450);
     expect(g.flow).toBe('low');
-    expect(recommendedMin(g)).toBe(2);
+    expect(recommendedMin(g)).toBe(3); // R142: was 2
   });
   it('recommended minimum falls back to CARE.group, then 1; messages default from the numbers', () => {
     expect(recommendedMin(undefined, 6)).toBe(6);

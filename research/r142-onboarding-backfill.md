@@ -735,3 +735,86 @@ Top Shelf Aquatics: they do well in groups with ample space and shells; similar 
 - **mandarin substrate:** no grain need; the sand preference came only from search snippets that were not opened.
 - **Lid lines not written** for watchman, ocellaris, amano, blue tang spines and banggai pair aggression: those claims came only from search snippets.
 - **Source vs app conflicts (not changed here; each needs a sourced decision):** boesemani temp (SF 27-30 C vs 24-27); bolivianram temp (SF 24-28 vs 22-26); kribensis (SF 24-27 vs 22-26); dwarfgourami (SF 22-27 vs 24-28); kuhli (SF 21-26 vs 24-28); pepperedcory (SF 22-26 vs 18-24); pandacory (SF 22-25 vs 20-24); kadango (SF 25-29 vs 24-28); hillstream (SF 20-24 vs 18-24; buy 6+ vs ok 3); group bands below the page's advice for blackskirt (SF 12+ vs 6), cpd (20+ vs 6), dwarfpencil (10+ vs 8), whitecloud (10+ vs 6), angel (SF: a group vs ok 1), honeygourami (pair or 4-6 vs ok 1), banggai (8+ or one pair vs 2); axolotl (PF: one per tank, groups damage gills vs great 2, max 3); cleanershrimp (alone or a pair vs great 3); bristlenose (one unless room for territories vs good 2); tank size swordtail (SF 108 L / 29 gal vs 57 L), clownloach (SF 72 x 24 in, about 170 gal vs 75 gal); sae temperament and tank; oscar groups.ts msg (75 gal) vs SF and care.ts (143 gal).
+
+## R142 conflicts settled (C46 rule, 2026-12-18)
+
+Rule (C46, from Nathan's accuracy rule): change an app value only when two or more independent reputable pages, actually opened, agree on a value that differs from the app's AND no opened page supports the app value; never narrow a temperature range from one page. Evidence (every page, its stated value and a quote): research/chatgpt/data/R142-conflicts/second-sources-1.json and -2.json (two Sonnet agents, 2026-12-18).
+
+**Changed numbers (these move verdicts users see):**
+
+| species | field | old -> new | sources (opened) |
+|---|---|---|---|
+| adf (African dwarf frog) | groups.ts bands.ok | 2 -> 3 (1-2 now avoid) | Aquariadise "at least 3"; Fishkeeping World FAQ 3-5; Modest Fish 3 or 4; none states 2. Overrides Nathan's 10-20 bands (2-4 doable) under his accuracy rule |
+| axolotl | groups.ts bands.great, max | great 2 -> 1; max 3 -> 2 | Practical Fishkeeping: single recommended, groups bite; Fishkeeping World: no need for company; Aquarium Source: solo, a bonded pair only with close watching (supports max 2); none supports great 2 or max 3 |
+
+**Reverted:** firefish and coral beauty groups.ts minLengthMm back to 600 / 900 mm (Nathan's 10-21 kept estimates; no page states a length, so the two-source rule does not let them move); both back on the group-length baseline.
+
+**Kept (app value supported by at least one opened page, or no two pages agree on a new value):**
+
+| species | field | app | why kept |
+|---|---|---|---|
+| adf | temp | 22-26 C (tol 20-29) | an opened page supports the app value; Fishkeeper 22-25 and Fishkeeping World 24-26.7 sit within 1 C of the app range; no two pages agree on a different range. |
+| afra | group | ratio 1:6, ok 6 / good 8 / great 12 | an opened page supports the app value; SF range 3-6 females contains the app's 1:6; Gensou says 3-4 females and group of 8+ (ok band 6 is a bit below Gensou). |
+| angel | group | ok 1 / good 5 / great 6 | an opened page supports the app value; Fishkeeping World and Aquarium Source state single/pair is fine; SF says small groups; not a firm 'needs a group' statement. |
+| angel | temp | 26-29 C (tol 22-30); brief cites care.ts 24-28 | pages agree on 24-30 C, but an opened page supports the app value; SF and FKW (koi) agree 24-30; app 26-29 sits inside it; other pages give 22-28. |
+| asellus | temp | 16-24 C (tol 4-28) | an opened page supports the app value; Only B-Aqua states a numeric range (1-25 C, contains app); the other opened pages give none; Terra Mater page returned 429, UK-seller 10-24 C seen only in a sea |
+| axolotl | temp | 15-18 C (tol 10-22) | an opened page supports the app value; PF fact file and Aquarium Source match the app within 1 C. |
+| banggai | temp | 24-27 C (tol 22-28) | pages agree on 22-28 C, but an opened page supports the app value; Fishkeeper and SWAB agree on about 22-28/29; app 24-27 sits inside, Top Shelf 25.6-27.8 overlaps it. |
+| banggai | group | ok/good/great all 2 (bonded pair best) | an opened page supports the app value; Pages split: Fishkeeper 8+, Top Shelf and SWAB single or pair; app's pair is supported by two. |
+| blackskirt | group | ok 6 / good 8 / great 12 | an opened page supports the app value; Fishkeeping World 6 matches app ok; SF 12 matches great; no two pages agree on a different number. |
+| blackskirt | temp | 22-26 C (tol 20-29); brief cites tol 20-28 | pages agree on 21-29 C, but an opened page supports the app value; FKW and Aquarium Source agree 21-29 (wider than app); SF 20-26 contains the app range. |
+| bluetang | minTank | 681 L (180 gal) | an opened page supports the app value; Two pages state 180 gal for adults (equals app); SWAB 100 gal (180+ mentioned). |
+| bluetang | other:venomous spine | app does not say (brief: unstated) | no two pages agree on a new value; Only Aquariadise says venomous; the others describe a sharp spine without that word. |
+| boesemani | temp | 26-29 C (tol 24-30); brief cites care.ts 24-27 | pages agree on 24-28 C (75-82 F), but an opened page supports the app value; Aquarium Co-Op and Aquarium Source agree 24-28; SF and Aquariadise run higher (25/27-30); app 26-29 sits inside Aquariadise's and overlaps all. |
+| bolivianram | group | ok 2 / good 4 / great 6 / max 8 | an opened page supports the app value; All three allow a pair and a 4-8 group; matches the app bands. |
+| bolivianram | temp | 23-26 C (tol 21-28); brief cites care.ts 22-26 | an opened page supports the app value; Three pages match the app 23-26 within 1 C; SF (24-28) is the high outlier. Note: the page SF used is the A. altispinosus profile. |
+| bristlenose | group | ok 1 / good 2 | an opened page supports the app value; Single fish and one male plus females are both supported; the 'one per tank' advice (FKW) applies when territory is short. |
+| bristlenose | temp | 22-27 C (tol 17-30) | an opened page supports the app value; Fishkeeping World matches the app within 1 C; SF (25-30) and Aquarium Source (15.6-26.7) bracket it. |
+| cherryshrimp | temp | 18-25 C (tol 14-28); brief cites care.ts 18-26 | an opened page supports the app value; Only two pages opened (Aquarium Source CA failed SSL; others seen in search only); app 18-25 contains AC's 22-24 and FKW's 18.3-29 F-conversion. |
+| cherryshrimp | group | ok 10 / good 15 / great 25 | an opened page supports the app value; Two opened pages say 10 (matches app ok). |
+| chromis | temp | 24-27 C (tol 22-28); brief cites care.ts 24-27 | pages agree on 22-28 C (72-82 F), but an opened page supports the app value; FKW and Aquariadise agree 22.2-27.8 (wider); Fishkeeper 23-27 is within 1 C of the app. |
+| chromis | group | ok 6 / good 7 / great 9 | an opened page supports the app value; Three pages agree on 6+, matching app ok. |
+| chromis | minTank | 115 L (30.4 gal) | pages agree on 55-60 gal for a school of 6+, but an opened page supports the app value; Aquariadise and FKW both put a 6-fish school at 55-60 gal; 30 gal (app) is their pair/absolute minimum. |
+| cleanershrimp | group | ok 1 / good 2 / great 3 (3+ in larger tanks) | pages agree on one or a pair; no more than a pair, but an opened page supports the app value; TopShelf, Gensou and Aquariadise limit to single or one pair; SWAB allows more; app 'great 3' is supported only by SWAB and TopShelf's larger-tank note. |
+| cleanershrimp | temp | 24-27 C (tol 20-29) | an opened page supports the app value; TopShelf, Gensou and Aquariadise all sit within 1 C of the app. |
+| clownloach | minTank | 284 L (75 gal); minLengthMm 1500 (59 in) | pages agree on 150 gal for a group of adults (FKW, Aquarium Source); 72 in , but an opened page supports the app value; App 75 gal equals the juvenile-group minimum from FKW and AS; adult-group figure is 150 gal and SF base 72 in vs app 59 in. |
+| clownloach | group | ok 5 / good 6 / great 8 | an opened page supports the app value; All three give 5 as the minimum, matching app ok. |
+| cockatoo | temp | 24-27 C (tol 21-30); brief cites care.ts 22-26 | an opened page supports the app value; Pages disagree widely; SF 22-29 contains the app range. |
+| cockatoo | other:sex ratio | 1 male : 2-3 females (ratio [1,3]) | an opened page supports the app value; Fishkeeping World's 1:3 breeding ratio matches the app; no two pages agree on a different number. |
+| comet | temp | 18-22 C (tol 15.6-26.7) | an opened page supports the app value; Aquarium Source matches the app within 1 C; FKW's 10 C low end is below the app tolerance floor of 15.6 C. |
+| comet | minTank | 300 L (79 gal) for ok 2 | an opened page supports the app value; Single fish ~75 gal matches the app's 79; two fish would be about 100-125 gal on both pages, so the app is low for a pair. |
+| cpd | group | ok 6 / good 8 / great 10 | an opened page supports the app value; FKW (8-10) and AC (10-15) support the app's good 8 / great 10; only SF says 20+. |
+| dwarfgourami | temp | 24-28 C (tol 22-30) | pages agree on 22-27/28 C, but an opened page supports the app value; SF and AC agree 22-27/28; AC 22-28 contains app 24-28; FKW 25-25.8 sits inside it. |
+| dwarfgourami | group | ok/good/great 1 (one male alone safest) | an opened page supports the app value; Aquarium Co-Op supports one; SF prefers a pair; FKW 2-3. |
+| dwarfpencil | group | ok 8 / good 10 / great 15 | an opened page supports the app value; Two pages say 10+, which equals the app's good band; Aquariadise/Co-Op give 6 for pencilfish generally, within ok 8 tolerance-ish. |
+| goldfish | temp | 20-24 C per conflicts.json (brief text says care.ts 16-23 C) | an opened page supports the app value; No two pages agree on one differing range; Aquarium Source 20-23 C matches 20-24 and PetMD 22-24 overlaps, Co-Op is 3+ C cooler; Petco page returned 403, Hepper |
+| hillstream | temp | 20-25 C per conflicts.json (brief text says care.ts 18-24 C) | an opened page supports the app value; Four pages give ~20-24 C, within 1 C of the app's 20-25; if care.ts is truly 18-24 its low end is 2 C below all of them. |
+| hillstream | minTank | 60 L (15.9 gal) | pages agree on 50 gal (about 190 L), but no two pages agree on a new value; Three independent pages say 50-55 gal; SF gives only a 75x30 cm base (first-source figure 68 L is outside this check's page quote). |
+| hillstream | group | ok 3 / good 5 / great 6 | an opened page supports the app value; 6+ equals great band; 3-4 (Aquarium Source) supports ok 3. |
+| honeygourami | temp | 23-27 C | an opened page supports the app value; All four within 1 C of 23-27 at each end; no differing consensus. |
+| honeygourami | group | ok 1 / good 2 / great 4 | an opened page supports the app value; Fishkeeping World and Co-Op say single is fine (ok 1); SF/Aquarium Source 4+ matches great 4. |
+| kadango | minTank | 280 L (74 gal) | an opened page supports the app value; Guidarium states 280 L exactly; SF about 300 L is within 10%. |
+| kadango | temp | 25-27 C | an opened page supports the app value; Fishkeeper 24-26 and Guidarium 24-28 are within 1-2 C of 25-27 and contain it (Guidarium); no consistent differing value. |
+| kribensis | temp | 24-27 C per conflicts.json (brief text says care.ts 22-26 C) | an opened page supports the app value; All pages match 24-27 within tolerance or contain it. |
+| kuhli | temp | 23-27 C per conflicts.json (brief text says care.ts 24-28 C) | pages agree on 23-30 C (73-86 F), but an opened page supports the app value; Fishkeeping World and Aquarium Source agree on 23-30 C (top 3 C above app); Co-Op states 23-27 exactly, SF (different species page) 21-26. |
+| livingstonii | minTank | 470 L (124 gal) | an opened page supports the app value; Guidarium 470 L and Fish Laboratory 125 gal (adult) match the app; SF 205 L, Aquarium Domain 75 gal and TFF 170-209 L are smaller and do not agree on one value. |
+| livingstonii | other:feeding | summary feeding wording self-contradictory (per brief) | no two pages agree on a new value; SF also says 'Do not feed animal meat of any kind' while accepting dead foods; only one page checked for this field, wording needs human check. |
+| oscar | minTank | 540 L (143 gal) in care.ts minL; groups msg says one oscar needs 75 gal+ | pages agree on 143 gal (540 L) for a single adult, but an opened page supports the app value; SF and Fishkeeping World agree 143 gal (matches care.ts minL); Co-Op supports the 75 gal+ msg wording, Aquarium Source 55 gal; the msg's 75 gal conflicts with t |
+| oscar | group | ok 1 / good 1 / great 1 (max 1); msg: two that paired 90-150 gal | an opened page supports the app value; Pages allow a single oscar; SF leans to a pair, so max 1 is not stated by any page. |
+| oto | group | ok 6 / good 8 / great 12 | an opened page supports the app value; Fishkeeping World supports ok 6; Aquariadise 4-6 and Co-Op (no minimum) are lower but tank-size dependent. |
+| pandacory | temp | 21-25 C per conflicts.json (brief text says care.ts 20-24 C) | an opened page supports the app value; SF and Aquariadise 22-25 C are within 1 C of 21-25; if care.ts is 20-24 its top is 1 C below them (still within tolerance). |
+| peacock | group | sexed ratio 1:3; note '2-4 females' | pages agree on 4+ females per male (SF 4-6, Fishkeeper 5+), but an opened page supports the app value; SF and Fishkeeper both say 4+/5+ females; TFH 3-4 and Fishkeeping World 2-4 support the app's 2-4. |
+| pepperedcory | temp | 18-24 C | pages agree on 15-25 C, but an opened page supports the app value; Fishkeeper and PFK agree on 15-25 C, a range containing the app's 18-24; SF says 22-26 (warmer). |
+| pepperedcory | group | ok 6 / good 8 / great 12 | an opened page supports the app value; PFK and Co-Op state 6+, matching ok 6. |
+| sae | group | ok 3 / good 5 / great 6 | an opened page supports the app value; Co-Op 3+ matches ok 3; Aquarium Source and Fishkeeper 5+ match good 5. |
+| sae | minTank | 93 L (24.6 gal) | an opened page supports the app value; Aquarium Source 25 gal is within 10% of 24.6 gal; the three pages do not agree with each other. |
+| sae | other:temperament | msg: singles may turn territorial; adults squabble | an opened page supports the app value; Three pages say territorial/semi-aggressive with own kind, but none say a single fish turns territorial; Fishkeeping World says not territorial. |
+| swordtail | minTank | 57 L (15.1 gal) | an opened page supports the app value; Fishkeeping World 15 gal matches the app; only SF gives a larger figure. Only two pages state a size. |
+| swordtail | group | sexed ratio 1:3 | an opened page supports the app value; Fishkeeping World states 1:3 exactly; PFK says 1:5. |
+| syno | group | ok 3 / good 5 / great 6 | an opened page supports the app value; Two pages give 5 (general genus / breeding), matching good 5; nothing supports ok 3 directly or 'singles and pairs shy'. Planet Catfish 403, Tropical Fish Site  |
+| watchman | minTank | 75 L (19.8 gal) | an opened page supports the app value; Two pages say 20 gal (matches app); Top Shelf says 30; LiveAquaria page returned 429. |
+| whitecloud | group | ok 6 / good 8 / great 12 | an opened page supports the app value; Fishkeeping World 6 matches ok 6; SF 10+ is between good and great. Fishkeeper and Aquariadise URLs 404. |
+| whitecloud | temp | 16-22 C | an opened page supports the app value; SF 14-22 contains the app range; Fishkeeping World 18-22 has the same top. |
+| yellowtang | minTank | 379 L (100 gal) | an opened page supports the app value; Fish Tank Advisor 100 gal matches and Saltwater Aquarium Blog 90 gal is within 10%; TFH 50 gal is an outlier; LiveAquaria page returned 429. |
+
+Totals: 65 (species, field) rows checked; 2 changed, 63 kept; plus the firefish / coral beauty revert. Matrix baseline (test/fixtures/matrix/baseline.json) regenerated for the batch-2 needs lines: 34 fixtures changed in the verdict text only (new needs lines, the pill gains "N not checked"); no pill tone, tank pick or count changed.

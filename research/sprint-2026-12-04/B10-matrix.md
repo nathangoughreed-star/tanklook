@@ -60,8 +60,8 @@ B-10 matrix: 2 decided gaps (baseline != intended), 6 expectations not decided y
 
 | Fixture | Field | Intended | Baseline (today) | Source |
 |---|---|---|---|---|
-| ex-reef | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Not checked / Blue-leg hermit crab: Shells: needs a spare shell each; short of shells t... | B-22 / L2 R5: the pH-aware ammonia note fires for all-mbuna and reef |
-| all-mbuna | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Compatible // Behavior: Compatible / Predation not researched for Demasoni cichlid (aga... | B-22 / L2 R5: pH-aware ammonia note fires for all-mbuna |
+| ex-reef | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Not checked / Ocellaris clownfish: Pair: keep one bonded pair; chasing is normal while ... | B-22 / L2 R5: the pH-aware ammonia note fires for all-mbuna and reef |
+| all-mbuna | `verdict.cats` | says "ammonia" (wording assumed: the note names ammonia) | Tank minimums: Compatible // Social needs: Compatible // Environment: Not checked / Demasoni cichlid: Aggression: one of the most aggressive mbuna; attacks f... | B-22 / L2 R5: pH-aware ammonia note fires for all-mbuna |
 
 Not decided yet:
 
