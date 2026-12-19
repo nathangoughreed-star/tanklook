@@ -1598,10 +1598,12 @@ seatHook.corals = seatCorals;
 /**
  * HS-DROP (Nathan 2026-11-28): every raised piece of hardscape (not in `hold`) falls straight down until some point of
  * its underside meets another piece or the ground. Its underside and what is under it are sampled on a 5 x 5 grid over
- * its footprint; one touching point is enough to hold it (no tipping). Lowest pieces first, so a stack comes down together.
+ * its footprint; one touching point stops the fall (no tipping). Lowest pieces first, so a stack comes down together.
+ * R273: a piece that comes to rest on other pieces then nests up to 1 in further until it is held under its middle
+ * (nestForContact); `nest` = false skips that (tests compare against plain HS-DROP).
  */
-export function seatHardscape(S: TankSetup, hold = new Set<number>()) { return coarsePlacement(() => seatHardscapeOn(S, hold)); }
-function seatHardscapeOn(S: TankSetup, hold: Set<number>) {
+export function seatHardscape(S: TankSetup, hold = new Set<number>(), nest = true) { return coarsePlacement(() => seatHardscapeOn(S, hold, nest)); }
+function seatHardscapeOn(S: TankSetup, hold: Set<number>, nest: boolean) {
   const T = S.tank, solid = S.items.filter(it => it.kind !== 'plant' && it.kind !== 'coral' && it.kind !== 'artificial');
   const meshes = new Map<number, THREE.Mesh>();
   for (const it of solid) { const m = itemMesh(S, T, it); if (m) { m.updateMatrixWorld(true); meshes.set(it.id, m); } }
@@ -1619,10 +1621,56 @@ function seatHardscapeOn(S: TankSetup, hold: Set<number>) {
       const g = groundHeight(S, T, x, -z), rock = restingTop(others, x, -z, under + 1) ?? -Infinity, top = Math.max(g, rock);
       if (under - top < drop) { drop = under - top; onGround = g >= rock; }
     }
-    if (!(drop > 2) || !Number.isFinite(drop)) continue;
-    const d = onGround ? it.lift : Math.min(drop, it.lift); // on the floor: lift 0, sunk into the bed like any floor piece
+    if (!Number.isFinite(drop)) continue;
+    let d = drop > 2 ? (onGround ? it.lift : Math.min(drop, it.lift)) : 0; // on the floor: lift 0, sunk into the bed like any floor piece
+    if (nest && it.lift - d > 2) d += nestForContact(S, b, self, others, d); // R273: still raised, so it rests on rock: settle until it is held
+    if (d <= 0) continue;
     it.lift = Math.round(it.lift - d) <= 2 ? 0 : Math.round(it.lift - d);
     self.matrixWorld.premultiply(new THREE.Matrix4().makeTranslation(0, -d, 0));
   }
+}
+
+/** R273: a touching underside point is within this of what is under it (0.25 in, as in render/contactScore.ts). */
+const TOUCH_GAP = 6.4;
+/** R273: the touching points must span at least this share of the underside's plan hull. */
+export const MIN_CONTACT_SPREAD = 0.25;
+/** R273: the deepest a piece may nest into the pieces under it to get there: a fifth of its height, at most 1 in. */
+const MAX_NEST = (h: number) => Math.min(0.2 * h, 25.4);
+const hull2 = (p: [number, number][]): [number, number][] => {
+  const a = p.slice().sort((u, v) => u[0] - v[0] || u[1] - v[1]); if (a.length < 3) return a;
+  const cr = (o: number[], q: number[], r: number[]) => (q[0] - o[0]) * (r[1] - o[1]) - (q[1] - o[1]) * (r[0] - o[0]);
+  const lo: [number, number][] = [], up: [number, number][] = [];
+  for (const q of a) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = a.length - 1; i >= 0; i--) { const q = a[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const hullArea = (h: [number, number][]) => { let s = 0; for (let i = 0; i < h.length; i++) { const [x0, y0] = h[i], [x1, y1] = h[(i + 1) % h.length]; s += x0 * y1 - x1 * y0; } return Math.abs(s) / 2; };
+const inHull = (h: [number, number][], x: number, y: number) => { if (h.length < 3) return false; let pos = 0, neg = 0; for (let i = 0; i < h.length; i++) { const [x0, y0] = h[i], [x1, y1] = h[(i + 1) % h.length], c = (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0); if (c > 1e-6) pos++; else if (c < -1e-6) neg++; } return !(pos && neg); };
+
+/**
+ * R273 (VH, widening R211's HS-DROP): one touching point holds a falling piece, but a rock that rests on a single point or an
+ * edge with its middle out over nothing reads as floating (VR0 scoring 12-02: the stacked rocks were the pieces whose
+ * centre fell outside their support). So a raised piece that has landed on others settles a little further, nesting into
+ * them (rocks are rounded, they sit in each other) until the points that touch surround its middle and span at least
+ * MIN_CONTACT_SPREAD of its underside. If that takes more than MAX_NEST it stays where it landed: an arch or a bridge
+ * across two rocks is allowed to rest on its ends. Returns the extra drop (mm, 0 = none), after `d0` already dropped.
+ * Samples: a 9 x 9 grid over the piece's plan box. Idempotent: once held, the next seat finds nothing more to do.
+ */
+export function nestForContact(S: TankSetup, b: THREE.Box3, self: THREE.Object3D, others: THREE.Object3D[], d0: number): number {
+  const N = 9, up = new THREE.Raycaster(), pts: { x: number; z: number; gap: number }[] = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = b.min.x + (b.max.x - b.min.x) * (0.05 + 0.9 * i / (N - 1)), z = b.min.z + (b.max.z - b.min.z) * (0.05 + 0.9 * j / (N - 1));
+    up.set(V(x, -1e5, z), V(0, 1, 0));
+    const u = up.intersectObject(self, false)[0]?.point.y; if (u == null) continue;
+    const under = u - d0, g = groundHeight(S, S.tank, x, -z), rock = restingTop(others, x, -z, under + 1) ?? -Infinity;
+    pts.push({ x, z, gap: under - Math.max(g, rock) });
+  }
+  if (pts.length < 3) return 0;
+  const all = hullArea(hull2(pts.map(p => [p.x, p.z]))), cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+  const held = (e: number) => { const t = hull2(pts.filter(p => p.gap - e < TOUCH_GAP).map(p => [p.x, p.z])); return inHull(t, cx, cz) && hullArea(t) >= MIN_CONTACT_SPREAD * all; };
+  if (held(0)) return 0;
+  const cap = MAX_NEST(b.max.y - b.min.y);
+  for (const e of [...new Set(pts.map(p => p.gap - TOUCH_GAP + 0.5).filter(e => e > 0 && e <= cap))].sort((p, q) => p - q)) if (held(e)) return Math.ceil(e);
+  return 0;
 }
 seatHook.hardscape = seatHardscape;
