@@ -1983,8 +1983,8 @@
       "stage": "proposed",
       "tier": 1,
       "blocker": "quiet bench window; weekly allowance 80% used",
-      "verified": "2026-12-18T18:15:43Z",
-      "action": "C46 owner. Recon done (substrate/GPU-hint). S1/S2 substrate scaling and the powerPreference test wait for a quiet window with decision value; not started.",
+      "verified": "2026-12-19T03:33:44Z",
+      "action": "S2 plan + S3 owner probe prepared (queued ready/r407-substrate-de703b-eddab0638). Next: run S2 in the quiet window (p3-run r407s2); S3 on owner laptop after one headed check of r407-gpuhint.mjs here",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance",
       "waitsFor": [
