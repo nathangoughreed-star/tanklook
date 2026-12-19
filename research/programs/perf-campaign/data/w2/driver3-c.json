@@ -1,0 +1,249 @@
+{
+ "stage": "c",
+ "steps": [
+  {
+   "name": "e20-fig1-A-r1",
+   "exit": 0,
+   "sec": 28,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-A-r1.json ok\n"
+  },
+  {
+   "name": "e20-fig1-AA-r1",
+   "exit": 0,
+   "sec": 27,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-AA-r1.json ok\n"
+  },
+  {
+   "name": "e20-fig1-B-r1",
+   "exit": 0,
+   "sec": 32,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-B-r1.json ok\n"
+  },
+  {
+   "name": "e20-fig1-C-r1",
+   "exit": 0,
+   "sec": 33,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-C-r1.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-A-r1",
+   "exit": 0,
+   "sec": 38,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-A-r1.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-AA-r1",
+   "exit": 0,
+   "sec": 35,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-AA-r1.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-B-r1",
+   "exit": 0,
+   "sec": 44,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-B-r1.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-C-r1",
+   "exit": 0,
+   "sec": 45,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-C-r1.json ok\n"
+  },
+  {
+   "name": "e20-fig1-C-r2",
+   "exit": 0,
+   "sec": 32,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-C-r2.json ok\n"
+  },
+  {
+   "name": "e20-fig1-B-r2",
+   "exit": 0,
+   "sec": 31,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-B-r2.json ok\n"
+  },
+  {
+   "name": "e20-fig1-AA-r2",
+   "exit": 0,
+   "sec": 24,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-AA-r2.json ok\n"
+  },
+  {
+   "name": "e20-fig1-A-r2",
+   "exit": 0,
+   "sec": 26,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-A-r2.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-C-r2",
+   "exit": 0,
+   "sec": 45,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-C-r2.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-B-r2",
+   "exit": 0,
+   "sec": 45,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-B-r2.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-AA-r2",
+   "exit": 0,
+   "sec": 36,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-AA-r2.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-A-r2",
+   "exit": 0,
+   "sec": 38,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-A-r2.json ok\n"
+  },
+  {
+   "name": "e20-fig1-A-r3",
+   "exit": 0,
+   "sec": 27,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-A-r3.json ok\n"
+  },
+  {
+   "name": "e20-fig1-AA-r3",
+   "exit": 0,
+   "sec": 27,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-AA-r3.json ok\n"
+  },
+  {
+   "name": "e20-fig1-B-r3",
+   "exit": 0,
+   "sec": 31,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-B-r3.json ok\n"
+  },
+  {
+   "name": "e20-fig1-C-r3",
+   "exit": 0,
+   "sec": 32,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-C-r3.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-A-r3",
+   "exit": 0,
+   "sec": 36,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-A-r3.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-AA-r3",
+   "exit": 0,
+   "sec": 35,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-AA-r3.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-B-r3",
+   "exit": 0,
+   "sec": 43,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-B-r3.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-C-r3",
+   "exit": 0,
+   "sec": 46,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-C-r3.json ok\n"
+  },
+  {
+   "name": "e20-fig1-C-r4",
+   "exit": 0,
+   "sec": 31,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-C-r4.json ok\n"
+  },
+  {
+   "name": "e20-fig1-B-r4",
+   "exit": 0,
+   "sec": 31,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-B-r4.json ok\n"
+  },
+  {
+   "name": "e20-fig1-AA-r4",
+   "exit": 0,
+   "sec": 27,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-AA-r4.json ok\n"
+  },
+  {
+   "name": "e20-fig1-A-r4",
+   "exit": 0,
+   "sec": 26,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-A-r4.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-C-r4",
+   "exit": 0,
+   "sec": 43,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-C-r4.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-B-r4",
+   "exit": 0,
+   "sec": 47,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-B-r4.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-AA-r4",
+   "exit": 0,
+   "sec": 35,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-AA-r4.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-A-r4",
+   "exit": 0,
+   "sec": 36,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-A-r4.json ok\n"
+  },
+  {
+   "name": "e20-fig1-A-r5",
+   "exit": 0,
+   "sec": 27,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-A-r5.json ok\n"
+  },
+  {
+   "name": "e20-fig1-AA-r5",
+   "exit": 0,
+   "sec": 26,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-AA-r5.json ok\n"
+  },
+  {
+   "name": "e20-fig1-B-r5",
+   "exit": 0,
+   "sec": 29,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-B-r5.json ok\n"
+  },
+  {
+   "name": "e20-fig1-C-r5",
+   "exit": 0,
+   "sec": 29,
+   "tail": "research/programs/perf-campaign/data/w2/e20/fig1-C-r5.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-A-r5",
+   "exit": 0,
+   "sec": 38,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-A-r5.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-AA-r5",
+   "exit": 0,
+   "sec": 37,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-AA-r5.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-B-r5",
+   "exit": 0,
+   "sec": 43,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-B-r5.json ok\n"
+  },
+  {
+   "name": "e20-betta-bowl-C-r5",
+   "exit": 0,
+   "sec": 44,
+   "tail": "research/programs/perf-campaign/data/w2/e20/betta-bowl-C-r5.json ok\n"
+  }
+ ],
+ "start": "2026-12-19T09:52:19.478Z",
+ "sha": "cdec6cc18414ece1dbd5463e0bdff9b0b7384b42",
+ "end": "2026-12-19T10:15:39.502Z",
+ "result": "DONE"
+}
