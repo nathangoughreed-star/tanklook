@@ -13,7 +13,7 @@ type G = THREE.BufferGeometry;
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const C = (hex: string) => new THREE.Color(hex);
 /** Grit kinds (see GRIT in render/items.ts): 3 pitted rock, 11 hard coral (corallite dots), 12 soft tissue (polyp fuzz). */
-const ROCK = 3, HARD = 11, SOFT = 12, HOLEY = 13;
+const ROCK = 3, HARD = 11, SOFT = 12, HOLEY = 13, LIVEROCK = 16;
 /** Live rock: edges sharper than this stay sharp, the rest is shaded smooth. */
 const ROCK_CREASE = 55 * Math.PI / 180;
 
@@ -95,9 +95,11 @@ function rockGeo0(r: R, l: number, h: number, w: number) {
 // ---------- R416 (Nathan 2026-12-19): photo-matched reef look, behind ?reef1=1 ----------
 /** ?reef1=1: live rock and the four reef-example corals drawn to the reference photos (research/screens/R416/README.md).
  *  Off (the default) = exactly the shapes above, so nothing changes until Nathan approves the look. */
-export const REEF1 = { on: false };
-if (typeof location !== 'undefined') REEF1.on = new URLSearchParams(location.search).get('reef1') === '1';
-const rockKind = () => REEF1.on ? HOLEY : ROCK; // the holey-limestone grit (pores, few cracks) instead of dragon stone's cracks
+export const REEF1 = { on: false, v2: false };
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); REEF1.on = q === '1' || q === '2'; REEF1.v2 = q === '2'; }
+/** Pass 1: the holey-limestone grit (pores, few cracks) instead of dragon stone's cracks; pass 2 (?reef1=2): grit kind 16,
+ *  rougher still and with the coralline and biofilm drawn per pixel (render/items.ts gritC). */
+const rockKind = () => REEF1.v2 ? LIVEROCK : REEF1.on ? HOLEY : ROCK;
 const rockGeo = (r: R, l: number, h: number, w: number) => REEF1.on ? rockGeo1(r, l, h, w) : rockGeo0(r, l, h, w);
 
 /** 3D value noise 0..1 (a proper lattice noise: the plane-wave `waves` made the old crust read as smooth wavy blotches). */

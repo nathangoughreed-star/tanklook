@@ -55,7 +55,7 @@ const br = await launch();
 await br.s('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
 const url = BASE + '?ui=1' + (Q ? '&' + Q : '');
 const info = `(() => { const { viewer } = window.__gb, r = viewer.renderer.info.render; let verts = 0, n = 0; viewer.active[0].scene.traverse(o => { if (o.userData.item != null && !o.userData.plant && o.geometry) { verts += o.geometry.attributes.position?.count ?? 0; n++; } }); return { tris: r.triangles, calls: r.calls, itemVerts: verts, itemMeshes: n }; })()`;
-const settle = `(async () => { const { viewer } = window.__gb, raf = () => new Promise(r => requestAnimationFrame(() => r())); for (let i = 0; i < 600 && (viewer.reveal || viewer.needsBuild); i++) await raf(); await new Promise(r => setTimeout(r, 1500)); for (let i = 0; i < 4; i++) { viewer.draw(); await raf(); } return 1; })()`;
+const settle = `(async () => { const { viewer } = window.__gb, raf = () => new Promise(r => requestAnimationFrame(() => r())); for (let i = 0; i < 100 && viewer.renderer.domElement.width < ${Math.round(W * 0.8)}; i++) { window.dispatchEvent(new Event('resize')); await new Promise(r => setTimeout(r, 100)); } /* the canvas sometimes still had its 512 px start size */ for (let i = 0; i < 600 && (viewer.reveal || viewer.needsBuild); i++) await raf(); await new Promise(r => setTimeout(r, 1500)); for (let i = 0; i < 4; i++) { viewer.draw(); await raf(); } return 1; })()`;
 const grab = `(async () => { const { viewer } = window.__gb, raf = () => new Promise(r => requestAnimationFrame(() => r())); for (let i = 0; i < 3; i++) { viewer.draw(); await raf(); } viewer.draw(); return viewer.renderer.domElement.toDataURL('image/png'); })()`;
 const load = async (scene) => {
   await br.s('Page.navigate', { url });
@@ -78,7 +78,7 @@ try {
     cost['tank-' + t] = await br.ev(info); console.log('saved tank', t, JSON.stringify(cost['tank-' + t]));
     // a closer crop of the reef's centre
     if (t === 'reef') {
-      await br.ev(`(() => { window.__gb.store.cam(c => { c.zoom = 1.9; }, 0); return 1; })()`); await br.ev(settle);
+      for (let k = 0; k < 2; k++) { await br.ev(`(() => { const { store, viewer } = window.__gb; store.cam(c => { c.dist = 3000; c.az = -12; c.el = 8; c.zoom = 1.9; }, 0); viewer.setPan?.(0, 0, 0); return 1; })()`); await br.ev(settle); await sleep(800); } // the camera pinned (a run once caught the intro move mid-way)
       save(`tank-${t}-close.png`, await br.ev(grab)); console.log('saved close');
     }
   }
@@ -108,7 +108,7 @@ try {
       return 1;
     })()`);
     if (typeof res === 'string') { console.log(v, res); continue; }
-    await sleep(600);
+    await br.ev(settle); await sleep(600);
     save(`${v}.png`, await br.ev(grab));
     cost[v] = await br.ev(info); console.log('saved', v, JSON.stringify(cost[v]));
   }

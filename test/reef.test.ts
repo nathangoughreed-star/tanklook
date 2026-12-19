@@ -75,4 +75,9 @@ describe('R416 photo-matched reef look (?reef1=1)', () => {
     } finally { REEF1.on = false; }
     expect(R1.map(sig)).toEqual(off); // flag off again: exactly the default shapes
   });
+  it('pass 2 (?reef1=2) marks live rock for the per-pixel coralline pass (grit kind 16); pass 1 and off keep 13 and 3', () => {
+    const kind = () => Math.round(reefShape('liverock', 7, 150).attributes.aGrit.getW(0));
+    expect(kind()).toBe(3);
+    REEF1.on = true; try { expect(kind()).toBe(13); REEF1.v2 = true; expect(kind()).toBe(16); } finally { REEF1.on = false; REEF1.v2 = false; }
+  });
 });
