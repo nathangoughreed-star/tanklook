@@ -9,6 +9,7 @@ import { tileState } from '../src/ui/fullnessTile';
 import { whysAnimal } from '../src/scene/animalfit';
 import { getSpecies } from '../src/data/species';
 import type { TankSetup } from '../src/scene/types';
+import { setPairing } from '../src/scene/pairs';
 
 const sp = (id: string) => getSpecies(id)!;
 /** The audit tank, with each listed species' females marked (absent = male). */
@@ -84,7 +85,7 @@ describe('cover advice (lane CP2)', () => {
 });
 describe('breeding-floor rule beyond kribs (lane CP2)', () => {
   const pairWith = (id: string, tank: [number, number, number]) => {
-    const S = comboTank({ name: '', tank, stock: [[id, 2], ['neon', 8]] }); S.fish[0].sex = 'f'; return compatRisks(S);
+    const S = comboTank({ name: '', tank, stock: [[id, 2], ['neon', 8]] }); S.fish[0].sex = 'f'; S.fish[1].sex = 'm'; setPairing(S, id, 'established'); return compatRisks(S); // R413: a stored sex is random now and no pair for species not sold by sex; the keeper says they are a pair
   };
   it('rams and cockatoos in a 10 gal, angels in a 55, not in bigger floors', () => {
     expect(pairWith('gbr', [20, 10, 12])?.items.join()).toMatch(/German blue ram breeding pair|ram breeding pair/i);
