@@ -1978,12 +1978,12 @@
       "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
-      "next": "none",
-      "state": "executing",
+      "next": "claude",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
       "blocker": "quiet bench window; weekly allowance 80% used",
-      "verified": "2026-12-19T03:33:01Z",
+      "verified": "2026-12-19T03:41:41Z",
       "action": "Lane R407: preparing S2 (instance vs resolution) plan and S3 owner GPU-hint probe, harness only",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance",
