@@ -201,15 +201,15 @@
     },
     "R142": {
       "stage": "approved",
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-18T18:18:22Z",
+      "verified": "2026-12-19T03:30:43Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "Backfill the rest of the older species (batch 1 of 5 species landed)",
+      "action": "R142 lane (Opus, 12-18): backfilling older-species onboarding gaps in batches",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
@@ -1272,15 +1272,15 @@
       "priority": 4
     },
     "R273": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
+      "action": "Lane R273 (Opus): port 65a661d85 contact diagnostic, add minimum-contact-area rule for rocks",
       "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-19T01:20:20Z",
+      "verified": "2026-12-19T03:30:39Z",
       "waitsFor": [
         "capacity:lanes:yourarium",
         "after:2026-12-19T04:00Z"
@@ -1544,12 +1544,12 @@
       "priority": 11
     },
     "R348": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "approved",
-      "action": "Discover preview header shows the old cost without saying so: label it",
+      "action": "label queued ready/c46-r348-448bf965f; verify on live after it lands",
       "blocker": "owed-work order 12-15: after the six prioritized rows; Nathan 12-15: \"Do not restart all neglected work simultaneously\"",
-      "verified": "2026-12-18T18:16:31Z",
+      "verified": "2026-12-19T03:30:56Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
