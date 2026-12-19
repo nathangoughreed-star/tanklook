@@ -201,20 +201,23 @@
     },
     "R142": {
       "stage": "approved",
-      "next": "claude",
-      "state": "executing",
+      "next": "nathan",
+      "state": "nathan-decision",
       "blocker": null,
-      "verified": "2026-12-19T03:50:36Z",
+      "verified": "2026-12-19T04:06:37Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md",
         "research/r142-onboarding-backfill.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "Batches 1-2 queued (ready/r142-backfill-464ac8-42ca43b8a, -756dcf770): needs 74->0, substrate 18->0, social 3->0, climate 4->1, group-length 23->1; left: footprint 17 (7 fish need a width page), behaviour 40, space-factor 31, gallery/model-record (art); ~30 source-vs-app conflicts in research/r142-onboarding-backfill.md for a decision",
+      "action": "3 queue entries (r142-backfill-464ac8-42ca43b8a, -756dcf770, -12f995fbf; the last carries batch 2 with the matrix baseline): needs 74->0, substrate 18->0, social 3->0, climate 4->1, group-length 23->3; conflicts 65 checked, 2 changed, 63 kept; left: footprint 17, behaviour 40, space-factor 31, art rows",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
-      "priority": 6
+      "priority": 6,
+      "decision": "optional",
+      "question": "R142-Q2: keep the 4 judgement calls from the conflict check (adf ok 3 overrides his 10-20 bands; schooling counts below SF; clown loach juvenile size; oscar note 75 vs 143 gal)?",
+      "recommendation": "keep all four"
     },
     "R7": {
       "stage": "closed",
@@ -342,19 +345,21 @@
     },
     "R145": {
       "stage": "approved",
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-18T18:19:22Z",
+      "verified": "2026-12-19T04:11:47Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "note": "Nathan 11-24: \"then add it in for relevant species\"; gulping landed for the first group, live check not recorded",
-      "action": "Add air gulping to the remaining species (plecos, oto, ADF, axolotl) where the research supports it",
+      "note": "Proposed as session card task_63e02ab0 (2026-12-19); app refuses session starts from automated notices",
+      "action": "R145 lane (Opus, 12-18): research roster species added since 11-24, surface trip for clingers (pleco/oto) and herps (ADF/axolotl/newt) behind ?bhgulp",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R145-start"
       ],
-      "priority": 7
+      "priority": 7,
+      "decision": "blocking",
+      "question": "Start the R145 chat card (ticket R145-start)"
     },
     "R148": {
       "stage": "live",
