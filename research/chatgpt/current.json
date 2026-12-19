@@ -1978,13 +1978,13 @@
       "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "none",
+      "state": "executing",
       "stage": "proposed",
       "tier": 1,
       "blocker": "quiet bench window; weekly allowance 80% used",
-      "verified": "2026-12-18T18:15:43Z",
-      "action": "C46 owner. Recon done (substrate/GPU-hint). S1/S2 substrate scaling and the powerPreference test wait for a quiet window with decision value; not started.",
+      "verified": "2026-12-19T03:33:01Z",
+      "action": "Lane R407: preparing S2 (instance vs resolution) plan and S3 owner GPU-hint probe, harness only",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance",
       "waitsFor": [
