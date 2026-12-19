@@ -201,15 +201,16 @@
     },
     "R142": {
       "stage": "approved",
-      "next": "none",
+      "next": "claude",
       "state": "executing",
-      "blocker": "priority 4 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-19T03:30:43Z",
+      "blocker": null,
+      "verified": "2026-12-19T03:50:36Z",
       "evidence": [
-        "research/audits/request-audit-2026-12-15.md"
+        "research/audits/request-audit-2026-12-15.md",
+        "research/r142-onboarding-backfill.md"
       ],
       "note": "Nathan: \"yes, after the RX1 merge\" (requests.md R142); batch 1 (5 species) landed",
-      "action": "R142 lane (Opus, 12-18): backfilling older-species onboarding gaps in batches",
+      "action": "Batches 1-2 queued (ready/r142-backfill-464ac8-42ca43b8a, -756dcf770): needs 74->0, substrate 18->0, social 3->0, climate 4->1, group-length 23->1; left: footprint 17 (7 fish need a width page), behaviour 40, space-factor 31, gallery/model-record (art); ~30 source-vs-app conflicts in research/r142-onboarding-backfill.md for a decision",
       "waitsFor": [
         "capacity:lanes:yourarium"
       ],
@@ -1273,14 +1274,14 @@
     },
     "R273": {
       "next": "none",
-      "state": "executing",
+      "state": "dependency",
       "stage": "approved",
-      "action": "Lane R273 (Opus): port 65a661d85 contact diagnostic, add minimum-contact-area rule for rocks",
+      "action": "queued ready/r273-rocks-9a70d7-ee54dbd62 (65a661d85 port + minimum-contact nest rule); waits for the merge train, then verify live",
       "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-19T03:30:39Z",
+      "verified": "2026-12-19T03:41:34Z",
       "waitsFor": [
         "capacity:lanes:yourarium",
         "after:2026-12-19T04:00Z"
@@ -1978,12 +1979,12 @@
       "reason": "R406/R300 cannot continue without a fresh trace from the laptop with the freezes; the command prepared 12-18 cleans up after itself."
     },
     "R407": {
-      "next": "none",
-      "state": "executing",
+      "next": "claude",
+      "state": "capacity",
       "stage": "proposed",
       "tier": 1,
       "blocker": "quiet bench window; weekly allowance 80% used",
-      "verified": "2026-12-19T03:33:01Z",
+      "verified": "2026-12-19T03:41:41Z",
       "action": "Lane R407: preparing S2 (instance vs resolution) plan and S3 owner GPU-hint probe, harness only",
       "note": "Dogfooding DF03, DF08 (12-16)",
       "objective": "OBJ-performance",
@@ -2104,6 +2105,14 @@
       "verified": "2026-12-17T19:55:00Z",
       "objective": "OBJ-behavior",
       "action": "Behavior differences between the sexes, filed by Nathan 12-17 as future work. Not started."
+    },
+    "R416": {
+      "next": "claude",
+      "action": "Saltwater rock/coral realism: diagnose toy look (before shots + photos), flagged improvements, picture set for Nathan",
+      "state": "executing",
+      "stage": "proposed",
+      "blocker": null,
+      "verified": "2026-12-19T03:43:27Z"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
