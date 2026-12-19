@@ -285,17 +285,17 @@ function warmSoon(S: LightScene) {
 
 /** `S` (the setup; lane K): with watts set, the brightness follows the computed lux and `l.bright` is the exposure. */
 /**
- * R416 pass 2 (?reeflight=1, or ?reeflight=0.4..1 for the factor): a salt tank under a cool reef light (10 000 K and up)
+ * R416 (default since 2026-12-19, Nathan's approval of pass 3; ?reeflight=0 or ?reef1=0 turns it off, ?reeflight=0.4..1 sets the factor): a salt tank under a cool reef light (10 000 K and up)
  * gets less in-tank exposure, so light and warm albedos stop rolling off to pastel and white in the tone curve (the sand
  * blew out, tan leathers read white). Real reef photos at 14 000 K: corals saturated, sand pale blue-white, not clipped.
- * Off by default: the visual-realism default lighting is untouched. Applied to the lit colour of everything in the tank after the light (an earlier exposure is undone by the light's own
+ * Freshwater and salt tanks under warmer light are untouched. Applied to the lit colour of everything in the tank after the light (an earlier exposure is undone by the light's own
  * normalising, so uBright could not do it); the room and the spill are unchanged.
  */
-export const REEFLIGHT = { k: 1, wb: [1, 1, 1] as [number, number, number] };
+export const REEFLIGHT = { k: 0.7, wb: [1, 1, 1] as [number, number, number] };
 /** R416 pass 3 white-balance trial, ?reefwb=1 (camera-neutral: the blue cast partly taken back, as hobby photos are
  *  white-balanced) or ?reefwb=2 (more actinic). Luminance kept; salt tank under 10 000 K and up only; in-tank only. */
 if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reefwb'); const wb = q === '1' ? [1.1, 1.0, 0.84] : q === '2' ? [0.9, 0.97, 1.22] : null; if (wb) { const y = 0.2126 * wb[0] + 0.7152 * wb[1] + 0.0722 * wb[2]; REEFLIGHT.wb = wb.map(x => x / y) as [number, number, number]; } }
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reeflight'); if (q) REEFLIGHT.k = q === '1' ? 0.7 : clamp(+q || 1, 0.4, 1); }
+if (typeof location !== 'undefined') { const p = new URLSearchParams(location.search), q = p.get('reeflight'); if (q) REEFLIGHT.k = q === '1' ? 0.7 : clamp(+q || 1, 0.4, 1); else if (p.get('reef1') === '0') REEFLIGHT.k = 1; }
 const reefOn = (l: LightSettings, S?: LightScene) => !!S?.water.salt && l.kelvin >= 10000;
 const reefK = (l: LightSettings, S?: LightScene) => REEFLIGHT.k !== 1 && reefOn(l, S) ? REEFLIGHT.k : 1;
 export function setLightUniforms(T: Tank, l: LightSettings, lid = 'open', beams = false, S?: LightScene) {

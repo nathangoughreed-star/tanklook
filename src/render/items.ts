@@ -1002,8 +1002,10 @@ const WOOD_COARSE = 3;
 let coarse = 0;
 const coarseKey = (it: Item) => coarse && it.kind === 'wood' && !(it.variant in SHELLS) ? '|coarse' : '';
 export function coarsePlacement<T>(fn: () => T): T { coarse++; try { return fn(); } finally { coarse--; } }
+/** R416: which reef look built a coral or live-rock piece (fixed per page load; tests switch it). */
+const reefKey = (it: Item) => it.kind === 'coral' || it.variant === 'liverock' ? `|r${REEF1.v3 ? 3 : REEF1.v2 ? 2 : REEF1.on ? 1 : 0}` : '';
 function solidShape(it: Item) {
-  const k = `${it.variant}|${it.seed}|${it.size}${it.hs ? '|' + hsKey(it.hs) : ''}${coarseKey(it)}`;
+  const k = `${it.variant}|${it.seed}|${it.size}${it.hs ? '|' + hsKey(it.hs) : ''}${coarseKey(it)}${reefKey(it)}`;
   const make = () => noAlgae(it, gritTexture(grit(it.kind === 'coral' || it.variant === 'liverock' ? reefShape(it.variant, it.seed, it.size) : it.kind === 'stone' ? stoneShape(it.variant, it.seed, it.size, it.hs) : it.kind === 'wood' ? woodShape(it.variant, it.seed, it.size, it.hs, coarseKey(it) ? WOOD_COARSE : 1) : it.kind === 'ornament' ? ornamentShape(it.variant, it.seed, it.size) : caveShape(it.variant, it.seed, it.size), GRIT_KIND[it.variant] ?? 2, it.seed), it.hs));
   return shapes.get(k) ?? remember(shapes, k, make(), 150, dispose);
 }

@@ -92,11 +92,12 @@ function rockGeo0(r: R, l: number, h: number, w: number) {
   return g;
 }
 
-// ---------- R416 (Nathan 2026-12-19): photo-matched reef look, behind ?reef1=1 ----------
-/** ?reef1=1: live rock and the four reef-example corals drawn to the reference photos (research/screens/R416/README.md).
- *  Off (the default) = exactly the shapes above, so nothing changes until Nathan approves the look. */
-export const REEF1 = { on: false, v2: false, v3: false };
-if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); REEF1.on = q === '1' || q === '2' || q === '3'; REEF1.v2 = q === '2' || q === '3'; REEF1.v3 = q === '3'; }
+// ---------- R416 (Nathan 2026-12-19): photo-matched reef look ----------
+/** Live rock and the four reef-example corals drawn to the reference photos (research/screens/R416/README.md).
+ *  Pass 3 is the default (Nathan approved 2026-12-19, D-20261219134611-9um3e0). These pieces are salt-only items, so
+ *  freshwater is unchanged. ?reef1=0 = the old shapes for comparison; ?reef1=1 / 2 = passes 1 and 2. */
+export const REEF1 = { on: true, v2: true, v3: true };
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('reef1'); if (q !== null && q !== '3') { REEF1.on = q === '1' || q === '2'; REEF1.v2 = q === '2'; REEF1.v3 = false; } }
 /** Pass 1: the holey-limestone grit (pores, few cracks) instead of dragon stone's cracks; pass 2 (?reef1=2): grit kind 16,
  *  rougher still and with the coralline and biofilm drawn per pixel (render/items.ts gritC). */
 const rockKind = () => REEF1.v2 ? LIVEROCK : REEF1.on ? HOLEY : ROCK;

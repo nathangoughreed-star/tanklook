@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { REEF1, reefShape } from '../src/render/coral3d';
 import { defaultScene } from '../src/scene/defaults';
 import { LIBRARY, itemDims, makeItem, starterItems, stoneDims } from '../src/scene/items';
@@ -58,11 +58,17 @@ describe('Reef starter set (lane I, 2026-10-14)', () => {
   });
 });
 
+// Pass 3 is the default since 2026-12-19 (Nathan's approval); ?reef1=0 = the old shapes. These tests set the switches
+// themselves and put the default back afterwards.
+const DEF = { ...REEF1 }, setReef = (on: boolean, v2: boolean, v3: boolean) => Object.assign(REEF1, { on, v2, v3 });
+afterEach(() => { Object.assign(REEF1, DEF); });
+it('R416: pass 3 is the default look', () => { expect(DEF).toEqual({ on: true, v2: true, v3: true }); });
+
 describe('R416 photo-matched reef look (?reef1=1)', () => {
   const sig = (v: string) => { const g = reefShape(v, 7, 150), p = g.attributes.position.array, c = g.attributes.color.array; let a = 0; for (let i = 0; i < p.length; i += 97) a += p[i]; for (let i = 0; i < c.length; i += 89) a += c[i]; return [p.length, Math.round(a * 1000)]; };
   const R1 = ['liverock', 'acropora', 'montipora', 'mushroom', 'leather', 'zoanthid'];
   it('builds every piece with finite positions and colours in 0..1, and differs from the default look', () => {
-    const off = R1.map(sig);
+    setReef(false, false, false); const off = R1.map(sig);
     REEF1.on = true;
     try {
       for (const v of R1) {
@@ -77,14 +83,14 @@ describe('R416 photo-matched reef look (?reef1=1)', () => {
   });
   it('pass 2 (?reef1=2) marks live rock for the per-pixel coralline pass (grit kind 16); pass 1 and off keep 13 and 3', () => {
     const kind = () => Math.round(reefShape('liverock', 7, 150).attributes.aGrit.getW(0));
-    expect(kind()).toBe(3);
+    setReef(false, false, false); expect(kind()).toBe(3);
     REEF1.on = true; try { expect(kind()).toBe(13); REEF1.v2 = true; expect(kind()).toBe(16); } finally { REEF1.on = false; REEF1.v2 = false; }
   });
 });
 
 describe('R416 pass 3 rock forms (?reef1=3)', () => {
   it('keeps each live-rock piece in its footprint (length, height, width within 1 mm), builds every seed, off unchanged', () => {
-    const off = [1, 2, 3, 4, 5, 6, 7, 8].map(sd => reefShape('liverock', sd, 160).attributes.position.count);
+    setReef(false, false, false); const off = [1, 2, 3, 4, 5, 6, 7, 8].map(sd => reefShape('liverock', sd, 160).attributes.position.count);
     REEF1.on = REEF1.v2 = REEF1.v3 = true;
     try {
       for (let sd = 1; sd <= 8; sd++) {

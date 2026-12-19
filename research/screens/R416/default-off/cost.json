@@ -1,0 +1,22 @@
+{
+ "q": "reef1=0",
+ "size": [
+  1280,
+  800
+ ],
+ "seed": 7,
+ "cost": {
+  "tank-reef": {
+   "tris": 266536,
+   "calls": 233,
+   "itemVerts": 262374,
+   "itemMeshes": 35
+  },
+  "liverock": {
+   "tris": 41916,
+   "calls": 106,
+   "itemVerts": 4500,
+   "itemMeshes": 1
+  }
+ }
+}

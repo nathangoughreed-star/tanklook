@@ -108,3 +108,14 @@ programs or textures.
   (photo 2), and that needs new shapes and placement, not surface work. The corals have no tone block of their own yet.
 - `?reeflight` is exposure only. A reef white balance (actinic look, coral fluorescence) is untried.
 - Other corals (zoanthid, hammer, torch, anemone, seafan, macroalgae) get only the new rock under them.
+
+## Default (2026-12-19, Nathan approved pass 3: D-20261219134611-9um3e0)
+- Salt tanks now get pass 3 plus the reef exposure (0.7, salt tank under 10 000 K and up) with no flag. `?reef1=0` = the old look
+  (and no reef exposure, unless `?reeflight` is given); `?reef1=1` / `2` = passes 1 and 2; `?reeflight=0` = exposure off;
+  `?reefwb=1|2` stays opt-in. Live rock and corals are salt-only items, so freshwater is unchanged: the planted example renders
+  pixel-identical with the default on and with `?reef1=0` (0 pixels over 8/255).
+- Shots: `default-tank-reef.jpg`, `default-tank-reef-close.jpg` (before = `?reef1=0`, after = the default URL); sets in
+  `default-off/` and `default-on/` with cost.json (reef: 266,536 -> 270,600 triangles, 233 draw calls both).
+- Tests: reef.test.ts sets the switches itself; coralseat.test.ts keeps the tipped-boulder case on the old shape and adds the
+  same case on pass-3 rock (rests on it, not buried, not floating: the old "highest point under the foot" check does not hold
+  where a rock face rises past the foot, which coralSeat treats as a wall). The render shape cache key now includes the reef look.

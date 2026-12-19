@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
+import { REEF1 } from '../src/render/coral3d';
 import { SEAT_SINK, coralSeat, itemMesh, seatCorals } from '../src/render/items';
 import { defaultScene } from '../src/scene/defaults';
 import { itemDims, makeItem } from '../src/scene/items';
@@ -31,6 +32,10 @@ function gaps(S: TankSetup, c: Item, rocks: THREE.Object3D[]) {
 
 describe('corals sit on the rock (lane Z, 2026-10-14)', () => {
   it('a coral over a tipped rock is seated with its base within a few mm of the surface under it', () => {
+    // R416 (2026-12-19): on the old rounded boulder (?reef1=0), whose highest point under the foot is the seat. Pass 3's
+    // open rock has faces rising past the foot that coralSeat rightly treats as walls (the test above).
+    const def = { ...REEF1 }; Object.assign(REEF1, { on: false, v2: false, v3: false });
+    try {
     for (const [pitch, tilt] of [[25, 0], [0, -30], [20, 25], [-15, 40]]) {
       const S = tank(S => {
         const rock = makeItem(S.tank, 'liverock', 1, 7, 300, 200, { size: 200, pitch, tilt }, S);
@@ -42,6 +47,21 @@ describe('corals sit on the rock (lane Z, 2026-10-14)', () => {
       const c = S.items[1], { touch, mid } = gaps(S, c, meshes(S, it => it.kind === 'stone'));
       expect(c.lift).toBeGreaterThan(0);
       expect(Math.abs(touch + SEAT_SINK)).toBeLessThan(1); // resting on it, a little in
+      expect(mid).toBeGreaterThan(-SEAT_SINK - 1);          // not buried
+      expect(mid).toBeLessThan(12);                          // and not floating
+    }
+    } finally { Object.assign(REEF1, def); }
+  });
+
+  it('R416 pass 3 rock (the default): a coral over the tipped rock rests on it, not buried and not floating', () => {
+    for (const [pitch, tilt] of [[25, 0], [0, -30], [20, 25], [-15, 40]]) {
+      const S = tank(S => {
+        const rock = makeItem(S.tank, 'liverock', 1, 7, 300, 200, { size: 200, pitch, tilt }, S);
+        return [rock, makeItem(S.tank, 'acropora', 2, 3, 310, 205, { lift: itemDims(rock)[1] * 0.8 }, S)];
+      });
+      seatCorals(S);
+      const c = S.items[1], { mid } = gaps(S, c, meshes(S, it => it.kind === 'stone'));
+      expect(c.lift).toBeGreaterThan(0);
       expect(mid).toBeGreaterThan(-SEAT_SINK - 1);          // not buried
       expect(mid).toBeLessThan(12);                          // and not floating
     }
