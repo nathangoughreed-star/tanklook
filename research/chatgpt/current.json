@@ -348,12 +348,12 @@
       "next": "nathan",
       "state": "nathan-decision",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-19T04:11:47Z",
+      "verified": "2026-12-19T04:19:46Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Proposed as session card task_63e02ab0 (2026-12-19); app refuses session starts from automated notices",
-      "action": "R145 lane (Opus, 12-18): research roster species added since 11-24, surface trip for clingers (pleco/oto) and herps (ADF/axolotl/newt) behind ?bhgulp",
+      "action": "Round 2 queued (ready/infallible-proskuriakova-521368-c6d7d403c): clinger air-gulp trip (pleco/bristlenose/oto) + paradise fish behind ?bhgulp; research/r145-air-gulping.md; board ticket R145: approve as default or iterate",
       "waitsFor": [
         "ticket:R145-start"
       ],
