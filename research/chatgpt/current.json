@@ -348,12 +348,12 @@
       "next": "nathan",
       "state": "nathan-decision",
       "blocker": "priority 5 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
-      "verified": "2026-12-19T04:11:47Z",
+      "verified": "2026-12-19T04:19:46Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "note": "Proposed as session card task_63e02ab0 (2026-12-19); app refuses session starts from automated notices",
-      "action": "R145 lane (Opus, 12-18): research roster species added since 11-24, surface trip for clingers (pleco/oto) and herps (ADF/axolotl/newt) behind ?bhgulp",
+      "action": "Round 2 queued (ready/infallible-proskuriakova-521368-c6d7d403c): clinger air-gulp trip (pleco/bristlenose/oto) + paradise fish behind ?bhgulp; research/r145-air-gulping.md; board ticket R145: approve as default or iterate",
       "waitsFor": [
         "ticket:R145-start"
       ],
@@ -1248,19 +1248,22 @@
       "blocker": null
     },
     "R210": {
-      "next": "claude",
-      "state": "capacity",
+      "next": "nathan",
+      "state": "nathan-decision",
       "stage": "approved",
       "action": "Add the ethogram prompt step to scripts/sheet-queue.py and PIPELINE.md (BH1 settled 11-28, the wait is over)",
       "blocker": "priority 6 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:19:54Z",
+      "verified": "2026-12-19T04:26:08Z",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "ticket:R210-start"
       ],
-      "priority": 8
+      "priority": 8,
+      "decision": "blocking",
+      "question": "Start the R210 chat card (ticket R210-start)",
+      "note": "Proposed as a session card 2026-12-19; app refuses session starts from automated notices"
     },
     "R180": {
       "next": "nathan",
@@ -1598,14 +1601,14 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Nathan 12-17 accepted the new movement (D-20261217182341-dwy34d). Fold the calm tuning into species.json with a parity test (PIPELINE step 13). Not started: capacity-gated, one lane when a slot is free.",
-      "verified": "2026-12-18T18:23:52Z",
+      "verified": "2026-12-19T04:21:59Z",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
       "question": "Does the panda cory with ?bhsp=pandacory look calmer and right compared with ?bhsp=none?",
       "recommendation": "Look at both links; the headless numbers are not approval",
       "reason": "C45 lane D measurement (commit 1068eea1c); R379 row; ticket R379-LOOK (existence on the board unverified by this lane)",
-      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption).",
+      "note": "Batched live items R322, R326, R327, R328 wait on this look (Coordinator 45 owns the next check; no automatic resumption). GAP from R145 (2026-12-18): kuhli has no air drive in src/behavior/species.json (no mind.airPerHour), so under ?bh it never goes up for air, while the default swim sim gulps it (GULP kuhli 1.5/h, night x1.5). When kuhli is folded or goes live on the behavior system, add airPerHour 1.5 (research/air-gulping.md). The R145 clinger trip (render/clingGulp.ts) already covers bristlenose and oto under ?bh.",
       "blocker": "capacity: one lane at a time; weekly allowance 80% used",
       "waitsFor": [
         "capacity:lanes:yourarium",
@@ -2113,13 +2116,13 @@
     },
     "R416": {
       "next": "nathan",
-      "action": "Nathan's verdict on the ?reef1=1 reef look",
+      "action": "Nathan's verdict on pass 2 (ticket R416)",
       "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "verified": "2026-12-19T03:56:22Z",
+      "verified": "2026-12-19T04:18:25Z",
       "decision": "blocking",
-      "question": "Approve the ?reef1=1 reef look as default, iterate (per-pixel coralline shader; salt-tank exposure), or reject? Pictures: research/screens/R416/sheet-tank.jpg, sheet-items.jpg"
+      "question": "Approve pass 2 (?reef1=2 + reef exposure) as the default, or iterate? Dashboard ticket R416 with sheets"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",

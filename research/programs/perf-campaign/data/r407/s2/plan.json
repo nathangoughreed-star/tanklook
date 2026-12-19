@@ -1,0 +1,182 @@
+[
+ {
+  "id": "g20L-L0-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L0-f100",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L0-f50",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.5)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.5, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L0-f25",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.25)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.25, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L3-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L3-f100",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L3-f50",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.5)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.5, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-L3-f25",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.25)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.25, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g20L-aa",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g20L-none.json",
+  "q": "?x=2",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L0-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L0-f100",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L0-f50",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.5)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.5, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L0-f25",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.25)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.25, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L3-none",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-none.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L3-f100",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L3-f50",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.5)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.5, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-L3-f25",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-g5.json",
+  "q": "?x=1",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 3, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 0.25)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 0.35) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 0.25, level: 3, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ },
+ {
+  "id": "g60-aa",
+  "dist": "dist-perf2",
+  "scene": "research/programs/perf-campaign/data/p5/scenes/g60-none.json",
+  "q": "?x=2",
+  "mode": "orbit",
+  "adaptive": false,
+  "init": "localStorage.setItem('tanklook.perf', JSON.stringify({ level: 0, auto: false, lowered: null }))",
+  "pre": "(() => { const v = __gb.viewer; let scaled = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh && o.userData?.grains && o.count > 1) { o.userData.r407n ??= o.count; o.count = Math.max(1, Math.round(o.userData.r407n * 1)); scaled++; } });\n  v.dirty = true; v.draw(); const i = v.renderer.info; let inst = 0, instTris = 0, grainInst = 0, meshes = 0;\n  for (const vp of v.active ?? []) vp.scene.traverse(o => { if (o.isInstancedMesh) { const t = o.count * (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; inst += o.count; instTris += t; if (o.userData?.grains) grainInst += o.count; } if (o.isMesh) meshes++; });\n  const pr = v.renderer.getPixelRatio(); if (Math.abs(pr - 1) > 0.01) throw new Error('level not applied: pixelRatio ' + pr);\n  return { frac: 1, level: 0, scaledMeshes: scaled, calls: i.render.calls, triangles: i.render.triangles, meshes, instances: inst, grainInstances: grainInst, instancedTris: Math.round(instTris), pixelRatio: pr, frostPlain: v.frostPlain }; })()"
+ }
+]
