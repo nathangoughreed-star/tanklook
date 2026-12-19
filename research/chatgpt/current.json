@@ -2116,13 +2116,13 @@
     },
     "R416": {
       "next": "nathan",
-      "action": "Nathan's verdict on pass 2 (ticket R416)",
+      "action": "Nathan's choice between passes (ticket R416); pass 3 queued",
       "state": "nathan-decision",
       "stage": "proposed",
       "blocker": null,
-      "verified": "2026-12-19T04:18:25Z",
+      "verified": "2026-12-19T04:38:47Z",
       "decision": "blocking",
-      "question": "Approve pass 2 (?reef1=2 + reef exposure) as the default, or iterate? Dashboard ticket R416 with sheets"
+      "question": "Default: pass 3, pass 2, or iterate? Dashboard ticket R416 (sheets before | pass 2 | pass 3 | photos)"
     }
   },
   "synced": "2026-12-15T16:22:22.955Z",
