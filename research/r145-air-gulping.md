@@ -12,7 +12,7 @@ Pages opened by a Sonnet research subagent on 2026-12-18 (WebFetch returns a mod
 
 | id | species | gulps air? | kind | source (opened) | wording / figure |
 |---|---|---|---|---|---|
-| paradisefish | Macropodus opercularis | **yes** | labyrinth (organ from general knowledge; FishBase gives no organ) | https://www.fishbase.se/summary/Macropodus-opercularis.html | "Obligate air-breathing (Ref. 126274)". No per-species rate found; Burggren 1979 (three-spot gourami, 12 breaths/h undisturbed at 81 °F) is the family proxy, search snippet only: https://sites.biology.unt.edu/~burggren/PDFs/1979/ |
+| paradisefish | Macropodus opercularis | **yes** | labyrinth (organ from general knowledge; FishBase gives no organ) | https://www.fishbase.se/summary/Macropodus-opercularis.html | "Obligate air-breathing (Ref. 126274)". No per-species rate found; family proxy: Burggren 1979, J Exp Biol 82:197 (three-spot gourami), abstract opened 2026-12-18 at https://journals.biologists.com/jeb/article/82/1/197/ : "In undisturbed fish in control conditions (27 °C), air breathing frequency was 12 breaths/h" (81 °F; full text paywalled) |
 | arowana | Osteoglossum bicirrhosum | no record | (some osteoglossids breathe air with the swim bladder; unverified for this one) | https://www.fishbase.se/summary/Osteoglossum-bicirrhosum.html | "capable of adapting to environments with low oxygen levels" (not air-breathing). Left out. |
 | elephantnose | Gnathonemus petersii | no record | | https://www.fishbase.se/summary/Gnathonemus-petersii.html | |
 | dwarfchainloach | Ambastaia sidthimunki | no record | (loaches may gut-breathe; unverified) | https://www.fishbase.se/summary/Ambastaia-sidthimunki.html | consistent with round 1: clown and yoyo loach no record |
@@ -40,12 +40,12 @@ animals on the roster (geckos, tarantulas, frogs out of water ...) are out of sc
 
 | id | mover | status after this round | rate used | basis |
 |---|---|---|---|---|
-| pleco | cling sim | trip added (`?bhgulp`) | 2 / h, x1.5 in a dark tank | Cruz et al. 2013, *Pterygoplichthys anisitsi*: 2-5 air breaths/h in normal water, mostly at night (doi 10.1007/s10695-012-9695-0; **search snippet, paper not opened**). Raised from 1 / h. |
+| pleco | cling sim | trip added (`?bhgulp`) | 2 / h, x1.5 in a dark tank | da Cruz et al. 2013, Fish Physiol Biochem 39:243 (*Pterygoplichthys anisitsi*, PMID 22825808), abstract opened 2026-12-18 via Europe PMC (https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1007/s10695-012-9695-0&resultType=core&format=json; Springer page blocked by a login redirect): "In normoxia, this species exhibited high activity at night and AB behavior (2-5 AB h(-1))". No temperature given. The abstract says activity is high at night; that the breaths come mostly at night is our inference, so the x1.5 night factor is judgement. Raised from 1 / h. |
 | bristlenose | cling sim, or behavior crawler under `?bh` | trip added (`?bhgulp`), works under both | 1.5 / h, x1.5 dark | genus inference (round 1, probable yes); estimate |
 | oto | cling sim (behavior crawler under `?bh`) | trip added (`?bhgulp`) | 2 / h | FishBase genus "Facultative air-breathing"; estimate |
 | adf | crawl sim | **already did it** (crawlPace `tripS` 1080 s, about 3.3 / h, R93) | unchanged | |
 | axolotl, firenewt | none (placed, do not move) | nothing to animate yet | reference rows only | |
-| paradisefish | swim sim | GULP row marked `trial` (acts only with `?bhgulp`) | 12 / h, slow rise | FishBase "Obligate"; rate = Burggren's three-spot figure (proxy) |
+| paradisefish | swim sim | GULP row marked `trial` (acts only with `?bhgulp`) | 12 / h, slow rise | FishBase "Obligate"; rate = Burggren 1979's three-spot gourami figure (abstract opened; a family proxy, not measured on Macropodus) |
 
 Every rate except the cory's is an estimate or a proxy (Nathan accepted labelled estimates for this animation pace on 2026-11-27).
 
@@ -71,7 +71,7 @@ while screenshots were taken, so the frames are not evenly timed.
 
 ## Not verified
 
-- Cruz 2013 and Burggren 1979 figures come from search snippets; papers not opened.
-- No sourced day/night pattern except Cruz ("mostly at night") for Pterygoplichthys; the night factors are judgement.
+- Cruz 2013 and Burggren 1979: abstracts opened (2026-12-18), full texts not read (paywalled). The paradise fish rate is a family proxy.
+- No sourced day/night pattern for the breaths: Cruz reports high night-time activity only; every night factor is judgement.
 - Clingers on glass were covered by the unit test only (near-glass start), not seen on screen. The behavior-crawler path (`?bh&bhgulp`) was not seen on screen.
 - Kuhli on the new behavior system (body `und`) has no air drive there yet: under `?bh` it would not gulp (it does on the default sim). Follow-up for the behavior lane.

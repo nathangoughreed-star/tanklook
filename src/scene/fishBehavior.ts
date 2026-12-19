@@ -249,7 +249,7 @@ export const GULP: Record<string, GulpSpec> = {
   bronzecory: CORY, pepperedcory: CORY, pandacory: CORY, pygmycory: CORY, sterbai: CORY, saltpepper: CORY, falsejulii: CORY,
   // armoured suckermouths: air held in the stomach / an esophageal pouch, mostly when the water is short of oxygen.
   // They cling (render/cling.ts), so the swim sim never runs them: their trip is render/clingGulp.ts, behind ?bhgulp (R145 round 2, 2026-12-18).
-  // Pleco: Cruz et al. 2013 (Pterygoplichthys anisitsi, doi 10.1007/s10695-012-9695-0, search snippet) 2-5 air breaths an hour in normal water, mostly at night.
+  // Pleco: da Cruz et al. 2013 (Pterygoplichthys anisitsi, PMID 22825808, abstract opened) 2-5 air breaths an hour in normoxia, high activity at night (night factor: judgement).
   pleco: { perHour: 2, night: 1.5 }, bristlenose: { perHour: 1.5, night: 1.5 }, oto: { perHour: 2 },
   // others
   kuhli: { perHour: 1.5, night: 1.5 }, clownknife: { perHour: 8, dart: false }, bichir: { perHour: 4, night: 1.5 },
