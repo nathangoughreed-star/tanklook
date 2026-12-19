@@ -23,7 +23,6 @@ import { totalOf, type Pk } from '../ui/stockPlanLogic';
 import { startProject } from '../ui/projectStart';
 import * as P7 from '../ui/logic/files';
 import type { Outcome, PairResult } from '../scene/discoveryTypes';
-import { propCostOn } from '../scene/propcostFlag';
 import { setProposalOnView } from './logic/propCost';
 import { MODES, modeOf, presetOfMode, scopedStore, scopeName, gapsIn, addPick, doorPlan, animalScene, type ModeId } from './logic/discover';
 import { Icon, Pill } from './ui';
@@ -141,9 +140,9 @@ export function DiscoverSection({ store, getViewer, profile, scope, onScope, say
   // R386 C4: with the Keep tree on, the old per-kept-thing buttons (Let Discover change the tank, Stop keeping X, Switch X on) are gone from the conflict card: releasing is the Keep card's job (the blocker card offers Release X, and Open Keep is always one press away)
   const failRel = fail ? (keepTreeOn() ? fail.relaxations.filter(x => x.act !== 'unlockTank' && x.act !== 'release' && x.act !== 'switchOn') : fail.relaxations) : [];
   // QA20 (?propcost): the proposal on view is told to the header, so it can show what it costs before Apply; nothing on view (or a stale one) clears it
-  const shown = propCostOn() && p && !p.stale ? p.proposal : null;
-  useEffect(() => { if (propCostOn()) setProposalOnView(shown); }, [shown]);
-  useEffect(() => () => { if (propCostOn()) setProposalOnView(null); }, []);
+  const shown = p && !p.stale ? p.proposal : null;
+  useEffect(() => { setProposalOnView(shown); }, [shown]);
+  useEffect(() => () => { setProposalOnView(null); }, []);
   return (
     <div class="discover" data-mode={mode}>
       <div class="dback"><button type="button" class="btn sm ghost" onClick={back}><Icon name="chev" /> All modes</button><b>{md.label}</b></div>
