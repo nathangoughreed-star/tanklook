@@ -1276,13 +1276,14 @@
       "state": "capacity",
       "stage": "approved",
       "action": "Rocks rest on a minimum contact area (VH): port the 65a661d85 diagnostic, then the rule",
-      "blocker": "priority 2 of 6 in the owed-work order (12-15): waits for a free lane; KT1, RC1, ER1 and QA40 are running and Nathan 12-15 said not to restart everything at once",
+      "blocker": "capacity lane cleared, but weekly allowance about 96% (reset 2026-12-19T04:00Z, Nathan's one-lane rationing override); do not start before reset",
       "evidence": [
         "research/audits/request-audit-2026-12-15.md"
       ],
-      "verified": "2026-12-18T18:17:56Z",
+      "verified": "2026-12-19T01:20:20Z",
       "waitsFor": [
-        "capacity:lanes:yourarium"
+        "capacity:lanes:yourarium",
+        "after:2026-12-19T04:00Z"
       ],
       "priority": 5
     },
